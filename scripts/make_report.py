@@ -1,0 +1,181 @@
+"""Builds experiments/results/REPORT.md and figures from the CSVs written by the evaluation scripts.
+Every number in the report is computed here from those CSVs. Usage: python scripts/make_report.py [eval]"""
+import sys
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+import pandas as pd  # noqa: E402
+from scipy.stats import spearmanr  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "backend"))
+from causaltwin.evaluation.intervention_eval import intervention_summary  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+RES = ROOT / "experiments" / "results"
+FIG = RES / "figures"
+NAME = sys.argv[1] if len(sys.argv) > 1 else "eval"
+METHODS = ["CausalTwin", "B1 what-if (all sensors)", "B2 SHAP (all sensors)", "B1 what-if (drivers)",
+           "B2 SHAP (drivers)", "No action", "Oracle single knob"]
+SCEN = ["clean", "unseen_params", "missing_data", "high_noise", "hidden_confounder", "regime_shift",
+        "strong_nonlinearity"]
+BLUE, GRAY, TEXT, SUB = "#257de0", "#b4b4b4", "#1f1f1f", "#6b6b6b"
+
+
+def fmt(x, pct=True, nd=1):
+    if pd.isna(x):
+        return "–"
+    return f"{100 * x:.{nd}f}%" if pct else f"{x:.{nd}f}"
+
+
+def md_table(df: pd.DataFrame) -> str:
+    cols = list(df.columns)
+    lines = ["| " + " | ".join(cols) + " |", "|" + "|".join("---" for _ in cols) + "|"]
+    lines += ["| " + " | ".join(str(v) for v in row) + " |" for row in df.itertuples(index=False)]
+    return "\n".join(lines)
+
+
+def style(ax):
+    for s in ("top", "right", "left"):
+        ax.spines[s].set_visible(False)
+    ax.spines["bottom"].set_color("#d0d0d0")
+    ax.tick_params(colors=SUB, length=0)
+    ax.grid(axis="x", color="#ececec", linewidth=0.8)
+    ax.set_axisbelow(True)
+
+
+def fig_clean(iv: pd.DataFrame, target: float):
+    g = iv[(iv.scenario == "clean") & (iv.target == target)]
+    order = [m for m in METHODS if m in set(g.method)]
+    stats = g.groupby("method").true_p.agg(["mean", "min", "max"]).reindex(order)
+    fig, ax = plt.subplots(figsize=(8, 3.8), dpi=150)
+    y = np.arange(len(order))[::-1]
+    colors = [BLUE if m == "CausalTwin" else GRAY for m in order]
+    ax.barh(y, stats["mean"], color=colors, height=0.55)
+    ax.errorbar(stats["mean"], y, xerr=[stats["mean"] - stats["min"], stats["max"] - stats["mean"]], fmt="none",
+                ecolor=TEXT, elinewidth=1, capsize=3)
+    ax.axvline(target, color=TEXT, linestyle="--", linewidth=1)
+    ax.text(target, len(order) - 0.35, f" target {target:.0%}", color=TEXT, fontsize=8, va="bottom")
+    ax.set_yticks(y, order, fontsize=8.5, color=TEXT)
+    ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+    ax.set_xlabel("TRUE failure probability after applying the method's action (mean, min–max over 5 seeds)",
+                  fontsize=8, color=SUB)
+    ax.set_title(f"Clean scenario, target {target:.0%}: each method's action applied in the ground-truth simulator",
+                 fontsize=9.5, color=TEXT, loc="left")
+    style(ax)
+    fig.tight_layout()
+    FIG.mkdir(parents=True, exist_ok=True)
+    p = FIG / f"validation_clean_target{int(target * 100)}.png"
+    fig.savefig(p)
+    plt.close(fig)
+    return p
+
+
+def fig_matrix(summ: pd.DataFrame, target: float):
+    g = summ[summ.target == target]
+    methods = [m for m in METHODS[:5] if m in set(g.method)]
+    scen = [s for s in SCEN if s in set(g.scenario)]
+    M = np.array([[g[(g.scenario == s) & (g.method == m)].met_target.iloc[0] /
+                   g[(g.scenario == s) & (g.method == m)].n.iloc[0] for m in methods] for s in scen])
+    fig, ax = plt.subplots(figsize=(8.2, 3.6), dpi=150)
+    cmap = matplotlib.colors.LinearSegmentedColormap.from_list("blue", ["#f3f8fe", "#84b9f3", "#1757ac"])
+    ax.imshow(M, cmap=cmap, vmin=0, vmax=1, aspect="auto")
+    for i in range(len(scen)):
+        for j in range(len(methods)):
+            n = g[(g.scenario == scen[i]) & (g.method == methods[j])]
+            ax.text(j, i, f"{int(n.met_target.iloc[0])}/{int(n.n.iloc[0])}", ha="center", va="center", fontsize=8.5,
+                    color="white" if M[i, j] > 0.6 else TEXT)
+    ax.set_xticks(range(len(methods)), [m.replace(" (", "\n(") for m in methods], fontsize=7.5, color=TEXT)
+    ax.set_yticks(range(len(scen)), scen, fontsize=8, color=TEXT)
+    ax.tick_params(length=0)
+    for s in ax.spines.values():
+        s.set_visible(False)
+    ax.set_title(f"Seeds where the chosen action TRULY kept failure risk ≤ {target:.0%}", fontsize=9.5, color=TEXT,
+                 loc="left")
+    fig.tight_layout()
+    p = FIG / f"met_target_matrix_target{int(target * 100)}.png"
+    fig.savefig(p)
+    plt.close(fig)
+    return p
+
+
+def main():
+    iv = pd.read_csv(RES / f"interventions_{NAME}_raw.csv")
+    eff = pd.read_csv(RES / f"effects_{NAME}_raw.csv")
+    meta = pd.read_csv(RES / f"cases_{NAME}_meta.csv")
+    disc = pd.read_csv(RES / f"discovery_{NAME}_summary.csv")
+    summ = intervention_summary(iv)
+    summ.to_csv(RES / f"interventions_{NAME}_summary.csv", index=False)
+
+    effs = []
+    for scen, g in eff.groupby("scenario"):
+        per_seed = []
+        for _, h in g.groupby("seed"):
+            nz = h[h.action != "no action"]
+            big = nz.true_effect.abs() > 0.02
+            per_seed.append({"p_mae": (h.est_p - h.true_p).abs().mean(),
+                             "effect_mae": (nz.est_effect - nz.true_effect).abs().mean(),
+                             "spearman": spearmanr(h.est_p, h.true_p).statistic,
+                             "sign": (np.sign(nz.est_effect[big]) == np.sign(nz.true_effect[big])).mean(),
+                             "coverage": h.covered.mean(),
+                             "bias": (h.est_p - h.true_p).mean()})
+        d = pd.DataFrame(per_seed).mean()
+        effs.append({"scenario": scen, **d.to_dict()})
+    effs = pd.DataFrame(effs).set_index("scenario").reindex([s for s in SCEN if s in set(eff.scenario)])
+    effs.to_csv(RES / f"effects_{NAME}_summary.csv")
+
+    figs = [fig_clean(iv, t) for t in sorted(iv.target.unique(), reverse=True)]
+    figs += [fig_matrix(summ, t) for t in sorted(iv.target.unique(), reverse=True)]
+
+    L = [f"# CausalTwin evaluation report (`{NAME}` config)", "",
+         "All data are **SIMULATED** (ground-truth cooling-system simulator). Generated by `scripts/make_report.py` "
+         "from CSVs written by `scripts/run_discovery_eval.py` and `scripts/run_intervention_eval.py` with "
+         f"`configs/{NAME}.toml` (held-out seeds; never used during development). Do not edit by hand.", ""]
+    L += ["## 1. Intervention validation (actions applied in the ground-truth simulator)", "",
+          "Each method recommends an action for the same risk episode (92% load, 38 °C ambient, 2-hour horizon); "
+          "the action is then executed in the true simulator (400 Monte Carlo runs). *Met target* = true failure "
+          "probability ≤ target. *Worse than no action* = true risk above the no-action 95% interval. *Cost ratio* = "
+          "cost ÷ cost of the cheapest single-knob action that truly meets the target (median over seeds where the "
+          "method met the target; the oracle is a yardstick unavailable to any method).", ""]
+    for target in sorted(iv.target.unique(), reverse=True):
+        L += [f"### Target {target:.0%}", ""]
+        rows = []
+        for s in SCEN:
+            for m in METHODS:
+                r = summ[(summ.scenario == s) & (summ.target == target) & (summ.method == m)]
+                if r.empty:
+                    continue
+                r = r.iloc[0]
+                rows.append({"scenario": s, "method": m, "met target": f"{r.met_target}/{r.n}",
+                             "worse than no action": r.worse_than_no_action if m not in ("No action", "Oracle single knob") else "–",
+                             "true risk mean (max)": f"{fmt(r.true_p_mean)} ({fmt(r.true_p_max)})",
+                             "cost mean": fmt(r.cost_mean, False), "cost ratio when met": fmt(r.cost_ratio_when_met, False, 2)})
+        L += [md_table(pd.DataFrame(rows)), ""]
+    viol = int(iv.constraint_violation.fillna(False).astype(bool).sum())
+    L += [f"Constraint violations (actions outside operating limits) across all methods and cases: **{viol}**.", ""]
+    L += ["## 2. Effect estimation accuracy (CausalTwin's fitted SCM vs real interventions)", "",
+          "Fixed set of 9 actions + no action per case; mean over seeds. *Bias* = mean(estimated − true P). "
+          "*Coverage* = share of true probabilities inside CausalTwin's 5–95% bootstrap band (parameter "
+          "uncertainty only).", "",
+          md_table(pd.DataFrame({"scenario": effs.index,
+                                 "P(fail) MAE": [fmt(x) for x in effs.p_mae], "bias": [fmt(x) for x in effs.bias],
+                                 "effect MAE": [fmt(x) for x in effs.effect_mae],
+                                 "rank Spearman": [fmt(x, False, 2) for x in effs.spearman],
+                                 "effect sign agreement": [fmt(x, True, 0) for x in effs.sign],
+                                 "band coverage": [fmt(x, True, 0) for x in effs.coverage]})), ""]
+    L += ["## 3. Causal discovery (graph recovery vs ground truth)", "",
+          "PCMCI+ (ParCorr) vs pairwise Granger, 10,000 steps, mean ± sd over 5 seeds. Self-loops excluded; truth "
+          "restricted to observed variables.", "", md_table(disc), ""]
+    L += ["## 4. Baseline predictor quality", "",
+          f"XGBoost hold-out AUC (final 20% of time), mean over cases: all sensors "
+          f"{meta.xgb_holdout_auc_all.mean():.3f}, drivers only {meta.xgb_holdout_auc_drivers.mean():.3f}.", ""]
+    L += ["## Figures", ""] + [f"![{p.stem}](figures/{p.name})" for p in figs] + [""]
+    (RES / "REPORT.md").write_text("\n".join(L))
+    print("\n".join(L[:60]))
+
+
+if __name__ == "__main__":
+    main()

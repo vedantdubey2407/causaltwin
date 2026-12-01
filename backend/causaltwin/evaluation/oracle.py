@@ -16,9 +16,14 @@ from causaltwin.simulator.system import CoolingSystem, conditions
 
 
 def true_failure(params: SimParams, spec: SystemSpec, episode: Episode, actions: Sequence[Intervention],
-                 n_runs: int = 400, seed: int = 0):
+                 n_runs: int = 400, seed: int = 0, fouled: bool = False):
+    """TRUE P(failure | do(actions)) in the ground-truth simulator. `fouled` = coolant line already fouled
+    (the post-shift regime of the regime_shift scenario)."""
     sim = CoolingSystem(params)
-    fe, _ = sim.failure_probability(spec, conditions(episode.during), actions, n_runs=n_runs,
+    during = conditions(episode.during)
+    if fouled:
+        during.fouling_from = 0
+    fe, _ = sim.failure_probability(spec, during, actions, n_runs=n_runs,
                                     burn_in=episode.burn_in, horizon=episode.horizon, seed=seed,
                                     pre_conditions=conditions(episode.pre))
     return fe

@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-VERSION = "1"
+VERSION = "3"
 
 
 def _dir(kind: str) -> Path:

@@ -93,7 +93,13 @@ export function RiskScale({ before, after, band, target, beforeLabel = "No actio
         <Marker at={x(before)} color="var(--color-ref)" label={`${beforeLabel} ${pct(before)}`} below />
         {after != null && <Marker at={x(after)} color="var(--color-causal)" label={`${afterLabel} ${pct(after)}`} />}
       </div>
-      <div className="flex justify-between text-[11.5px] text-ink-2 mt-1 tnum"><span>0%</span><span>50%</span><span>100%</span></div>
+      <div className="flex justify-between text-[11.5px] text-ink-2 mt-1 tnum">
+        {[0, 0.5, 1].map((t) => {
+          // Hide an end/middle tick when a label under the bar (no-action reading or target) would overlap it.
+          const near = [before, target].some((v) => v != null && Math.abs(v - t) < (t === 0.5 ? 0.07 : 0.12));
+          return <span key={t} className={near ? "invisible" : ""}>{t * 100}%</span>;
+        })}
+      </div>
     </div>
   );
 }

@@ -234,13 +234,13 @@ def recommend(scm: FittedSCM, dataset: ObservationalDataset, episode: Episode,
         explanation.append(
             f"History check: after similar conditions in the data, failures followed {hist['p']:.0%} of the time "
             f"(95% CI {hist['ci_low']:.0%}–{hist['ci_high']:.0%}, {hist['n_episodes']} separate episodes), but the "
-            f"causal model estimates {hist['model_no_action']:.0%} without action, so it is probably missing part "
+            f"causal model estimates {hist['model_no_action']:.1%} without action, so it is probably missing part "
             f"of the heat or variability. Its risk scale was calibrated to history (equivalent margin below the trip "
             f"limits: {mv}; spread × {calib[1]:.2f}); no-action risk after calibration "
-            f"{hist['calibrated_no_action']:.0%}. Effects of actions still come from the causal model.")
+            f"{hist['calibrated_no_action']:.1%}. Effects of actions still come from the causal model.")
     elif hist.get("available"):
-        explanation.append(f"History check passed: the model's no-action risk ({hist['model_no_action']:.0%}) is "
-                           f"not below the historical rate in similar conditions ({hist['p']:.0%}).")
+        explanation.append(f"History check passed: the model's no-action risk ({before.p_median:.1%}) is "
+                           f"not below the historical rate in similar conditions ({hist['p']:.1%}).")
     if hist.get("drivers_missing"):
         warnings.append(f"Forecast drivers not observed: {hist['drivers_missing']}; neither the model nor the "
                         "history check can account for them.")

@@ -33,7 +33,7 @@ export function Overview({ go }: { go: (r: any) => void }) {
 
   const r = rec?.recommendation;
   return (
-    <Page title="Will the unit get through the next two hours?"
+    <Page title={`Will the unit get through the next ${episode.horizon === 60 ? "hour" : episode.horizon === 120 ? "two hours" : `${episode.horizon} minutes`}?`}
       intro={<>Forecast: {episode.load}% production load on a {episode.ambient_temp} °C afternoon, for the next {episode.horizon} minutes.
         CausalTwin estimates the failure risk and the cheapest change that keeps it under {pct(recTarget)}.</>}>
       {phase !== "ready" && <Working text="Preparing the causal model…" />}

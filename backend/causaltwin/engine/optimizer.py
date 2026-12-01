@@ -21,7 +21,7 @@ import networkx as nx
 import numpy as np
 
 from causaltwin.common.interventions import Intervention
-from causaltwin.common.spec import Episode, ObservationalDataset
+from causaltwin.common.spec import Episode, ObservationalDataset, SystemSpec
 
 from .scm import FittedSCM
 
@@ -87,11 +87,13 @@ def current_levels(scm: FittedSCM, episode: Episode) -> dict[str, float]:
     return {v: episode.during.get(v, scm.obs_means[v]) for v in scm.names}
 
 
-def candidate_grid(scm: FittedSCM, episode: Episode, cfg: OptimizerConfig) -> list[list[Intervention]]:
-    levels = current_levels(scm, episode)
+def grid_from_levels(spec: SystemSpec, levels: dict[str, float], cfg: OptimizerConfig,
+                     available: set[str] | None = None) -> list[list[Intervention]]:
+    """Discretised single- and multi-knob set-point shifts within operating limits. Shared by
+    CausalTwin and the baselines so every method searches exactly the same action space."""
     per_knob: dict[str, list[float]] = {}
-    for a in scm.spec.actionable:
-        if a.name not in scm.names or (cfg.knobs is not None and a.name not in cfg.knobs):
+    for a in spec.actionable:
+        if (available is not None and a.name not in available) or (cfg.knobs is not None and a.name not in cfg.knobs):
             continue
         span = cfg.max_shift_frac * (a.upper - a.lower)
         span = np.floor(span / a.step) * a.step
@@ -107,8 +109,12 @@ def candidate_grid(scm: FittedSCM, episode: Episode, cfg: OptimizerConfig) -> li
     return cands
 
 
-def cost_of(scm: FittedSCM, acts: list[Intervention]) -> float:
-    unit = {a.name: a.cost_per_unit for a in scm.spec.actionable}
+def candidate_grid(scm: FittedSCM, episode: Episode, cfg: OptimizerConfig) -> list[list[Intervention]]:
+    return grid_from_levels(scm.spec, current_levels(scm, episode), cfg, set(scm.names))
+
+
+def cost_of(spec: SystemSpec, acts: list[Intervention]) -> float:
+    unit = {a.name: a.cost_per_unit for a in spec.actionable}
     return float(sum(unit[i.variable] * abs(i.value) for i in acts))
 
 
@@ -154,7 +160,7 @@ def recommend(scm: FittedSCM, dataset: ObservationalDataset, episode: Episode,
               cfg: OptimizerConfig | None = None, boots: list[FittedSCM] | None = None) -> Recommendation:
     cfg = cfg or OptimizerConfig()
     cands = candidate_grid(scm, episode, cfg)
-    costs = np.array([cost_of(scm, c) for c in cands])
+    costs = np.array([cost_of(scm.spec, c) for c in cands])
     # pass 1: screen everything with the main model
     screen = scm.batch_failure(episode, [[]] + cands, n_runs=cfg.n_runs_screen, seed=cfg.seed)
     p_screen = np.array([f.p for f in screen[1:]])
@@ -172,7 +178,7 @@ def recommend(scm: FittedSCM, dataset: ObservationalDataset, episode: Episode,
         for k, acts in enumerate(sets):
             up = float(np.quantile(P[:, k], cfg.quantile))
             res.append(ActionResult([{"variable": i.variable, "kind": i.kind, "value": i.value} for i in acts],
-                                    cost_of(scm, acts), main[k].p, float(np.median(P[:, k])), up,
+                                    cost_of(scm.spec, acts), main[k].p, float(np.median(P[:, k])), up,
                                     main[k].ci_low, main[k].ci_high, up <= cfg.target))
         return res
 

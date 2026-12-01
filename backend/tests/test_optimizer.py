@@ -43,7 +43,7 @@ def test_grid_respects_operating_limits_and_action_count(setup):
 
 def test_cost_is_per_unit_cost_times_absolute_change(setup):
     _, _, scm, _ = setup
-    assert cost_of(scm, [Iv("pump_speed", "shift", 20), Iv("load", "shift", -4)]) == 20 * 1.0 + 4 * 5.0
+    assert cost_of(scm.spec, [Iv("pump_speed", "shift", 20), Iv("load", "shift", -4)]) == 20 * 1.0 + 4 * 5.0
 
 
 def test_recommendation_meets_target_under_robust_rule_and_is_cheapest_listed(rec20):

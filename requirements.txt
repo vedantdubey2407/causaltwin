@@ -6,7 +6,6 @@ networkx>=3.2
 tigramite>=5.2
 dowhy>=0.12
 xgboost>=2.0
-shap>=0.45
 fastapi>=0.110
 uvicorn[standard]>=0.29
 pydantic>=2.6

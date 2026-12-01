@@ -2,7 +2,8 @@
 simulator under the same episode, and scored there.
 
 Methods (same action grid, costs, target and robust rule):
-  CausalTwin                    discovered graph -> fitted SCM -> min-cost search
+  CausalTwin                    discovered graph -> fitted SCM -> min-cost search, with history cross-check
+  CausalTwin (no history check) ablation: the same without the history cross-check
   B1 what-if (all sensors)      XGBoost on all sensors, shift knob features, others held as observed
   B2 SHAP (all sensors)         top-|SHAP| actionable knob, smallest step meeting the target
   B1 what-if (drivers)          same, XGBoost on knobs + exogenous drivers only
@@ -80,6 +81,9 @@ def evaluate_case(scenario: str, seed: int, cfg: dict) -> tuple[list[dict], list
         rec = recommend(scm, ds, ep, ocfg, boots=boots)
         r = rec.best or rec.alternatives[0]
         choices.append(("CausalTwin", rec.feasible, r.actions, r.p_median, r.p_upper))
+        rec0 = recommend(scm, ds, ep, OptimizerConfig(**{**ocfg.__dict__, "history_check": False}), boots=boots)
+        r0 = rec0.best or rec0.alternatives[0]
+        choices.append(("CausalTwin (no history check)", rec0.feasible, r0.actions, r0.p_median, r0.p_upper))
         for name, (main, ens) in (("all sensors", full), ("drivers", drv)):
             for pol, tag in ((predictor_whatif, "B1 what-if"), (shap_guided, "B2 SHAP")):
                 ch = pol(main, ens, ds, ep, ocfg)

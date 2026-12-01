@@ -23,6 +23,7 @@ import numpy as np
 from causaltwin.common.interventions import Intervention
 from causaltwin.common.spec import Episode, ObservationalDataset, SystemSpec
 
+from .observational import history_risk, history_severity
 from .scm import FittedSCM
 
 
@@ -38,6 +39,7 @@ class OptimizerConfig:
     n_boot: int = 10
     screen_margin: float = 0.10        # pass-1 candidates with point estimate <= target + margin go to pass 2
     combo_gain: float = 0.02           # a multi-knob action must beat each of its single-knob parts by this
+    history_check: bool = True         # never let the no-action risk fall below the historical rate
     batch_check: int = 25
     max_checks: int = 100
     seed: int = 0
@@ -72,6 +74,8 @@ class Recommendation:
     n_checked: int
     assumptions: list[str] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    history: dict = field(default_factory=dict)
+    calibration: tuple[float, float] = (0.0, 1.0)  # (a, b) from the history check; identity = no adjustment
 
     def to_dict(self) -> dict:
         d = asdict(self)
@@ -131,14 +135,15 @@ def causal_paths(scm: FittedSCM, knob: str, max_len: int = 4) -> list[str]:
 
 
 def risk_breakdown(scm: FittedSCM, episode: Episode, actions: list[dict], n_runs: int = 200,
-                   seed: int = 0) -> dict[str, float]:
-    """Estimated share of runs in which each trip rule fires (rules can co-occur)."""
+                   seed: int = 0, calibration: tuple[float, float] = (0.0, 1.0)) -> dict[str, float]:
+    """Estimated share of runs in which each trip rule fires (rules can co-occur), with the safety margin."""
     acts = [Intervention(a["variable"], a["kind"], a["value"]) for a in actions]
     roll = scm.simulate(episode, acts, n_runs=n_runs, seed=seed)
     out = {}
     for r in scm.spec.trip_rules:
         x = roll.window(r.variable)
-        hit = (x > r.limit) if r.direction == "above" else (x < r.limit)
+        d = ((x - r.limit) if r.direction == "above" else (r.limit - x)) / scm.obs_sd[r.variable]
+        hit = calibration[0] + calibration[1] * d > 0
         out[f"{r.variable} {'>' if r.direction == 'above' else '<'} {r.limit:g}"] = float(hit.any(axis=1).mean())
     return out
 
@@ -162,18 +167,39 @@ def recommend(scm: FittedSCM, dataset: ObservationalDataset, episode: Episode,
     cands = candidate_grid(scm, episode, cfg)
     costs = np.array([cost_of(scm.spec, c) for c in cands])
     # pass 1: screen everything with the main model
-    screen = scm.batch_failure(episode, [[]] + cands, n_runs=cfg.n_runs_screen, seed=cfg.seed)
+    boots = boots if boots is not None else scm.bootstrap(dataset, cfg.n_boot, seed=cfg.seed + 1000)
+    # History check (model calibration against data). For historical moments with similar driver levels we
+    # know the worst approach to the trip limits over the next horizon ("severity", in sd units). If the
+    # model's no-action severity distribution is less dangerous than history, map it onto history with
+    # a monotone affine map a + b * severity fitted on the 50th and 90th percentiles (b >= 1: spread is
+    # never narrowed), and judge every action with the same map. Typical cause: a driver's effect the
+    # discovery missed (level) or too little process noise in the fitted model (spread). One-sided: the
+    # map is used only if it makes the no-action risk higher, never lower.
+    hist = history_risk(dataset, episode.during, episode.horizon) if cfg.history_check else {"available": False}
+    calib = (0.0, 1.0)
+    if hist.get("available"):
+        hs = history_severity(dataset, episode.during, scm.obs_sd, episode.horizon)
+        sev0 = np.concatenate([b.batch_severity(episode, [[]], cfg.n_runs_check, cfg.seed + 1)[0] for b in boots])
+        hist["model_no_action"] = float(np.mean(sev0 > 0))
+        if len(hs) >= 30:
+            hq, mq = np.quantile(hs, [0.5, 0.9]), np.quantile(sev0, [0.5, 0.9])
+            b = max(1.0, float((hq[1] - hq[0]) / max(mq[1] - mq[0], 1e-9)))
+            a = float(hq[0] - b * mq[0])
+            if np.mean(a + b * sev0 > 0) > hist["model_no_action"]:
+                calib = (a, b)
+                hist["calibrated_no_action"] = float(np.mean(a + b * sev0 > 0))
+                hist["margin_by_variable"] = {r.variable: (a / b) * scm.obs_sd[r.variable] for r in scm.spec.trip_rules}
+    screen = scm.batch_failure(episode, [[]] + cands, n_runs=cfg.n_runs_screen, seed=cfg.seed, calibration=calib)
     p_screen = np.array([f.p for f in screen[1:]])
     # drop dominated combinations: extra knobs must buy a real reduction over each part alone
     single_p = {(c[0].variable, c[0].value): p for c, p in zip(cands, p_screen) if len(c) == 1}
     keep = np.array([len(c) == 1 or p < min(single_p[(i.variable, i.value)] for i in c) - cfg.combo_gain
                      for c, p in zip(cands, p_screen)])
-    boots = boots if boots is not None else scm.bootstrap(dataset, cfg.n_boot, seed=cfg.seed + 1000)
 
     def check(sets: list[list[Intervention]]) -> list[ActionResult]:
-        main = scm.batch_failure(episode, sets, n_runs=cfg.n_runs_check, seed=cfg.seed + 1)
-        P = np.array([[f.p for f in b.batch_failure(episode, sets, n_runs=cfg.n_runs_check, seed=cfg.seed + 1)]
-                      for b in boots])
+        main = scm.batch_failure(episode, sets, n_runs=cfg.n_runs_check, seed=cfg.seed + 1, calibration=calib)
+        P = np.array([[f.p for f in b.batch_failure(episode, sets, n_runs=cfg.n_runs_check, seed=cfg.seed + 1,
+                                                    calibration=calib)] for b in boots])
         res = []
         for k, acts in enumerate(sets):
             up = float(np.quantile(P[:, k], cfg.quantile))
@@ -194,6 +220,21 @@ def recommend(scm: FittedSCM, dataset: ObservationalDataset, episode: Episode,
             break
     passing = sorted([r for r in checked if r.passes], key=lambda r: (r.cost, r.p_upper))
     explanation, warnings = [], list(scm.warnings)
+    if calib != (0.0, 1.0):
+        mv = ", ".join(f"{v} {m:.2g}" for v, m in hist["margin_by_variable"].items())
+        explanation.append(
+            f"History check: after similar conditions in the data, failures followed {hist['p']:.0%} of the time "
+            f"(95% CI {hist['ci_low']:.0%}–{hist['ci_high']:.0%}, {hist['n_episodes']} separate episodes), but the "
+            f"causal model estimates {hist['model_no_action']:.0%} without action, so it is probably missing part "
+            f"of the heat or variability. Its risk scale was calibrated to history (equivalent margin below the trip "
+            f"limits: {mv}; spread × {calib[1]:.2f}); no-action risk after calibration "
+            f"{hist['calibrated_no_action']:.0%}. Effects of actions still come from the causal model.")
+    elif hist.get("available"):
+        explanation.append(f"History check passed: the model's no-action risk ({hist['model_no_action']:.0%}) is "
+                           f"not below the historical rate in similar conditions ({hist['p']:.0%}).")
+    if hist.get("drivers_missing"):
+        warnings.append(f"Forecast drivers not observed: {hist['drivers_missing']}; neither the model nor the "
+                        "history check can account for them.")
     assumptions = [
         "Effects are estimated from the discovered causal graph and a fitted model, not from the real system.",
         "Uncertainty = bootstrap refits (parameter uncertainty) + Monte Carlo; links missed by discovery are "
@@ -221,19 +262,19 @@ def recommend(scm: FittedSCM, dataset: ObservationalDataset, episode: Episode,
             paths = causal_paths(scm, a["variable"])
             explanation.append(f"Why {a['variable']}: " + ("; ".join(paths[:3]) if paths else
                                "no directed path to a trip variable in the discovered graph."))
-        breakdown = risk_breakdown(scm, episode, best.actions, seed=cfg.seed + 2)
+        breakdown = risk_breakdown(scm, episode, best.actions, seed=cfg.seed + 2, calibration=calib)
         explanation += _residual_notes(scm, breakdown)
         assumptions.append(f"{int((~keep).sum())} multi-knob candidates were skipped because adding a knob "
                            f"did not lower the screened risk by at least {cfg.combo_gain:.0%}.")
         return Recommendation(True, cfg.target, before, best, alts, explanation, breakdown, len(cands),
-                              len(checked), assumptions, warnings)
+                              len(checked), assumptions, warnings, hist, calib)
     pool = checked or check([cands[i] for i in np.argsort(p_screen)[:cfg.batch_check]])
     closest = min(pool, key=lambda r: (r.p_upper, r.cost))
     explanation.append(
         f"No searched option meets the {cfg.target:.0%} target at the {cfg.quantile:.0%} level. Lowest upper "
         f"risk found: {closest.label} at {closest.p_upper:.1%} (cost {closest.cost:.1f}). Consider a larger "
         "action range, more simultaneous actions, or a less strict target.")
-    breakdown = risk_breakdown(scm, episode, closest.actions, seed=cfg.seed + 2)
+    breakdown = risk_breakdown(scm, episode, closest.actions, seed=cfg.seed + 2, calibration=calib)
     explanation += _residual_notes(scm, breakdown)
     return Recommendation(False, cfg.target, before, None, [closest], explanation, breakdown, len(cands),
-                          len(checked), assumptions, warnings)
+                          len(checked), assumptions, warnings, hist, calib)

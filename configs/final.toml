@@ -1,0 +1,22 @@
+# FINAL held-out evaluation. Seeds 200-209 were never used for development, tuning or for the v1
+# evaluation (configs/eval.toml, seeds 100-104). Run ONCE after the feature freeze of the method;
+# results are reported as they come out.
+name = "final"
+
+[discovery]
+n_steps = 10000
+seeds = [200, 201, 202, 203, 204, 205, 206, 207, 208, 209]
+scenarios = ["clean", "high_noise", "hidden_confounder", "regime_shift", "unseen_params", "missing_data", "strong_nonlinearity"]
+methods = ["pcmci+", "granger"]
+tau_max = 2
+alpha = 0.01
+
+[interventions]
+n_steps = 10000
+seeds = [200, 201, 202, 203, 204, 205, 206, 207, 208, 209]
+scenarios = ["clean", "high_noise", "hidden_confounder", "regime_shift", "unseen_params", "missing_data", "strong_nonlinearity"]
+targets = [0.2, 0.1]
+n_boot = 10
+n_runs_true = 400
+n_runs_est = 200
+oracle_seed = 9001

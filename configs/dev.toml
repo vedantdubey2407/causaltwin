@@ -11,10 +11,10 @@ alpha = 0.01
 
 [interventions]
 n_steps = 10000
-seeds = [0]
-scenarios = ["clean"]
-targets = [0.2]
-n_boot = 5
-n_runs_true = 200
-n_runs_est = 100
+seeds = [0, 1, 2, 3, 4]
+scenarios = ["clean", "high_noise", "hidden_confounder", "regime_shift", "unseen_params", "missing_data", "strong_nonlinearity"]
+targets = [0.2, 0.1]
+n_boot = 10
+n_runs_true = 400
+n_runs_est = 200
 oracle_seed = 9001

@@ -72,7 +72,7 @@ def test_impossible_target_is_reported_as_infeasible(setup):
     ds, _, scm, boots = setup
     rec = recommend(scm, ds, RISK_EPISODE, OptimizerConfig(target=0.001), boots=boots)
     assert not rec.feasible and rec.best is None
-    assert "No searched option" in rec.explanation[0] and len(rec.alternatives) == 1
+    assert any("No searched option" in e for e in rec.explanation) and len(rec.alternatives) == 1
 
 
 def test_restricting_knobs_restricts_actions(setup):
@@ -80,3 +80,26 @@ def test_restricting_knobs_restricts_actions(setup):
     rec = recommend(scm, ds, RISK_EPISODE, OptimizerConfig(target=0.20, knobs=("lube_rate",)), boots=boots)
     for r in ([rec.best] if rec.best else []) + rec.alternatives:
         assert {a["variable"] for a in r.actions} <= {"lube_rate"}
+
+
+# ---------- history calibration (dev seeds only) ----------
+
+def test_history_calibration_is_one_sided_and_never_narrows_spread(setup, rec20):
+    """Dev seed 0: the model already predicts MORE no-action risk than history, so no calibration."""
+    assert rec20.calibration == (0.0, 1.0)
+    assert any("History check passed" in e for e in rec20.explanation)
+
+
+def test_history_calibration_raises_risk_when_model_is_too_optimistic(tmp_path, monkeypatch):
+    """Dev seed 4 (clean): discovery misses a slow driver; history shows more failures than the model."""
+    from causaltwin.engine.observational import history_severity
+    monkeypatch.setenv("CAUSALTWIN_CACHE_DIR", str(tmp_path))
+    ds, _ = generate("clean", 10000, seed=4)
+    scm = FittedSCM.fit(ds, discover(ds, "pcmci+"))
+    rec = recommend(scm, ds, RISK_EPISODE, OptimizerConfig(target=0.2, seed=4))
+    a, b = rec.calibration
+    assert b >= 1.0 and (a, b) != (0.0, 1.0)
+    assert rec.history["calibrated_no_action"] > rec.history["model_no_action"]
+    assert any("calibrated to history" in e for e in rec.explanation)
+    hs = history_severity(ds, RISK_EPISODE.during, scm.obs_sd)
+    assert abs(float((hs > 0).mean()) - rec.history["p"]) < 0.15  # severity and failure labels agree

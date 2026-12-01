@@ -157,7 +157,7 @@ XGBoost hold-out AUC (final 20% of time), mean over cases: all sensors 0.885, dr
 
 ## Figures
 
-![validation_clean_target20](figures/validation_clean_target20.png)
-![validation_clean_target10](figures/validation_clean_target10.png)
-![met_target_matrix_target20](figures/met_target_matrix_target20.png)
-![met_target_matrix_target10](figures/met_target_matrix_target10.png)
+![validation_clean_target20](figures/eval/validation_clean_target20.png)
+![validation_clean_target10](figures/eval/validation_clean_target10.png)
+![met_target_matrix_target20](figures/eval/met_target_matrix_target20.png)
+![met_target_matrix_target10](figures/eval/met_target_matrix_target10.png)

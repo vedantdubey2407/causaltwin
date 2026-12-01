@@ -84,9 +84,10 @@ def _robust_ar1(x: pd.Series, window: int = 101) -> tuple[float, float]:
 class FittedSCM:
     def __init__(self, spec: SystemSpec, graph: CausalGraph, nodes: dict[str, NodeModel],
                  order: list[str], residuals: np.ndarray, bounds: dict[str, tuple[float, float]],
-                 warnings: list[str], obs_means: dict[str, float]):
+                 warnings: list[str], obs_means: dict[str, float], obs_sd: dict[str, float] | None = None):
         self.spec, self.graph, self.nodes, self.order = spec, graph, nodes, order
         self.obs_means = obs_means
+        self.obs_sd = obs_sd or {v: 1.0 for v in obs_means}
         self.names = list(graph.variables)
         self.residuals = residuals        # (n_rows, n_vars), joint residual vectors
         self.bounds, self.warnings = bounds, warnings
@@ -169,7 +170,7 @@ class FittedSCM:
             pad = 0.5 * (hi - lo)
             bounds[v] = act.get(v, (lo - pad, hi + pad))
         return cls(dataset.spec, graph, nodes, order, joint.to_numpy(dtype=float), bounds, warnings,
-                   {v: float(df[v].mean()) for v in names})
+                   {v: float(df[v].mean()) for v in names}, {v: float(df[v].std()) or 1.0 for v in names})
 
     # ------------------------------------------------------------------ simulation
     def _check(self, interventions: Sequence[Intervention]) -> None:
@@ -227,7 +228,9 @@ class FittedSCM:
         levels_pre = {k: v for k, v in episode.pre.items() if k in idx}
         levels_dur = {k: v for k, v in episode.during.items() if k in idx}
         trip_vars = [(idx[r.variable], r) for r in self.spec.trip_rules if r.variable in idx]
-        tripped = np.zeros(N, bool)
+        # severity = max over the episode and trip rules of (distance past the limit) / (variable's sd);
+        # tripped <=> severity > 0. Kept continuous so a safety margin can be applied afterwards.
+        severity = np.full(N, -np.inf)
         clip_hits = np.zeros(V)
         reps = 1
         for t in range(self.max_lag, steps):
@@ -274,12 +277,13 @@ class FittedSCM:
             if active:
                 for j, r in trip_vars:
                     x = get(t, j)
-                    tripped |= (x > r.limit) if r.direction == "above" else (x < r.limit)
+                    d = (x - r.limit) if r.direction == "above" else (r.limit - x)
+                    np.maximum(severity, d / self.obs_sd[r.variable], out=severity)
         total = n_runs * (episode.burn_in - self.max_lag) + N * episode.horizon
         act = {a.name for a in self.spec.actionable}
         clipped = {v: float(clip_hits[idx[v]] / total) for v in names
                    if clip_hits[idx[v]] / total > 0.01 and v not in act}
-        return (buf if record else None), tripped, clipped
+        return (buf if record else None), severity, clipped
 
     def simulate(self, episode: Episode, interventions: Sequence[Intervention] = (), n_runs: int = 400,
                  seed: int = 0) -> Rollout:
@@ -287,13 +291,22 @@ class FittedSCM:
         buf, _, clipped = self._rollout(episode, [list(interventions)], n_runs, seed, record=True)
         return Rollout(buf, self.names, episode.burn_in, clipped)
 
-    def batch_failure(self, episode: Episode, action_sets: Sequence[Sequence[Intervention]],
-                      n_runs: int = 200, seed: int = 0) -> list[FailureEstimate]:
-        """ESTIMATED P(failure | do(a)) for many candidate action sets in one vectorised pass."""
+    def batch_severity(self, episode: Episode, action_sets: Sequence[Sequence[Intervention]],
+                       n_runs: int = 200, seed: int = 0) -> np.ndarray:
+        """Per candidate and run: how far (in sd units) the worst trip variable went past its limit."""
         missing = [r.variable for r in self.spec.trip_rules if r.variable not in self.names]
         if missing:
             raise ValueError(f"trip variables not observed: {missing}")
-        _, tripped, _ = self._rollout(episode, action_sets, n_runs, seed, record=False)
+        _, sev, _ = self._rollout(episode, action_sets, n_runs, seed, record=False)
+        return sev.reshape(len(action_sets), n_runs)
+
+    def batch_failure(self, episode: Episode, action_sets: Sequence[Sequence[Intervention]],
+                      n_runs: int = 200, seed: int = 0, calibration: tuple[float, float] = (0.0, 1.0)
+                      ) -> list[FailureEstimate]:
+        """ESTIMATED P(failure | do(a)) for many candidate action sets in one vectorised pass.
+        `calibration` = (a, b): a run counts as failed if a + b * severity > 0 (identity = (0, 1))."""
+        a, b = calibration
+        tripped = (a + b * self.batch_severity(episode, action_sets, n_runs, seed) > 0).ravel()
         out = []
         for c in range(len(action_sets)):
             k = int(tripped[c * n_runs:(c + 1) * n_runs].sum())

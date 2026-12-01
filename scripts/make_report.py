@@ -16,9 +16,9 @@ from causaltwin.evaluation.intervention_eval import intervention_summary  # noqa
 
 ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "experiments" / "results"
-FIG = RES / "figures"
+FIG = RES / "figures"  # per-config subfolder set in main()
 NAME = sys.argv[1] if len(sys.argv) > 1 else "eval"
-METHODS = ["CausalTwin", "B1 what-if (all sensors)", "B2 SHAP (all sensors)", "B1 what-if (drivers)",
+METHODS = ["CausalTwin", "CausalTwin (no history check)", "B1 what-if (all sensors)", "B2 SHAP (all sensors)", "B1 what-if (drivers)",
            "B2 SHAP (drivers)", "No action", "Oracle single knob"]
 SCEN = ["clean", "unseen_params", "missing_data", "high_noise", "hidden_confounder", "regime_shift",
         "strong_nonlinearity"]
@@ -48,25 +48,31 @@ def style(ax):
 
 
 def fig_clean(iv: pd.DataFrame, target: float):
+    """Two panels sharing the method axis: TRUE risk after the action, and the action's cost."""
     g = iv[(iv.scenario == "clean") & (iv.target == target)]
     order = [m for m in METHODS if m in set(g.method)]
-    stats = g.groupby("method").true_p.agg(["mean", "min", "max"]).reindex(order)
-    fig, ax = plt.subplots(figsize=(8, 3.8), dpi=150)
+    risk = g.groupby("method").true_p.agg(["mean", "min", "max"]).reindex(order)
+    cost = g.groupby("method").cost.agg(["mean", "min", "max"]).reindex(order)
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(10, 4.2), dpi=150, sharey=True, gridspec_kw={"wspace": 0.08})
     y = np.arange(len(order))[::-1]
     colors = [BLUE if m == "CausalTwin" else GRAY for m in order]
-    ax.barh(y, stats["mean"], color=colors, height=0.55)
-    ax.errorbar(stats["mean"], y, xerr=[stats["mean"] - stats["min"], stats["max"] - stats["mean"]], fmt="none",
-                ecolor=TEXT, elinewidth=1, capsize=3)
-    ax.axvline(target, color=TEXT, linestyle="--", linewidth=1)
-    ax.text(target, len(order) - 0.35, f" target {target:.0%}", color=TEXT, fontsize=8, va="bottom")
-    ax.set_yticks(y, order, fontsize=8.5, color=TEXT)
-    ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
-    ax.set_xlabel("TRUE failure probability after applying the method's action (mean, min–max over 5 seeds)",
-                  fontsize=8, color=SUB)
-    ax.set_title(f"Clean scenario, target {target:.0%}: each method's action applied in the ground-truth simulator",
-                 fontsize=9.5, color=TEXT, loc="left")
-    style(ax)
-    fig.tight_layout()
+    for ax, st, title, pct in ((a1, risk, "True failure risk after the action", True),
+                               (a2, cost, "Cost of the action", False)):
+        ax.barh(y, st["mean"], color=colors, height=0.55)
+        ax.errorbar(st["mean"], y, xerr=[st["mean"] - st["min"], st["max"] - st["mean"]], fmt="none",
+                    ecolor=TEXT, elinewidth=1, capsize=3)
+        ax.set_title(title, fontsize=9, color=TEXT, loc="left")
+        if pct:
+            ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1.0, decimals=0))
+        style(ax)
+    a1.axvline(target, color=TEXT, linestyle="--", linewidth=1)
+    a1.annotate(f"target {target:.0%}", (target, -0.9), color=TEXT, fontsize=7.5, ha="left", xytext=(3, 0),
+                textcoords="offset points")
+    a1.set_yticks(y, order, fontsize=8.5, color=TEXT)
+    a1.set_ylim(-1.1, len(order) - 0.4)
+    fig.suptitle(f"Clean scenario, target {target:.0%}: actions applied in the ground-truth simulator "
+                 "(bar = mean, whisker = min–max over seeds)", fontsize=9.5, color=TEXT, x=0.01, ha="left")
+    fig.subplots_adjust(left=0.2, right=0.98, top=0.85, bottom=0.08, wspace=0.08)
     FIG.mkdir(parents=True, exist_ok=True)
     p = FIG / f"validation_clean_target{int(target * 100)}.png"
     fig.savefig(p)
@@ -76,7 +82,7 @@ def fig_clean(iv: pd.DataFrame, target: float):
 
 def fig_matrix(summ: pd.DataFrame, target: float):
     g = summ[summ.target == target]
-    methods = [m for m in METHODS[:5] if m in set(g.method)]
+    methods = [m for m in METHODS[:6] if m in set(g.method)]
     scen = [s for s in SCEN if s in set(g.scenario)]
     M = np.array([[g[(g.scenario == s) & (g.method == m)].met_target.iloc[0] /
                    g[(g.scenario == s) & (g.method == m)].n.iloc[0] for m in methods] for s in scen])
@@ -127,6 +133,8 @@ def main():
     effs = pd.DataFrame(effs).set_index("scenario").reindex([s for s in SCEN if s in set(eff.scenario)])
     effs.to_csv(RES / f"effects_{NAME}_summary.csv")
 
+    global FIG
+    FIG = RES / "figures" / NAME
     figs = [fig_clean(iv, t) for t in sorted(iv.target.unique(), reverse=True)]
     figs += [fig_matrix(summ, t) for t in sorted(iv.target.unique(), reverse=True)]
 
@@ -172,8 +180,8 @@ def main():
     L += ["## 4. Baseline predictor quality", "",
           f"XGBoost hold-out AUC (final 20% of time), mean over cases: all sensors "
           f"{meta.xgb_holdout_auc_all.mean():.3f}, drivers only {meta.xgb_holdout_auc_drivers.mean():.3f}.", ""]
-    L += ["## Figures", ""] + [f"![{p.stem}](figures/{p.name})" for p in figs] + [""]
-    (RES / "REPORT.md").write_text("\n".join(L))
+    L += ["## Figures", ""] + [f"![{p.stem}](figures/{NAME}/{p.name})" for p in figs] + [""]
+    (RES / f"REPORT_{NAME}.md").write_text("\n".join(L))
     print("\n".join(L[:60]))
 
 

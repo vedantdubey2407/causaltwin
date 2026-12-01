@@ -1,0 +1,8 @@
+scenario,cases,detected,mean_abs_location_error
+clean,10,0,
+hidden_confounder,10,0,
+high_noise,10,0,
+missing_data,10,1,
+regime_shift,10,10,350.0
+strong_nonlinearity,10,0,
+unseen_params,10,0,

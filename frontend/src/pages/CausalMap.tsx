@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Background, Handle, MarkerType, Position, ReactFlow, type Edge as RFEdge, type Node as RFNode, type NodeProps } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import { api, type Edge, type GraphWithTruth } from "../api";
+import { api, type Dynamic, type Edge, type GraphWithTruth } from "../api";
+import { DynamicPanel } from "../components/Dynamic";
 import { ErrorNote, Note, Page, Panel, Toggle, TruthTag, Working } from "../components/ui";
 import { nice, num, pct, useApp } from "../state";
 
@@ -42,6 +43,7 @@ export function CausalMap() {
   const [g, setG] = useState<GraphWithTruth | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [sel, setSel] = useState<string | null>("pump_speed");
+  const [dyn, setDyn] = useState<Dynamic | null>(null);
 
   useEffect(() => {
     if (phase !== "ready" || !data) return;
@@ -137,11 +139,11 @@ export function CausalMap() {
                   <p className="text-ink-2">{specVar(sel)?.description}</p>
                   <div>
                     <div className="font-medium mb-1">Caused by</div>
-                    {inspect.causes.length ? <EdgeList edges={inspect.causes} pick={(e) => (e.target === sel ? e.source : e.target)} /> : <p className="text-ink-2">Nothing found. Treated as driven from outside.</p>}
+                    {inspect.causes.length ? <EdgeList edges={inspect.causes} pick={(e) => (e.target === sel ? e.source : e.target)} stability={dyn?.stability} /> : <p className="text-ink-2">Nothing found. Treated as driven from outside.</p>}
                   </div>
                   <div>
                     <div className="font-medium mb-1">Affects</div>
-                    {inspect.effects.length ? <EdgeList edges={inspect.effects} pick={(e) => e.target} /> : <p className="text-ink-2">Nothing. Changing it would not change anything else.</p>}
+                    {inspect.effects.length ? <EdgeList edges={inspect.effects} pick={(e) => e.target} stability={dyn?.stability} /> : <p className="text-ink-2">Nothing. Changing it would not change anything else.</p>}
                   </div>
                   {inspect.model && <p className="text-ink-2">Fitted equation: {inspect.model.model}, explains {pct(inspect.model.r2)} of its variation.</p>}
                   {lit.nodes.size > 0 && <p className="text-causal">Has a causal path to a trip limit (highlighted).</p>}
@@ -163,6 +165,7 @@ export function CausalMap() {
           </div>
         </div>
       )}
+      {graph && <div className="mt-4"><DynamicPanel onData={setDyn} /></div>}
       {graph && graph.warnings.length > 0 && (
         <div className="mt-4 grid gap-2">{graph.warnings.map((w, i) => <Note key={i} tone="amber">{w}</Note>)}</div>
       )}
@@ -170,14 +173,15 @@ export function CausalMap() {
   );
 }
 
-function EdgeList({ edges, pick }: { edges: Edge[]; pick: (e: Edge) => string }) {
+function EdgeList({ edges, pick, stability }: { edges: Edge[]; pick: (e: Edge) => string; stability?: Record<string, number> }) {
   return (
     <ul className="grid gap-0.5">
       {edges.sort((a, b) => Math.abs(b.strength) - Math.abs(a.strength)).map((e, i) => (
-        <li key={i} className="flex justify-between gap-2">
+        <li key={i} className="grid">
           <span>{nice(pick(e))}</span>
-          <span className="text-ink-2 tnum whitespace-nowrap">
+          <span className="text-ink-2 tnum text-[12.5px]">
             {e.kind !== "directed" ? "direction unknown" : e.lag === 0 ? "same minute" : `${e.lag} min`}, r={e.strength.toFixed(2)}
+            {stability && e.kind === "directed" && stability[`${e.source}->${e.target}`] != null && `, found in ${Math.round(100 * stability[`${e.source}->${e.target}`])}% of time windows`}
           </span>
         </li>
       ))}

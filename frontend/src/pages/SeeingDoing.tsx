@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { api, pollJob, type CompareRow } from "../api";
+import { EffectCheck } from "../components/EffectCheck";
 import { Button, ErrorNote, Page, Panel, TruthTag, Working } from "../components/ui";
 import { nice, niceAction, num, pct, useApp } from "../state";
 
@@ -70,6 +71,9 @@ export function SeeingDoing() {
           <p className="text-[13.5px] mt-3 max-w-[60ch]">Fan speed is among the strongest warning signs: failures followed high fan speed far more often.
             That is because a controller raises the fan when the machine is already hot. Lowering the fan does not help; it removes cooling.</p>
         </Panel>
+        <div className="xl:col-start-1 xl:row-start-2">
+          <EffectCheck treatment="fan_speed" outcome="temperature" auto title="Holding the causes fixed: does a higher fan heat the machine?" />
+        </div>
 
         <Panel title="Doing: each method's choice, applied in the simulator" note={`Same episode, target ${pct(target)}`}>
           {!rows && !busy && (

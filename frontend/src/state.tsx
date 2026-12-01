@@ -18,6 +18,8 @@ type Ctx = {
   recTarget: number;
   setRec: (r: RecResponse | null, target?: number) => void;
   load: (scenario: string, seed: number) => Promise<void>;
+  relearn: (adaptive: boolean) => Promise<void>;
+  adapted: boolean;
 };
 
 const AppCtx = createContext<Ctx | null>(null);
@@ -32,6 +34,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [episode, setEpisode] = useState<Episode>(DEFAULT_EPISODE);
   const [rec, setRecState] = useState<RecResponse | null>(null);
   const [recTarget, setRecTarget] = useState(0.2);
+  const [adapted, setAdapted] = useState(false);
   const started = useRef(false);
 
   const load = useCallback(async (scenario: string, seed: number) => {
@@ -44,6 +47,7 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setPhase("discovering");
       const d = await api.discover(g.dataset_id);
       setDiscovered(d);
+      setAdapted(false);
       setPhase("ready");
     } catch (e: any) {
       setError(e.message);
@@ -63,13 +67,26 @@ export function AppProvider({ children }: { children: ReactNode }) {
       .catch((e) => { setError(e.message); setPhase("error"); });
   }, [load]);
 
+  const relearn = useCallback(async (adaptive: boolean) => {
+    if (!data) return;
+    setError(null);
+    setRecState(null);
+    try {
+      setPhase("discovering");
+      const d = await api.discover(data.dataset_id, adaptive);
+      setDiscovered(d);
+      setAdapted(d.adapted);
+      setPhase("ready");
+    } catch (e: any) { setError(e.message); setPhase("error"); }
+  }, [data]);
+
   const setRec = (r: RecResponse | null, target?: number) => {
     setRecState(r);
     if (target !== undefined) setRecTarget(target);
   };
 
   return (
-    <AppCtx.Provider value={{ phase, error, spec, scenarios, data, discovered, episode, setEpisode, rec, recTarget, setRec, load }}>
+    <AppCtx.Provider value={{ phase, error, spec, scenarios, data, discovered, episode, setEpisode, rec, recTarget, setRec, load, relearn, adapted }}>
       {children}
     </AppCtx.Provider>
   );

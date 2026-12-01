@@ -76,6 +76,7 @@ export function Overview({ go }: { go: (r: any) => void }) {
               {series ? <SensorList s={series} /> : <Working text="Loading readings…" />}
             </Panel>
           </div>
+          {r.warnings.filter((w) => w.startsWith("Regime change")).map((w, i) => <Note key={i} tone="amber">{niceText(w)}</Note>)}
           <Note>Estimates come from a causal model learned from sensor history alone. Use <button className="underline" onClick={() => go("whatif")}>What-if</button> to
             test other actions, and <button className="underline" onClick={() => go("seeing")}>Seeing vs doing</button> to apply each method's choice in the simulator.</Note>
         </div>

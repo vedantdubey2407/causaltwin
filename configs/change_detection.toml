@@ -1,0 +1,7 @@
+# Change-detection evaluation on FRESH seeds 300-309 (never used before). Thresholds were set on dev seeds 0-4.
+name = "change_detection"
+
+[detection]
+n_steps = 10000
+seeds = [300, 301, 302, 303, 304, 305, 306, 307, 308, 309]
+scenarios = ["clean", "high_noise", "hidden_confounder", "regime_shift", "unseen_params", "missing_data", "strong_nonlinearity"]

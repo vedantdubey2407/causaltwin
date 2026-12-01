@@ -13,6 +13,7 @@ from causaltwin.evaluation.oracle import label, true_failure
 from ..common import GROUND_TRUTH_LABEL, band, clean, to_episode
 from ..schemas import RecommendRequest, SimulateRequest
 from ..state import STORE, BadRequest
+from .causal import dynamic_summary
 
 router = APIRouter(prefix="/api/intervention", tags=["intervention"])
 TRAJ_VARS = ("temperature", "degradation", "vibration", "coolant_flow", "fan_speed", "load")
@@ -44,7 +45,7 @@ def simulate(req: SimulateRequest):
                         "risk_change": raw[1].p - raw[0].p}}
     if req.uncertainty:
         boots = s.bootstraps(10)
-        hist, calib = history_calibration(scm, s.dataset, ep, boots, 200, req.seed)
+        hist, calib = history_calibration(scm, s.model_data, ep, boots, 200, req.seed)
         P = np.array([[f.p for f in b.batch_failure(ep, [[], acts], 200, req.seed, calib)] for b in boots])
         out["calibrated"] = {
             "history": hist, "calibration": calib,
@@ -85,8 +86,18 @@ def recommend_action(req: RecommendRequest):
     cfg = OptimizerConfig(target=req.target, max_actions=req.max_actions, quantile=req.quantile,
                           knobs=tuple(req.knobs) if req.knobs else None, history_check=req.history_check,
                           seed=s.seed)
-    rec = recommend(scm, s.dataset, ep, cfg, boots=s.bootstraps(cfg.n_boot))
+    rec = recommend(scm, s.model_data, ep, cfg, boots=s.bootstraps(cfg.n_boot))
     out = {"dataset_id": s.id, "recommendation": rec.to_dict(), "seconds": round(time.time() - t0, 2)}
+    with s.lock:
+        dyn = dynamic_summary(s)["change"]
+    if dyn["detected"]:
+        top = dyn["links"][0] if dyn["links"] else None
+        msg = (f"Regime change detected around minute {dyn['change_at']:,}"
+               + (f": the {top['source']} -> {top['target']} link changed from {top['before']:.3g} to {top['after']:.3g}" if top else "")
+               + ". The plant may now behave outside the range of the data, so this recommendation is less reliable."
+               + ("" if s.adapted else " Consider re-learning from data since the change."))
+        out["recommendation"]["warnings"].insert(0, msg)
+    out["regime_change"] = dyn
     if req.verify_in_simulator:
         checks = [("no action", [])]
         for r in ([rec.best] if rec.best else []) + rec.alternatives:

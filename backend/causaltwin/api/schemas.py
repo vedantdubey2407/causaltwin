@@ -30,6 +30,14 @@ class DiscoverRequest(BaseModel):
     method: Literal["pcmci+", "granger"] = "pcmci+"
     tau_max: int = Field(2, ge=1, le=5)
     alpha: float = Field(0.01, gt=0, lt=0.2)
+    adaptive: bool = Field(False, description="If a regime change is detected, learn only from data after it")
+
+
+class EffectCheckRequest(BaseModel):
+    dataset_id: str | None = None
+    treatment: str = "pump_speed"
+    outcome: str = "temperature"
+    horizon: int = Field(10, ge=1, le=120)
 
 
 class Action(BaseModel):

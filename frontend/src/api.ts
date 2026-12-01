@@ -58,7 +58,7 @@ export type ActionResult = { actions: { variable: string; kind: string; value: n
 export type Recommendation = { feasible: boolean; target: number; before: ActionResult; best: ActionResult | null;
   alternatives: ActionResult[]; explanation: string[]; risk_by_trip: Record<string, number>; n_candidates: number;
   n_checked: number; assumptions: string[]; warnings: string[]; history: any; calibration: [number, number] };
-export type RecResponse = { recommendation: Recommendation; seconds: number;
+export type RecResponse = { recommendation: Recommendation; seconds: number; regime_change?: Dynamic["change"];
   ground_truth_check?: { label: string; results: (Estimate & { action: string })[] } };
 export type Series = { t: number[]; series: Record<string, (number | null)[]>; trip_limits: Record<string, number>;
   latest: Record<string, number | null>; regime: { label: string; fouled: boolean[] } | null; step_minutes: number };
@@ -67,13 +67,25 @@ export type CompareRow = { target: number; method: string; action: string; cost:
   pred_p?: number; true_p: number; true_lo: number; true_hi: number; met_target: boolean; worse_than_no_action: boolean;
   oracle_single_cost: number | null };
 export type Episode = { load: number; ambient_temp: number; horizon: number };
+export type LinkChange = { source: string; target: string; lag: number; before: number; after: number; z: number; relative_change: number };
+export type Dynamic = { adapted_model: boolean;
+  change: { detected: boolean; change_at: number | null; note: string; max_z: number; links: LinkChange[] };
+  windows: { start: number; end: number; edges: string[] }[]; stability: Record<string, number>;
+  timeline: { start: number; end: number; mid: number; n_links: number; coef: Record<string, number | null> }[]; tracked_links: string[] };
+export type EffectCheck = { treatment: string; outcome: string; horizon_minutes: number; rows: number; adjusted_for: string[];
+  naive_effect: number; adjusted_effect: number; sign_flip: boolean; all_passed: boolean; interpretation: string; caveat: string;
+  refutations: { test: string; new_effect: number; relative_change: number; p_value: number | null; passed: boolean; rule: string }[] };
 
 export const api = {
   health: () => call<{ status: string }>("/api/health"),
   status: () => call<Status>("/api/simulator/status"),
   generate: (scenario: string, seed: number, n_steps = 10000) => post<Generated>("/api/simulator/generate", { scenario, seed, n_steps }),
   series: (id: string, every = 5, last = 3000) => call<Series>(`/api/simulator/series?dataset_id=${id}&every=${every}&last=${last}`),
-  discover: (id: string) => post<Discovered>("/api/causal/discover", { dataset_id: id }),
+  discover: (id: string, adaptive = false) => post<Discovered & { adapted: boolean; adaptation_note: string | null; rows_used: number }>(
+    "/api/causal/discover", { dataset_id: id, adaptive }),
+  dynamic: (id: string) => call<Dynamic>(`/api/causal/dynamic?dataset_id=${id}`),
+  effectCheck: (id: string, treatment: string, outcome: string, horizon = 10) =>
+    post<EffectCheck>("/api/causal/effect-check", { dataset_id: id, treatment, outcome, horizon }),
   graph: (id: string, truth: boolean) => call<GraphWithTruth>(`/api/causal/graph?dataset_id=${id}&include_truth=${truth}`),
   seeing: (id: string) => call<{ rows: { variable: string; p_fail_when_low: number; p_fail_when_high: number;
     difference: number; correlation: number }[] }>(`/api/causal/observational?dataset_id=${id}`),

@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Area, ComposedChart, CartesianGrid, Legend, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { api, type SimResult } from "../api";
+import { EffectCheck } from "../components/EffectCheck";
 import { Button, ErrorNote, Note, Page, Panel, RiskScale, Toggle, TruthTag, Working } from "../components/ui";
 import { nice, niceAction, num, pct, useApp } from "../state";
 
@@ -88,6 +89,7 @@ export function WhatIf() {
             <Panel title="Machine temperature during the episode" note="Line = average of simulated futures; band = 10–90% with the change">
               <TrajChart res={res} v="temperature" />
             </Panel>
+            {knobs.has(res.actions.split(" ")[0]) && <EffectCheck treatment={res.actions.split(" ")[0]} outcome="temperature" />}
             {res.ground_truth_check && (
               <Panel tone="truth" title={<span className="flex items-center gap-2">Check in the real simulator <TruthTag /></span>}>
                 <p className="text-[14.5px]">True failure risk: {pct(res.ground_truth_check.no_action.p)} without the change,

@@ -44,7 +44,14 @@ class Session:
     graph_params: dict | None = None
     scm: FittedSCM | None = None
     boots: list[FittedSCM] | None = None
+    fit_data: ObservationalDataset | None = None   # data the model is fitted on (full history or post-change)
+    adapted: bool = False
+    dynamic: dict | None = None
     lock: threading.RLock = field(default_factory=threading.RLock)
+
+    @property
+    def model_data(self) -> ObservationalDataset:
+        return self.fit_data if self.fit_data is not None else self.dataset
 
     def require_model(self) -> FittedSCM:
         if self.scm is None:
@@ -55,7 +62,7 @@ class Session:
         with self.lock:
             scm = self.require_model()
             if self.boots is None or len(self.boots) < n_boot:
-                self.boots = scm.bootstrap(self.dataset, n_boot, seed=self.seed + 1000)
+                self.boots = scm.bootstrap(self.model_data, n_boot, seed=self.seed + 1000)
             return self.boots[:n_boot]
 
 

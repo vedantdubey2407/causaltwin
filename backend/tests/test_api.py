@@ -123,3 +123,20 @@ def test_compare_job_runs_and_reports_every_method(client, ds):
     methods = {r["method"] for r in st["result"]["rows"]}
     assert {"CausalTwin", "B1 what-if (all sensors)", "B2 SHAP (drivers)", "No action"} <= methods
     assert client.get("/api/jobs/nope").status_code == 404
+
+
+def test_dynamic_endpoint_reports_change_test_and_stability(client, ds):
+    d = client.get("/api/causal/dynamic", params={"dataset_id": ds}).json()
+    assert d["change"]["detected"] is False and d["stability"] and len(d["timeline"]) >= 3
+
+
+def test_effect_check_endpoint(client, ds):
+    r = client.post("/api/causal/effect-check", json={"dataset_id": ds, "treatment": "pump_speed", "outcome": "temperature"})
+    assert r.status_code == 200 and r.json()["adjusted_effect"] < 0 and len(r.json()["refutations"]) == 3
+    assert client.post("/api/causal/effect-check", json={"dataset_id": ds, "treatment": "warp"}).status_code == 400
+
+
+def test_adaptive_discovery_on_regime_shift(client):
+    did = client.post("/api/simulator/generate", json={"scenario": "regime_shift", "seed": 0}).json()["dataset_id"]
+    r = client.post("/api/causal/discover", json={"dataset_id": did, "adaptive": True}).json()
+    assert r["adapted"] and r["rows_used"] < 10000

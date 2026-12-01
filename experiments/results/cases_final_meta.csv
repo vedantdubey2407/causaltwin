@@ -1,0 +1,71 @@
+scenario,seed,seconds,xgb_holdout_auc_all,xgb_holdout_auc_drivers,n_edges,scm_warnings
+clean,200,96.5,0.9919376567389998,0.9879020438617528,21,Not used in the model because direction is unknown: temperature — coolant_outlet_temp
+clean,201,88.4,,,21,"Not used in the model because direction is unknown: ambient_temp — temperature, ambient_temp — coolant_outlet_temp, load — temperature, temperature — oil_temp, temperature — coolant_outlet_temp"
+clean,202,95.5,,,21,Not used in the model because direction is unknown: temperature — oil_temp
+clean,203,94.2,0.9662454844405566,0.9681181254151076,22,"Not used in the model because direction is unknown: humidity — oil_temp, load — motor_current"
+clean,204,94.4,,,19,"Not used in the model because direction is unknown: ambient_temp — coolant_outlet_temp, temperature — fan_speed, temperature — oil_temp, fan_speed — coolant_outlet_temp"
+clean,205,93.3,,,21,"Not used in the model because direction is unknown: temperature — oil_temp, fan_speed — coolant_outlet_temp"
+clean,206,91.0,0.945266624623362,0.9468866932940929,21,Not used in the model because direction is unknown: temperature — coolant_outlet_temp
+clean,207,90.7,,,24,Not used in the model because direction is unknown: temperature — oil_temp
+clean,208,89.7,0.9609342098230986,0.9363272941050719,22,"Not used in the model because direction is unknown: temperature — oil_temp, fan_speed — coolant_outlet_temp"
+clean,209,91.6,0.9632213782835801,0.968325537542525,21,Not used in the model because direction is unknown: fan_speed — coolant_outlet_temp
+high_noise,200,97.7,0.7477761534713139,0.7076812597778974,35,"Not used in the model because direction is unknown: pump_speed — coolant_outlet_temp, coolant_flow — coolant_outlet_temp, temperature — coolant_outlet_temp, degradation — acoustic_emission"
+high_noise,201,99.1,0.5177199645886283,0.4579000403885459,32,"Not used in the model because direction is unknown: pump_speed — coolant_flow, pump_speed — coolant_outlet_temp, coolant_flow — coolant_pressure, coolant_flow — coolant_outlet_temp, temperature — fan_speed, temperature — oil_temp, temperature — coolant_outlet_temp, fan_speed — coolant_outlet_temp"
+high_noise,202,103.2,0.7508964199984514,0.7507023204191725,34,"Not used in the model because direction is unknown: load — temperature, pump_speed — coolant_outlet_temp, coolant_flow — coolant_outlet_temp, temperature — coolant_outlet_temp"
+high_noise,203,102.5,0.7659696406443619,0.7650924204874019,35,"Not used in the model because direction is unknown: ambient_temp — humidity, load — temperature, pump_speed — coolant_flow, pump_speed — coolant_outlet_temp, temperature — fan_speed, temperature — vibration, temperature — coolant_outlet_temp"
+high_noise,204,122.6,0.8272589493457425,0.8256275748713898,32,"Not used in the model because direction is unknown: load — temperature, pump_speed — coolant_outlet_temp, coolant_flow — coolant_outlet_temp"
+high_noise,205,102.7,0.7177093929885272,0.7156856116368197,33,"Not used in the model because direction is unknown: pump_speed — coolant_outlet_temp, coolant_flow — coolant_outlet_temp, temperature — fan_speed, temperature — coolant_outlet_temp"
+high_noise,206,107.8,0.7700232088043723,0.7851887898979312,39,"Not used in the model because direction is unknown: load — temperature, pump_speed — coolant_outlet_temp, temperature — fan_speed, temperature — coolant_outlet_temp"
+high_noise,207,100.0,0.7172194694441635,0.7018825631172683,36,"Not used in the model because direction is unknown: pump_speed — coolant_outlet_temp, temperature — fan_speed, temperature — coolant_outlet_temp, vibration — coolant_outlet_temp"
+high_noise,208,98.8,0.8592278225430399,0.8497530916009176,32,"Not used in the model because direction is unknown: load — motor_current, pump_speed — coolant_outlet_temp, coolant_flow — coolant_outlet_temp, temperature — fan_speed, temperature — coolant_outlet_temp, fan_speed — coolant_outlet_temp"
+high_noise,209,100.2,0.8940691816643593,0.8736658035515904,31,"Not used in the model because direction is unknown: pump_speed — coolant_outlet_temp, coolant_flow — coolant_outlet_temp, temperature — oil_temp, temperature — coolant_outlet_temp, fan_speed — coolant_outlet_temp"
+hidden_confounder,200,48.0,0.9896637384046449,0.9888317448474135,17,"Not used in the model because direction is unknown: temperature — fan_speed, temperature — oil_temp, temperature — coolant_outlet_temp, fan_speed — coolant_outlet_temp"
+hidden_confounder,201,46.9,,,20,"Not used in the model because direction is unknown: ambient_temp — coolant_outlet_temp, temperature — vibration"
+hidden_confounder,202,46.8,,,20,
+hidden_confounder,203,45.9,0.9617355947579013,0.9622231941812056,18,"Not used in the model because direction is unknown: humidity — oil_temp, temperature — coolant_outlet_temp"
+hidden_confounder,204,46.3,,,17,"Not used in the model because direction is unknown: ambient_temp — coolant_outlet_temp, fan_speed — coolant_outlet_temp"
+hidden_confounder,205,44.9,,,20,Not used in the model because direction is unknown: temperature — fan_speed
+hidden_confounder,206,46.7,0.9410160465279238,0.9408688949618107,22,
+hidden_confounder,207,47.3,,,21,"Not used in the model because direction is unknown: temperature — oil_temp, temperature — coolant_outlet_temp"
+hidden_confounder,208,50.3,0.9609106942440275,0.9476083587194699,21,
+hidden_confounder,209,49.7,0.9635792429327467,0.9645886047637291,19,Not used in the model because direction is unknown: temperature — fan_speed
+regime_shift,200,101.6,0.8140675246955497,0.7789064407806545,26,"Not used in the model because direction is unknown: coolant_flow — coolant_outlet_temp, temperature — coolant_outlet_temp"
+regime_shift,201,94.4,0.9039250005029472,0.827098798961917,24,"Not used in the model because direction is unknown: coolant_flow — coolant_outlet_temp, temperature — oil_temp, temperature — coolant_outlet_temp, fan_speed — coolant_outlet_temp"
+regime_shift,202,87.6,0.7169361117941152,0.7343255675764282,26,"Not used in the model because direction is unknown: coolant_flow — coolant_outlet_temp, temperature — coolant_outlet_temp"
+regime_shift,203,90.9,0.862804939051681,0.8574994076297291,26,"Not used in the model because direction is unknown: humidity — oil_temp, load — motor_current, coolant_flow — coolant_outlet_temp"
+regime_shift,204,90.1,0.8919927487428161,0.8763632588002874,24,"Not used in the model because direction is unknown: coolant_flow — coolant_outlet_temp, temperature — oil_temp, temperature — coolant_outlet_temp, fan_speed — coolant_outlet_temp"
+regime_shift,205,84.4,0.8053039795799978,0.8167850098619328,25,"Not used in the model because direction is unknown: pump_speed — coolant_outlet_temp, coolant_flow — coolant_outlet_temp, temperature — oil_temp, fan_speed — coolant_outlet_temp | Contemporaneous cycle [('pump_speed', 'coolant_flow'), ('coolant_flow', 'coolant_pressure'), ('coolant_pressure', 'pump_speed')] broken by dropping its last link."
+regime_shift,206,89.0,0.9420865326766394,0.941457370981064,21,"Not used in the model because direction is unknown: pump_speed — coolant_outlet_temp, coolant_flow — coolant_outlet_temp, temperature — fan_speed, temperature — oil_temp, temperature — coolant_outlet_temp, fan_speed — coolant_outlet_temp"
+regime_shift,207,94.5,,,26,"Not used in the model because direction is unknown: coolant_flow — coolant_outlet_temp, temperature — oil_temp"
+regime_shift,208,100.6,0.8186486483280127,0.8301764463726645,26,"Not used in the model because direction is unknown: ambient_temp — temperature, temperature — oil_temp, fan_speed — coolant_outlet_temp"
+regime_shift,209,104.3,0.8766184140478133,0.8860128059026102,29,Not used in the model because direction is unknown: fan_speed — coolant_outlet_temp
+unseen_params,200,96.9,0.8193183697089947,0.7803731605489419,21,Not used in the model because direction is unknown: temperature — coolant_outlet_temp
+unseen_params,201,91.8,0.9318567524809435,0.8995011146267797,21,"Not used in the model because direction is unknown: ambient_temp — temperature, ambient_temp — coolant_outlet_temp, load — temperature, temperature — fan_speed, temperature — oil_temp, temperature — coolant_outlet_temp"
+unseen_params,202,92.0,,,23,Not used in the model because direction is unknown: temperature — oil_temp
+unseen_params,203,90.9,,,24,"Not used in the model because direction is unknown: humidity — oil_temp, load — motor_current"
+unseen_params,204,94.5,0.7899092359923379,0.7894219786593124,19,"Not used in the model because direction is unknown: ambient_temp — coolant_outlet_temp, temperature — fan_speed, temperature — oil_temp, fan_speed — coolant_outlet_temp"
+unseen_params,205,90.7,,,21,Not used in the model because direction is unknown: temperature — oil_temp
+unseen_params,206,91.4,0.9585227272727272,0.9586482427828582,22,Not used in the model because direction is unknown: temperature — coolant_outlet_temp
+unseen_params,207,97.2,0.9683990471097282,0.9419210948514756,24,"Not used in the model because direction is unknown: temperature — oil_temp, temperature — coolant_outlet_temp, fan_speed — coolant_outlet_temp"
+unseen_params,208,85.9,,,21,"Not used in the model because direction is unknown: temperature — fan_speed, temperature — oil_temp, temperature — coolant_outlet_temp"
+unseen_params,209,85.5,,,25,Not used in the model because direction is unknown: temperature — fan_speed
+missing_data,200,92.1,0.9907118726368866,0.9845133725939545,19,Not used in the model because direction is unknown: fan_speed — coolant_outlet_temp
+missing_data,201,85.7,,,17,Not used in the model because direction is unknown: humidity — oil_temp
+missing_data,202,92.3,,,19,Not used in the model because direction is unknown: temperature — fan_speed
+missing_data,203,87.5,0.9653885406035865,0.9657368259059468,19,Not used in the model because direction is unknown: ambient_temp — vibration
+missing_data,204,95.4,,,19,Not used in the model because direction is unknown: temperature — oil_temp
+missing_data,205,96.4,,,21,
+missing_data,206,98.1,0.9376357648377829,0.9400140144348679,18,"Not used in the model because direction is unknown: temperature — fan_speed, temperature — oil_temp"
+missing_data,207,95.6,,,18,Not used in the model because direction is unknown: temperature — fan_speed
+missing_data,208,94.7,0.949763240874352,0.9127422371866816,20,Not used in the model because direction is unknown: ambient_temp — coolant_outlet_temp
+missing_data,209,97.1,0.958983205595535,0.9607392657810281,21,Not used in the model because direction is unknown: lube_rate — vibration
+strong_nonlinearity,200,94.9,0.9867433332961255,0.9770921004163551,23,'acoustic_emission' has no discovered causes; modelled as independent noise around its mean. | Not used in the model because direction is unknown: temperature — coolant_outlet_temp
+strong_nonlinearity,201,93.9,,,22,"Not used in the model because direction is unknown: ambient_temp — temperature, ambient_temp — coolant_outlet_temp, temperature — oil_temp, temperature — coolant_outlet_temp"
+strong_nonlinearity,202,92.7,,,21,"Not used in the model because direction is unknown: temperature — oil_temp, fan_speed — degradation"
+strong_nonlinearity,203,96.8,0.9455926282983744,0.9440077352667697,24,"Not used in the model because direction is unknown: humidity — oil_temp, load — motor_current"
+strong_nonlinearity,204,96.1,,,21,"Not used in the model because direction is unknown: ambient_temp — coolant_outlet_temp, temperature — oil_temp, fan_speed — acoustic_emission, fan_speed — coolant_outlet_temp"
+strong_nonlinearity,205,96.9,,,24,"Not used in the model because direction is unknown: temperature — oil_temp, fan_speed — coolant_outlet_temp"
+strong_nonlinearity,206,95.3,0.9680628740660535,0.9741832771684648,20,"Not used in the model because direction is unknown: temperature — coolant_outlet_temp, fan_speed — coolant_outlet_temp"
+strong_nonlinearity,207,92.6,,,26,"Not used in the model because direction is unknown: temperature — oil_temp, fan_speed — vibration, degradation — acoustic_emission"
+strong_nonlinearity,208,92.9,0.9746562680856086,0.9734997256138104,22,"Not used in the model because direction is unknown: temperature — fan_speed, temperature — oil_temp, fan_speed — coolant_outlet_temp, degradation — acoustic_emission"
+strong_nonlinearity,209,97.6,0.9296117419546785,0.9311627906976743,21,"Not used in the model because direction is unknown: temperature — fan_speed, temperature — degradation, fan_speed — degradation, fan_speed — coolant_outlet_temp"

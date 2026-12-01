@@ -55,4 +55,10 @@ for r in dash:
     app.router.routes.remove(r)
     app.router.routes.append(r)
 
-uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", 7860)))
+# Hugging Face tells Gradio apps where to listen via GRADIO_SERVER_NAME / GRADIO_SERVER_PORT (on ZeroGPU the
+# platform may keep 7860 for itself), so use those first, exactly as gr.Blocks.launch() would.
+host = os.environ.get("GRADIO_SERVER_NAME") or "0.0.0.0"
+port = int(os.environ.get("GRADIO_SERVER_PORT") or os.environ.get("PORT") or 7860)
+print("CausalTwin listening on", host, port, "| port env:",
+      {k: v for k, v in os.environ.items() if "PORT" in k or "SERVER_NAME" in k}, flush=True)
+uvicorn.run(app, host=host, port=port)

@@ -12,3 +12,25 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 pytest
 ```
+
+## Run the API
+```bash
+uvicorn causaltwin.api.main:app --app-dir backend --port 8000
+# interactive docs: http://localhost:8000/docs
+```
+
+| Endpoint | What it does |
+|---|---|
+| `GET /api/health` | Liveness |
+| `POST /api/simulator/generate` | Simulate plant history for a scenario (SIMULATED data) |
+| `GET /api/simulator/status` | Datasets in memory, system spec, scenarios |
+| `GET /api/simulator/series` | Down-sampled sensor series for monitoring |
+| `POST /api/causal/discover` | PCMCI+ (or Granger) on observational data; fits the structural model |
+| `GET /api/causal/graph` | Discovered graph; `include_truth=true` adds the labelled ground truth + recovery metrics |
+| `GET /api/causal/observational` | "Seeing": failure rate when each variable was high vs low |
+| `POST /api/intervention/simulate` | What-if: estimated P(failure \| do(actions)), uncertainty, trajectories, optional ground-truth check |
+| `POST /api/intervention/recommend` | Cheapest action meeting a risk target, with explanation and alternatives |
+| `POST /api/scenarios/compare` | Job: CausalTwin vs baselines, each action applied in the ground-truth simulator |
+| `GET /api/jobs/{id}` | Job status / result |
+| `POST /api/evaluation/run` | Job: quick single-case evaluation (exploration only) |
+| `GET /api/evaluation/results` | Reported evaluation summaries (`config=final` or `eval`) |

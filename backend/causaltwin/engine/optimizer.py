@@ -161,6 +161,34 @@ def _residual_notes(scm: FittedSCM, breakdown: dict[str, float]) -> list[str]:
     return notes
 
 
+def history_calibration(scm: FittedSCM, dataset: ObservationalDataset, episode: Episode, boots: list[FittedSCM],
+                        n_runs: int = 200, seed: int = 1) -> tuple[dict, tuple[float, float]]:
+    """History check (model calibration against data). For historical moments with similar driver levels we
+    know the worst approach to the trip limits over the next horizon ("severity", in sd units). If the
+    model's no-action severity distribution is less dangerous than history, map it onto history with a
+    monotone affine map a + b * severity fitted on the 50th and 90th percentiles (b >= 1: spread is never
+    narrowed); every action is then judged with the same map. Typical cause: a driver's effect the
+    discovery missed (level) or too little process noise in the fitted model (spread). One-sided: the map
+    is used only if it makes the no-action risk higher, never lower.
+    Returns (history summary, (a, b)); (0, 1) means no adjustment."""
+    hist = history_risk(dataset, episode.during, episode.horizon)
+    calib = (0.0, 1.0)
+    if not hist.get("available"):
+        return hist, calib
+    hs = history_severity(dataset, episode.during, scm.obs_sd, episode.horizon)
+    sev0 = np.concatenate([b.batch_severity(episode, [[]], n_runs, seed)[0] for b in boots])
+    hist["model_no_action"] = float(np.mean(sev0 > 0))
+    if len(hs) >= 30:
+        hq, mq = np.quantile(hs, [0.5, 0.9]), np.quantile(sev0, [0.5, 0.9])
+        b = max(1.0, float((hq[1] - hq[0]) / max(mq[1] - mq[0], 1e-9)))
+        a = float(hq[0] - b * mq[0])
+        if np.mean(a + b * sev0 > 0) > hist["model_no_action"]:
+            calib = (a, b)
+            hist["calibrated_no_action"] = float(np.mean(a + b * sev0 > 0))
+            hist["margin_by_variable"] = {r.variable: (a / b) * scm.obs_sd[r.variable] for r in scm.spec.trip_rules}
+    return hist, calib
+
+
 def recommend(scm: FittedSCM, dataset: ObservationalDataset, episode: Episode,
               cfg: OptimizerConfig | None = None, boots: list[FittedSCM] | None = None) -> Recommendation:
     cfg = cfg or OptimizerConfig()
@@ -168,27 +196,8 @@ def recommend(scm: FittedSCM, dataset: ObservationalDataset, episode: Episode,
     costs = np.array([cost_of(scm.spec, c) for c in cands])
     # pass 1: screen everything with the main model
     boots = boots if boots is not None else scm.bootstrap(dataset, cfg.n_boot, seed=cfg.seed + 1000)
-    # History check (model calibration against data). For historical moments with similar driver levels we
-    # know the worst approach to the trip limits over the next horizon ("severity", in sd units). If the
-    # model's no-action severity distribution is less dangerous than history, map it onto history with
-    # a monotone affine map a + b * severity fitted on the 50th and 90th percentiles (b >= 1: spread is
-    # never narrowed), and judge every action with the same map. Typical cause: a driver's effect the
-    # discovery missed (level) or too little process noise in the fitted model (spread). One-sided: the
-    # map is used only if it makes the no-action risk higher, never lower.
-    hist = history_risk(dataset, episode.during, episode.horizon) if cfg.history_check else {"available": False}
-    calib = (0.0, 1.0)
-    if hist.get("available"):
-        hs = history_severity(dataset, episode.during, scm.obs_sd, episode.horizon)
-        sev0 = np.concatenate([b.batch_severity(episode, [[]], cfg.n_runs_check, cfg.seed + 1)[0] for b in boots])
-        hist["model_no_action"] = float(np.mean(sev0 > 0))
-        if len(hs) >= 30:
-            hq, mq = np.quantile(hs, [0.5, 0.9]), np.quantile(sev0, [0.5, 0.9])
-            b = max(1.0, float((hq[1] - hq[0]) / max(mq[1] - mq[0], 1e-9)))
-            a = float(hq[0] - b * mq[0])
-            if np.mean(a + b * sev0 > 0) > hist["model_no_action"]:
-                calib = (a, b)
-                hist["calibrated_no_action"] = float(np.mean(a + b * sev0 > 0))
-                hist["margin_by_variable"] = {r.variable: (a / b) * scm.obs_sd[r.variable] for r in scm.spec.trip_rules}
+    hist, calib = history_calibration(scm, dataset, episode, boots, cfg.n_runs_check, cfg.seed + 1) \
+        if cfg.history_check else ({"available": False}, (0.0, 1.0))
     screen = scm.batch_failure(episode, [[]] + cands, n_runs=cfg.n_runs_screen, seed=cfg.seed, calibration=calib)
     p_screen = np.array([f.p for f in screen[1:]])
     # drop dominated combinations: extra knobs must buy a real reduction over each part alone

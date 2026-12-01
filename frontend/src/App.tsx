@@ -4,6 +4,7 @@ import { Assumptions } from "./pages/Assumptions";
 import { CausalMap } from "./pages/CausalMap";
 import { Evaluation } from "./pages/Evaluation";
 import { Overview } from "./pages/Overview";
+import { RealData } from "./pages/RealData";
 import { Recommend } from "./pages/Recommend";
 import { SeeingDoing } from "./pages/SeeingDoing";
 import { Sensors } from "./pages/Sensors";
@@ -33,6 +34,7 @@ export default function App() {
         {route === "recommend" && <Recommend />}
         {route === "seeing" && <SeeingDoing />}
         {route === "evaluation" && <Evaluation />}
+        {route === "realdata" && <RealData />}
         {route === "assumptions" && <Assumptions />}
       </Shell>
     </AppProvider>

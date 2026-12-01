@@ -140,3 +140,14 @@ def test_adaptive_discovery_on_regime_shift(client):
     did = client.post("/api/simulator/generate", json={"scenario": "regime_shift", "seed": 0}).json()["dataset_id"]
     r = client.post("/api/causal/discover", json={"dataset_id": did, "adaptive": True}).json()
     assert r["adapted"] and r["rows_used"] < 10000
+
+
+def test_realdata_endpoint_serves_precomputed_showcase_or_404(client):
+    from causaltwin.common.config import ROOT
+    r = client.get("/api/evaluation/realdata")
+    if (ROOT / "experiments" / "results" / "cmapss_fd001.json").exists():
+        assert r.status_code == 200
+        d = r.json()
+        assert d["engines"] == 100 and all(0 <= l["frequency"] <= 1 for l in d["links"])
+    else:
+        assert r.status_code == 404

@@ -95,25 +95,7 @@ def run_pcmciplus(dataset: ObservationalDataset, tau_max: int = 2, pc_alpha: flo
     frame = pp.DataFrame(data, var_names=names, missing_flag=MISSING_FLAG if has_nan else None)
     pcmci = PCMCI(dataframe=frame, cond_ind_test=ParCorr(significance="analytic"), verbosity=0)
     res = pcmci.run_pcmciplus(tau_min=0, tau_max=tau_max, pc_alpha=pc_alpha)
-    graph, val, pval = res["graph"], res["val_matrix"], res["p_matrix"]
-
-    edges: list[DiscoveredEdge] = []
-    n = len(names)
-    for i in range(n):
-        for j in range(n):
-            for lag in range(tau_max + 1):
-                g = graph[i, j, lag]
-                if lag > 0 and g == "-->":
-                    edges.append(DiscoveredEdge(names[i], names[j], lag, "directed",
-                                                float(val[i, j, lag]), float(pval[i, j, lag])))
-                elif lag == 0 and i != j:
-                    if g == "-->":
-                        edges.append(DiscoveredEdge(names[i], names[j], 0, "directed",
-                                                    float(val[i, j, 0]), float(pval[i, j, 0])))
-                    elif g in ("o-o", "x-x") and i < j:  # store once
-                        kind = "undirected" if g == "o-o" else "conflicting"
-                        edges.append(DiscoveredEdge(names[i], names[j], 0, kind,
-                                                    float(val[i, j, 0]), float(pval[i, j, 0])))
+    edges = edges_from_tigramite(names, res, tau_max)
     warnings = _common_warnings(df)
     unresolved = sum(e.kind != "directed" for e in edges)
     if unresolved:
@@ -156,6 +138,29 @@ def run_granger(dataset: ObservationalDataset, tau_max: int = 2, alpha: float = 
         "confounders or mediators and must not be read as interventional causation."]
     return CausalGraph(names, edges, "granger", tau_max, alpha, warnings,
                        {"n_samples": int(len(df)), **dataset.meta})
+
+
+def edges_from_tigramite(names: list[str], res: dict, tau_max: int) -> list[DiscoveredEdge]:
+    """Convert Tigramite's graph array into DiscoveredEdges, keeping undirected/conflicting links as such."""
+    graph, val, pval = res["graph"], res["val_matrix"], res["p_matrix"]
+    edges: list[DiscoveredEdge] = []
+    n = len(names)
+    for i in range(n):
+        for j in range(n):
+            for lag in range(tau_max + 1):
+                g = graph[i, j, lag]
+                if lag > 0 and g == "-->":
+                    edges.append(DiscoveredEdge(names[i], names[j], lag, "directed",
+                                                float(val[i, j, lag]), float(pval[i, j, lag])))
+                elif lag == 0 and i != j:
+                    if g == "-->":
+                        edges.append(DiscoveredEdge(names[i], names[j], 0, "directed",
+                                                    float(val[i, j, 0]), float(pval[i, j, 0])))
+                    elif g in ("o-o", "x-x") and i < j:  # store once
+                        kind = "undirected" if g == "o-o" else "conflicting"
+                        edges.append(DiscoveredEdge(names[i], names[j], 0, kind,
+                                                    float(val[i, j, 0]), float(pval[i, j, 0])))
+    return edges
 
 
 METHODS = {"pcmci+": run_pcmciplus, "granger": run_granger}

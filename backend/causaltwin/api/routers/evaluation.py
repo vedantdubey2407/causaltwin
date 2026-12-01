@@ -51,3 +51,13 @@ def run_one(req: EvaluationRunRequest):
 
     job = JOBS.submit("evaluation", work)
     return {"job_id": job.id, "status": job.status}
+
+
+@router.get("/realdata")
+def real_data_showcase():
+    """Precomputed real-data showcase (NASA C-MAPSS FD001), written by scripts/run_cmapss_showcase.py."""
+    import json
+    f = RES / "cmapss_fd001.json"
+    if not f.exists():
+        raise NotFound("Real-data showcase not computed. Run scripts/run_cmapss_showcase.py with the C-MAPSS files.")
+    return json.loads(f.read_text())

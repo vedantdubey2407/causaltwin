@@ -99,6 +99,7 @@ export const api = {
     post<{ job_id: string }>("/api/scenarios/compare", { dataset_id: id, target, episode }),
   job: <T,>(jid: string) => call<Job<T>>(`/api/jobs/${jid}`),
   results: (config: "final" | "eval") => call<any>(`/api/evaluation/results?config=${config}`),
+  realdata: () => call<any>("/api/evaluation/realdata"),
 };
 
 export async function pollJob<T>(jid: string, onTick?: (j: Job<T>) => void, everyMs = 1500): Promise<T> {

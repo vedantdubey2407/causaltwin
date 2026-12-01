@@ -9,6 +9,7 @@ export const ROUTES = [
   { id: "recommend", label: "Recommend", hint: "Cheapest action that meets a target" },
   { id: "seeing", label: "Seeing vs doing", hint: "Correlation-based tools vs CausalTwin" },
   { id: "evaluation", label: "Evaluation", hint: "Held-out results" },
+  { id: "realdata", label: "Real data", hint: "NASA turbofan engines" },
   { id: "assumptions", label: "Assumptions", hint: "What the method relies on" },
 ] as const;
 export type Route = (typeof ROUTES)[number]["id"];
@@ -16,7 +17,7 @@ export type Route = (typeof ROUTES)[number]["id"];
 export function Shell({ route, go, children }: { route: Route; go: (r: Route) => void; children: ReactNode }) {
   return (
     <div className="h-full grid grid-cols-[232px_1fr] grid-rows-[auto_1fr] max-md:grid-cols-1">
-      <StatusStrip />
+      <StatusStrip real={route === "realdata"} />
       <nav className="row-start-2 bg-[#d5dade] border-r border-rule overflow-y-auto max-md:hidden" aria-label="Sections">
         <ul className="py-3">
           {ROUTES.map((r) => (
@@ -38,7 +39,7 @@ export function Shell({ route, go, children }: { route: Route; go: (r: Route) =>
   );
 }
 
-function StatusStrip() {
+function StatusStrip({ real = false }: { real?: boolean }) {
   const { phase, data, scenarios, load, error } = useApp();
   const [scenario, setScenario] = useState("clean");
   const [seed, setSeed] = useState(0);
@@ -52,10 +53,14 @@ function StatusStrip() {
     <header className="col-span-2 max-md:col-span-1 bg-ink text-[#e9edf0] flex flex-wrap items-center gap-x-6 gap-y-2 px-5 py-2.5">
       <div className="flex items-baseline gap-3">
         <span className="font-semibold text-[17px] tracking-[0.01em]">CausalTwin</span>
-        <span className="text-[13px] text-[#aab3bb]">Cooling unit 1</span>
+        <span className="text-[13px] text-[#aab3bb]">{real ? "NASA C-MAPSS FD001" : "Cooling unit 1"}</span>
       </div>
+      {real ? (
+        <span className="text-[12px] px-1.5 py-px border border-[#aab3bb] text-[#cfd6dc]" title="External data set with no known causal graph">External data, no ground truth</span>
+      ) : (<>
       <span className="text-[12px] px-1.5 py-px border border-amber text-amber" title="All data comes from a simulator with a known causal structure">Simulated data</span>
       <span className={`text-[13.5px] ${phase === "error" ? "text-[#ff9aa6]" : "text-[#cfd6dc]"}`} role="status">{state}</span>
+      </>)}
       <form className="ml-auto flex items-center gap-2 text-[13.5px]" onSubmit={(e) => { e.preventDefault(); load(scenario, seed); }}>
         <label className="sr-only" htmlFor="scen">Scenario</label>
         <select id="scen" value={scenario} onChange={(e) => setScenario(e.target.value)}

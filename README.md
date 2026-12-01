@@ -34,3 +34,12 @@ uvicorn causaltwin.api.main:app --app-dir backend --port 8000
 | `GET /api/jobs/{id}` | Job status / result |
 | `POST /api/evaluation/run` | Job: quick single-case evaluation (exploration only) |
 | `GET /api/evaluation/results` | Reported evaluation summaries (`config=final` or `eval`) |
+
+## Run the dashboard
+```bash
+# terminal 1: API (see above) on :8000
+cd frontend && npm install && npm run dev     # http://localhost:5173 (proxies /api to :8000)
+npm run build                                  # production build in frontend/dist; set VITE_API_URL to the API's URL
+```
+The dashboard only displays values returned by the API. Ground-truth content (true graph, real-simulator checks) is
+opt-in and always tagged "Ground truth (simulator)".

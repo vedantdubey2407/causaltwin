@@ -1,0 +1,10 @@
+[project]
+name = "causaltwin"
+version = "0.1.0"
+description = "Causal digital twin that discovers why a system is failing and recommends the smallest effective intervention."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend"]
+filterwarnings = ["ignore::SyntaxWarning", "ignore::DeprecationWarning"]

@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 
 from causaltwin.common.interventions import FailureEstimate, Intervention, wilson_interval
-from causaltwin.common.spec import ActionableInfo, SystemSpec, TripRule, VariableInfo
+from causaltwin.common.spec import ActionableInfo, Episode, SystemSpec, TripRule, VariableInfo
 
 from .equations import NODES, VAR_NAMES, Ctx, SimParams
 
@@ -38,6 +38,12 @@ class OperatingConditions:
 NORMAL_CONDITIONS = OperatingConditions(load_mean=65.0, ambient_mean=30.0)
 # Upcoming risk episode used for intervention experiments: heavy production on a hot afternoon.
 RISK_CONDITIONS = OperatingConditions(load_mean=92.0, ambient_mean=38.0)
+# The same episode in the engine-facing vocabulary (levels of observed variables).
+RISK_EPISODE = Episode(pre={"load": 65.0, "ambient_temp": 30.0}, during={"load": 92.0, "ambient_temp": 38.0})
+
+
+def conditions(levels: dict[str, float]) -> OperatingConditions:
+    return OperatingConditions(load_mean=levels.get("load", 65.0), ambient_mean=levels.get("ambient_temp", 30.0))
 
 
 def build_spec() -> SystemSpec:

@@ -67,6 +67,16 @@ class SystemSpec:
         return out
 
 
+@dataclass(frozen=True)
+class Episode:
+    """An operating episode both systems can be asked about: exogenous levels (e.g. forecast load and
+    ambient temperature) before and during the episode. Interventions start when the episode starts."""
+    pre: dict[str, float]
+    during: dict[str, float]
+    burn_in: int = 300
+    horizon: int = 120
+
+
 @dataclass
 class ObservationalDataset:
     """Everything the inference engine is allowed to see."""

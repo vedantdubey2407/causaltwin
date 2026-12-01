@@ -94,8 +94,16 @@ class FittedSCM:
 
     # ------------------------------------------------------------------ fitting
     @classmethod
-    def fit(cls, dataset: ObservationalDataset, graph: CausalGraph) -> "FittedSCM":
+    def fit(cls, dataset: ObservationalDataset, graph: CausalGraph, *, bootstrap_seed: int | None = None,
+            block: int = 50, quadratic_choice: dict[str, bool] | None = None) -> "FittedSCM":
+        """Fit every node on its discovered parents.
+
+        With `bootstrap_seed`, each node's regression rows are resampled with a moving-block
+        bootstrap (blocks of `block` steps, respecting autocorrelation) and `quadratic_choice`
+        fixes the model form, giving one draw of parameter uncertainty for a FIXED graph.
+        Residuals are always computed on the original rows so they stay jointly aligned."""
         df = dataset.df[graph.variables]
+        brng = np.random.default_rng(bootstrap_seed) if bootstrap_seed is not None else None
         names = list(graph.variables)
         warnings: list[str] = []
         nodes: dict[str, NodeModel] = {}
@@ -109,7 +117,9 @@ class FittedSCM:
             Y = d["__y"].to_numpy()
             # model selection on a chronological hold-out (last 20%): linear vs linear + squared terms
             quad = False
-            if cols and not (len(parents) == 1 and parents[0] == (y, 1)):
+            if quadratic_choice is not None:
+                quad = quadratic_choice.get(y, False)
+            elif cols and not (len(parents) == 1 and parents[0] == (y, 1)):
                 cut = int(0.8 * len(d))
                 err = {}
                 for q in (False, True):
@@ -118,7 +128,14 @@ class FittedSCM:
                     err[q] = float(np.mean((Y[cut:] - X[cut:] @ c) ** 2))
                 quad = err[True] < 0.97 * err[False]  # require a clear gain
             X = _design(P, centers, quad)
-            coef, *_ = np.linalg.lstsq(X, Y, rcond=None)
+            if brng is not None:
+                n_rows = len(Y)
+                starts = brng.integers(0, max(n_rows - block, 1), size=int(np.ceil(n_rows / block)))
+                rows = (starts[:, None] + np.arange(block)[None, :]).ravel()[:n_rows]
+                rows = np.clip(rows, 0, n_rows - 1)
+                coef, *_ = np.linalg.lstsq(X[rows], Y[rows], rcond=None)
+            else:
+                coef, *_ = np.linalg.lstsq(X, Y, rcond=None)
             r = Y - X @ coef
             r2 = 1 - r.var() / max(Y.var(), 1e-12)
             resid.loc[d.index, y] = r
@@ -155,58 +172,134 @@ class FittedSCM:
                    {v: float(df[v].mean()) for v in names})
 
     # ------------------------------------------------------------------ simulation
-    def simulate(self, episode: Episode, interventions: Sequence[Intervention] = (), n_runs: int = 400,
-                 seed: int = 0) -> Rollout:
-        names, idx = self.names, {n: i for i, n in enumerate(self.names)}
+    def _check(self, interventions: Sequence[Intervention]) -> None:
         for iv in interventions:
-            if iv.variable not in idx:
+            if iv.variable not in self.names:
                 raise ValueError(f"cannot intervene on '{iv.variable}': not in the model")
+            if iv.kind not in ("set", "shift", "scale"):
+                raise ValueError(f"unknown intervention kind {iv.kind!r}")
+
+    def _rollout(self, episode: Episode, action_sets: Sequence[Sequence[Intervention]], n_runs: int,
+                 seed: int, record: bool):
+        """Core loop. The burn-in (no actions yet) is simulated once with `n_runs` rows; at the start
+        of the episode the state is copied to every candidate, so rows = candidates x runs. All
+        candidates reuse the same disturbances (common random numbers), so differences between
+        candidates come from the actions only.
+        Returns (full buffer or None, per-row 'tripped during episode' flags, clip stats)."""
+        names, idx = self.names, {n: i for i, n in enumerate(self.names)}
+        for acts in action_sets:
+            self._check(acts)
+        n_cand, V = len(action_sets), len(names)
+        N = n_cand * n_runs
         steps = episode.burn_in + episode.horizon
         rng = np.random.default_rng(seed)
         draws = rng.integers(0, len(self.residuals), size=(n_runs, steps))
-        noise = self.residuals[draws]  # (n_runs, steps, n_vars)
-        level_noise = rng.standard_normal((n_runs, steps, len(names)))
-        buf = np.empty((n_runs, steps, len(names)))
-        for v in names:  # start every run at the variable's observed mean; burn-in removes the start
-            buf[:, : self.max_lag, idx[v]] = self.obs_means[v]
+        level_noise = rng.standard_normal((n_runs, steps, V))
+        L = self.max_lag + 1
+        # During burn-in there is one copy of each run; rows are expanded at the episode start.
+        buf = np.empty((n_runs, steps, V)) if record else np.empty((L, n_runs, V))
+        for v in names:
+            for t in range(self.max_lag):
+                if record:
+                    buf[:, t, idx[v]] = self.obs_means[v]
+                else:
+                    buf[t % L, :, idx[v]] = self.obs_means[v]
+
+        def get(t, j):
+            return buf[:, t, j] if record else buf[t % L, :, j]
+
+        ivs: dict[str, dict[str, np.ndarray]] = {}
+        for c, acts in enumerate(action_sets):
+            rows = slice(c * n_runs, (c + 1) * n_runs)
+            for iv in acts:
+                a = ivs.setdefault(iv.variable, {"set_mask": np.zeros(N, bool), "set_val": np.zeros(N),
+                                                 "shift": np.zeros(N), "scale": np.zeros(N)})
+                if iv.kind == "set":
+                    a["set_mask"][rows], a["set_val"][rows] = True, iv.value
+                elif iv.kind == "shift":
+                    a["shift"][rows] += iv.value
+                else:
+                    a["scale"][rows] += iv.value
+        # natural (pre-intervention, clipped) values of intervened variables drive their own dynamics
+        latent = {v: np.empty((n_runs, steps)) for v in ivs}
+        for v in ivs:
+            latent[v][:, : self.max_lag] = self.obs_means[v]
         levels_pre = {k: v for k, v in episode.pre.items() if k in idx}
         levels_dur = {k: v for k, v in episode.during.items() if k in idx}
-        by_var: dict[str, list[Intervention]] = {}
-        for iv in interventions:
-            by_var.setdefault(iv.variable, []).append(Intervention(iv.variable, iv.kind, iv.value, episode.burn_in))
-        latent = {v: buf[:, :, idx[v]].copy() for v, ivs in by_var.items() if any(i.kind != "set" for i in ivs)}
-        clip_hits = {v: 0 for v in names}
+        trip_vars = [(idx[r.variable], r) for r in self.spec.trip_rules if r.variable in idx]
+        tripped = np.zeros(N, bool)
+        clip_hits = np.zeros(V)
+        reps = 1
         for t in range(self.max_lag, steps):
-            levels = levels_pre if t < episode.burn_in else levels_dur
+            if t == episode.burn_in and n_cand > 1:  # expand to candidates x runs
+                reps = n_cand
+                buf = np.tile(buf, (n_cand, 1, 1)) if record else np.tile(buf, (1, n_cand, 1))
+                latent = {v: np.tile(a, (n_cand, 1)) for v, a in latent.items()}
+            active = t >= episode.burn_in
+            levels = levels_dur if active else levels_pre
             prev_levels = levels_pre if t - 1 < episode.burn_in else levels_dur
+            noise_t = self.residuals[draws[:, t]]
+            lnoise_t = level_noise[:, t, :]
+            if reps > 1:
+                noise_t, lnoise_t = np.tile(noise_t, (reps, 1)), np.tile(lnoise_t, (reps, 1))
+            R = n_runs * reps
             for v in self.order:
                 j = idx[v]
                 node = self.nodes[v]
                 if v in levels:  # forecast driver: level-shift model, deviation from level is AR(1)
-                    prev = latent[v][:, t - 1] if v in latent else buf[:, t - 1, j]
+                    prev = latent[v][:, t - 1] if v in latent else get(t - 1, j)
                     prev_level = prev_levels.get(v, levels[v])
-                    val = levels[v] + node.level_ar * (prev - prev_level) + node.level_sd * level_noise[:, t, j]
+                    val = levels[v] + node.level_ar * (prev - prev_level) + node.level_sd * lnoise_t[:, j]
                 else:
-                    val = np.full(n_runs, node.coef[0])
+                    val = np.full(R, node.coef[0])
                     kp = len(node.parents)
                     for k, (x, lag) in enumerate(node.parents):
-                        src = latent[x][:, t - lag] if (x == v and x in latent) else buf[:, t - lag, idx[x]]
+                        src = latent[x][:, t - lag] if (x == v and x in latent) else get(t - lag, idx[x])
                         val = val + node.coef[k + 1] * src
                         if node.quadratic:
                             val = val + node.coef[1 + kp + k] * (src - node.centers[k]) ** 2
-                    val = val + noise[:, t, j]
-                if v in latent:
-                    latent[v][:, t] = val
-                for iv in by_var.get(v, ()):
-                    if t >= iv.start:
-                        val = iv.apply(val)
+                    val = val + noise_t[:, j]
                 lo, hi = self.bounds[v]
-                clip_hits[v] += int(np.sum((val < lo) | (val > hi)))
-                buf[:, t, j] = np.clip(val, lo, hi)
-        total = n_runs * (steps - self.max_lag)
-        clipped = {v: c / total for v, c in clip_hits.items() if c / total > 0.01 and v not in
-                   {a.name for a in self.spec.actionable}}
-        return Rollout(buf, names, episode.burn_in, clipped)
+                if v in latent:
+                    latent[v][:, t] = np.clip(val, lo, hi)
+                    if active:
+                        a = ivs[v]
+                        val = np.where(a["set_mask"], a["set_val"], val * (1.0 + a["scale"]) + a["shift"])
+                clip_hits[j] += np.count_nonzero((val < lo) | (val > hi))
+                val = np.clip(val, lo, hi)
+                if record:
+                    buf[:, t, j] = val
+                else:
+                    buf[t % L, :, j] = val
+            if active:
+                for j, r in trip_vars:
+                    x = get(t, j)
+                    tripped |= (x > r.limit) if r.direction == "above" else (x < r.limit)
+        total = n_runs * (episode.burn_in - self.max_lag) + N * episode.horizon
+        act = {a.name for a in self.spec.actionable}
+        clipped = {v: float(clip_hits[idx[v]] / total) for v in names
+                   if clip_hits[idx[v]] / total > 0.01 and v not in act}
+        return (buf if record else None), tripped, clipped
+
+    def simulate(self, episode: Episode, interventions: Sequence[Intervention] = (), n_runs: int = 400,
+                 seed: int = 0) -> Rollout:
+        """Full trajectories of the fitted model under do(interventions) during the episode."""
+        buf, _, clipped = self._rollout(episode, [list(interventions)], n_runs, seed, record=True)
+        return Rollout(buf, self.names, episode.burn_in, clipped)
+
+    def batch_failure(self, episode: Episode, action_sets: Sequence[Sequence[Intervention]],
+                      n_runs: int = 200, seed: int = 0) -> list[FailureEstimate]:
+        """ESTIMATED P(failure | do(a)) for many candidate action sets in one vectorised pass."""
+        missing = [r.variable for r in self.spec.trip_rules if r.variable not in self.names]
+        if missing:
+            raise ValueError(f"trip variables not observed: {missing}")
+        _, tripped, _ = self._rollout(episode, action_sets, n_runs, seed, record=False)
+        out = []
+        for c in range(len(action_sets)):
+            k = int(tripped[c * n_runs:(c + 1) * n_runs].sum())
+            lo, hi = wilson_interval(k, n_runs)
+            out.append(FailureEstimate(k / n_runs, lo, hi, n_runs))
+        return out
 
     def failure_probability(self, episode: Episode, interventions: Sequence[Intervention] = (),
                             n_runs: int = 400, seed: int = 0) -> tuple[FailureEstimate, Rollout]:
@@ -220,6 +313,12 @@ class FittedSCM:
         k = int(failed.sum())
         lo, hi = wilson_interval(k, n_runs)
         return FailureEstimate(k / n_runs, lo, hi, n_runs), roll
+
+    def bootstrap(self, dataset: ObservationalDataset, n_boot: int = 10, seed: int = 0) -> list["FittedSCM"]:
+        """Refits of this model on block-bootstrap resamples (same graph, same model form)."""
+        q = {v: n.quadratic for v, n in self.nodes.items()}
+        return [FittedSCM.fit(dataset, self.graph, bootstrap_seed=seed + b, quadratic_choice=q)
+                for b in range(n_boot)]
 
     def describe(self) -> list[dict]:
         return [{"variable": n.name, "parents": [f"{x}(t-{lag})" if lag else f"{x}(t)" for x, lag in n.parents],

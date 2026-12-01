@@ -30,6 +30,7 @@ ground-truth simulator.
 8. [API](#8-api)
 9. [Reproducing every number](#9-reproducing-every-number)
 10. [Disclosure: data, libraries, AI assistance](#10-disclosure-data-libraries-ai-assistance)
+11. [Licence](#11-licence)
 
 More: [judge Q&A](docs/JUDGE_QA.md) · [demo script](docs/DEMO_SCRIPT.md) · [architecture notes](docs/ARCHITECTURE.md)
 
@@ -331,3 +332,9 @@ failure, keeping the realistic simulator physics rather than tuning it to the me
 method before the final run) and every reported result were reviewed and are verifiable through the included tests
 and scripts.
 <!-- Edit this paragraph so it accurately describes your own process before submitting. -->
+
+## 11. Licence
+Copyright © 2026 Vedant Dubey. Released under the **GNU General Public License v3.0** (see [LICENSE](LICENSE)),
+because CausalTwin builds on Tigramite, which is GPL-3.0. You may use, study, change and share this code; versions you
+distribute must stay under GPL-3.0 and include their source. NASA C-MAPSS data are not included and remain under
+NASA's terms.

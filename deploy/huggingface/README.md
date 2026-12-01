@@ -6,6 +6,7 @@ colorTo: gray
 sdk: docker
 app_port: 7860
 pinned: false
+license: gpl-3.0
 short_description: Causal AI that finds why a simulated machine fails
 ---
 

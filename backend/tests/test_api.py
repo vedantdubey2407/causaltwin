@@ -151,3 +151,13 @@ def test_realdata_endpoint_serves_precomputed_showcase_or_404(client):
         assert d["engines"] == 100 and all(0 <= l["frequency"] <= 1 for l in d["links"])
     else:
         assert r.status_code == 404
+
+
+def test_cached_recommendation_equals_recomputed(client, ds, monkeypatch):
+    body = {"dataset_id": ds, "target": 0.2, "max_actions": 1, "knobs": ["pump_speed"]}
+    first = client.post("/api/intervention/recommend", json=body).json()["recommendation"]
+    cached = client.post("/api/intervention/recommend", json=body)
+    assert cached.json()["seconds"] < 1.0                     # served from the cache
+    monkeypatch.setenv("CAUSALTWIN_NO_RESULT_CACHE", "1")
+    fresh = client.post("/api/intervention/recommend", json=body).json()["recommendation"]
+    assert cached.json()["recommendation"] == first == fresh  # deterministic: a cache hit changes nothing

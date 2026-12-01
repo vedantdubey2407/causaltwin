@@ -266,6 +266,16 @@ cd frontend && npm install && npm run dev                           # dashboard 
 ```
 Environment variables: see `.env.example` (backend) and `frontend/.env.example` (`VITE_API_URL` for production).
 
+### Docker (API and dashboard on one port)
+```bash
+docker build -t causaltwin .          # ~10 min: installs, builds the dashboard, precomputes the default demo
+docker run -p 7860:7860 causaltwin    # open http://localhost:7860
+```
+The image needs about 2 GB of RAM (one recommendation computed from scratch peaks at ~1.5 GB). The build
+precomputes each scenario's default view (seed 0) with `scripts/prewarm_demo.py`. Results are deterministic, so
+this only saves time, and a test checks that a cached recommendation equals a recomputed one.
+`deploy/huggingface/` holds the two files for a Hugging Face Space that builds from this repository.
+
 ## 8. API
 
 | Endpoint | Purpose |

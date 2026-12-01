@@ -4,11 +4,13 @@ from __future__ import annotations
 import logging
 import os
 import time
+from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 
 from .routers import causal, evaluation, intervention, scenarios, simulator
 from .state import STORE, BadRequest, NotFound
@@ -55,3 +57,9 @@ def health():
 
 for r in (simulator.router, causal.router, intervention.router, scenarios.router, evaluation.router):
     app.include_router(r)
+
+# Serve the built dashboard from the same origin when it exists (Docker image). Must come after the API routes.
+_static = Path(os.environ.get("CAUSALTWIN_STATIC_DIR", Path(__file__).resolve().parents[3] / "frontend" / "dist"))
+if (_static / "index.html").exists():
+    app.mount("/", StaticFiles(directory=_static, html=True), name="dashboard")
+    log.info("Serving dashboard from %s", _static)

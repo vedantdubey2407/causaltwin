@@ -1,0 +1,12 @@
+**/node_modules
+**/__pycache__
+**/*.pyc
+.git
+.cache
+.venv
+.env
+.pytest_cache
+frontend/dist
+data/real
+experiments/results/cases
+docs/screenshots

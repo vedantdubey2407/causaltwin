@@ -10,6 +10,7 @@ from causaltwin.common.interventions import Intervention
 from causaltwin.engine.optimizer import OptimizerConfig, causal_paths, history_calibration, recommend
 from causaltwin.evaluation.oracle import label, true_failure
 
+from ..cache import cache_get, cache_put, result_key
 from ..common import GROUND_TRUTH_LABEL, band, clean, to_episode
 from ..schemas import RecommendRequest, SimulateRequest
 from ..state import STORE, BadRequest
@@ -86,8 +87,13 @@ def recommend_action(req: RecommendRequest):
     cfg = OptimizerConfig(target=req.target, max_actions=req.max_actions, quantile=req.quantile,
                           knobs=tuple(req.knobs) if req.knobs else None, history_check=req.history_check,
                           seed=s.seed)
-    rec = recommend(scm, s.model_data, ep, cfg, boots=s.bootstraps(cfg.n_boot))
-    out = {"dataset_id": s.id, "recommendation": rec.to_dict(), "seconds": round(time.time() - t0, 2)}
+    key = result_key(s.model_data.df, s.graph.to_dict(), req.model_dump(exclude={"dataset_id", "verify_in_simulator"}), s.seed)
+    rec_dict = cache_get("recommend", key)
+    if rec_dict is None:
+        rec_dict = clean(recommend(scm, s.model_data, ep, cfg, boots=s.bootstraps(cfg.n_boot)).to_dict())
+        cache_put("recommend", key, rec_dict)
+    rec = rec_dict
+    out = {"dataset_id": s.id, "recommendation": rec_dict, "seconds": round(time.time() - t0, 2)}
     with s.lock:
         dyn = dynamic_summary(s)["change"]
     if dyn["detected"]:
@@ -100,8 +106,8 @@ def recommend_action(req: RecommendRequest):
     out["regime_change"] = dyn
     if req.verify_in_simulator:
         checks = [("no action", [])]
-        for r in ([rec.best] if rec.best else []) + rec.alternatives:
-            checks.append((r.label, [Intervention(a["variable"], a["kind"], a["value"]) for a in r.actions]))
+        for r in ([rec["best"]] if rec["best"] else []) + rec["alternatives"]:
+            checks.append((r["label"], [Intervention(a["variable"], a["kind"], a["value"]) for a in r["actions"]]))
         out["ground_truth_check"] = {"label": GROUND_TRUTH_LABEL,
                                      "results": [{"action": lbl, **_truth(s, ep, acts).__dict__} for lbl, acts in checks]}
     return clean(out)

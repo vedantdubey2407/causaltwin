@@ -154,7 +154,7 @@ def main():
                              "true risk mean (max)": f"{fmt(r.true_p_mean)} ({fmt(r.true_p_max)})",
                              "cost mean": fmt(r.cost_mean, False), "cost ratio when met": fmt(r.cost_ratio_when_met, False, 2)})
         L += [md_table(pd.DataFrame(rows)), ""]
-    viol = int(iv.constraint_violation.fillna(False).astype(bool).sum())
+    viol = int(summ.constraint_violations.sum())
     L += [f"Constraint violations (actions outside operating limits) across all methods and cases: **{viol}**.", ""]
     L += ["## 2. Effect estimation accuracy (CausalTwin's fitted SCM vs real interventions)", "",
           "Fixed set of 9 actions + no action per case; mean over seeds. *Bias* = mean(estimated − true P). "

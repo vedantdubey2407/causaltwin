@@ -1,0 +1,99 @@
+scenario,target,method,n,met_target,worse_than_no_action,true_p_mean,true_p_max,cost_mean,cost_ratio_when_met,constraint_violations
+clean,0.1,B1 what-if (all sensors),5,5,0,0.0,0.0,133.6,9.266666666666667,0
+clean,0.1,B1 what-if (drivers),5,5,0,0.0,0.0,118.0,7.333333333333333,0
+clean,0.1,B2 SHAP (all sensors),5,5,0,0.0,0.0,130.0,8.666666666666666,0
+clean,0.1,B2 SHAP (drivers),5,1,4,0.5599999999999999,0.7,34.0,8.666666666666666,0
+clean,0.1,CausalTwin,5,4,0,0.07450000000000001,0.3225,21.0,1.6666666666666667,0
+clean,0.1,No action,5,0,0,0.48,0.48,0.0,,0
+clean,0.1,Oracle single knob,5,5,0,0.0625,0.0625,15.0,1.0,0
+clean,0.2,B1 what-if (all sensors),5,5,0,0.0,0.0,133.6,13.9,0
+clean,0.2,B1 what-if (drivers),5,5,0,0.0005,0.0025,100.0,11.0,0
+clean,0.2,B2 SHAP (all sensors),5,5,0,0.0,0.0,130.0,13.0,0
+clean,0.2,B2 SHAP (drivers),5,1,4,0.5599999999999999,0.7,34.0,13.0,0
+clean,0.2,CausalTwin,5,4,0,0.12249999999999998,0.4675,15.3,2.0,0
+clean,0.2,No action,5,0,0,0.48,0.48,0.0,,0
+clean,0.2,Oracle single knob,5,5,0,0.1675,0.1675,10.0,1.0,0
+hidden_confounder,0.1,B1 what-if (all sensors),5,1,3,0.6435000000000001,0.9975,23.9,1.5,0
+hidden_confounder,0.1,B1 what-if (drivers),5,1,4,0.6365000000000001,0.9975,23.1,2.3333333333333335,0
+hidden_confounder,0.1,B2 SHAP (all sensors),5,1,4,0.5609999999999999,0.7,14.0,2.0,0
+hidden_confounder,0.1,B2 SHAP (drivers),5,0,5,0.6699999999999999,0.7,8.5,,0
+hidden_confounder,0.1,CausalTwin,5,0,0,0.41050000000000003,0.5,4.7,,0
+hidden_confounder,0.1,No action,5,0,0,0.48,0.48,0.0,,0
+hidden_confounder,0.1,Oracle single knob,5,5,0,0.0625,0.0625,15.0,1.0,0
+hidden_confounder,0.2,B1 what-if (all sensors),5,1,3,0.6500000000000001,0.9975,23.0,2.25,0
+hidden_confounder,0.2,B1 what-if (drivers),5,0,3,0.687,0.9975,19.9,,0
+hidden_confounder,0.2,B2 SHAP (all sensors),5,1,4,0.5309999999999999,0.7,12.5,3.0,0
+hidden_confounder,0.2,B2 SHAP (drivers),5,0,5,0.6699999999999999,0.7,8.5,,0
+hidden_confounder,0.2,CausalTwin,5,0,0,0.487,0.5,1.5,,0
+hidden_confounder,0.2,No action,5,0,0,0.48,0.48,0.0,,0
+hidden_confounder,0.2,Oracle single knob,5,5,0,0.1675,0.1675,10.0,1.0,0
+high_noise,0.1,B1 what-if (all sensors),5,5,0,0.028999999999999998,0.0425,139.6,2.0,0
+high_noise,0.1,B1 what-if (drivers),5,5,0,0.02,0.02,140.0,2.0,0
+high_noise,0.1,B2 SHAP (all sensors),5,4,1,0.18350000000000002,0.8675,106.0,1.8571428571428572,0
+high_noise,0.1,B2 SHAP (drivers),5,0,5,0.8675,0.8675,10.0,,0
+high_noise,0.1,CausalTwin,5,4,0,0.073,0.23,88.1,1.3857142857142857,0
+high_noise,0.1,No action,5,0,0,0.7875,0.7875,0.0,,0
+high_noise,0.1,Oracle single knob,5,5,0,0.085,0.085,70.0,1.0,0
+high_noise,0.2,B1 what-if (all sensors),5,5,0,0.028999999999999998,0.0425,139.6,2.8,0
+high_noise,0.2,B1 what-if (drivers),5,5,0,0.02,0.02,140.0,2.8,0
+high_noise,0.2,B2 SHAP (all sensors),5,4,1,0.18350000000000002,0.8675,106.0,2.6,0
+high_noise,0.2,B2 SHAP (drivers),5,0,5,0.8675,0.8675,10.0,,0
+high_noise,0.2,CausalTwin,5,3,0,0.1545,0.3325,64.3,1.6,0
+high_noise,0.2,No action,5,0,0,0.7875,0.7875,0.0,,0
+high_noise,0.2,Oracle single knob,5,5,0,0.1975,0.1975,50.0,1.0,0
+missing_data,0.1,B1 what-if (all sensors),5,5,0,0.0,0.0,129.5,9.333333333333334,0
+missing_data,0.1,B1 what-if (drivers),5,5,0,0.0005,0.0025,106.0,7.333333333333333,0
+missing_data,0.1,B2 SHAP (all sensors),5,4,1,0.141,0.7,86.0,8.666666666666666,0
+missing_data,0.1,B2 SHAP (drivers),5,0,5,0.7,0.7,10.0,,0
+missing_data,0.1,CausalTwin,5,4,0,0.07700000000000001,0.3225,21.0,1.6666666666666667,0
+missing_data,0.1,No action,5,0,0,0.48,0.48,0.0,,0
+missing_data,0.1,Oracle single knob,5,5,0,0.0625,0.0625,15.0,1.0,0
+missing_data,0.2,B1 what-if (all sensors),5,5,0,0.0,0.0,129.5,14.0,0
+missing_data,0.2,B1 what-if (drivers),5,2,3,0.40750000000000003,0.6925,54.4,12.0,0
+missing_data,0.2,B2 SHAP (all sensors),5,4,1,0.141,0.7,86.0,13.0,0
+missing_data,0.2,B2 SHAP (drivers),5,0,5,0.6915000000000001,0.7,9.5,,0
+missing_data,0.2,CausalTwin,5,4,0,0.13399999999999998,0.5,16.3,2.0,0
+missing_data,0.2,No action,5,0,0,0.48,0.48,0.0,,0
+missing_data,0.2,Oracle single knob,5,5,0,0.1675,0.1675,10.0,1.0,0
+regime_shift,0.1,B1 what-if (all sensors),5,5,0,0.0,0.0,141.4,1.9857142857142858,0
+regime_shift,0.1,B1 what-if (drivers),5,3,0,0.16199999999999998,0.6425,106.0,2.0,0
+regime_shift,0.1,B2 SHAP (all sensors),5,4,0,0.1995,0.9975,106.0,1.8571428571428572,0
+regime_shift,0.1,B2 SHAP (drivers),5,0,0,0.9975000000000002,0.9975,10.0,,0
+regime_shift,0.1,CausalTwin,5,3,0,0.2665,0.925,84.0,1.4285714285714286,0
+regime_shift,0.1,No action,5,0,0,0.9949999999999999,0.995,0.0,,0
+regime_shift,0.1,Oracle single knob,5,5,0,0.0325,0.0325,70.0,1.0,0
+regime_shift,0.2,B1 what-if (all sensors),5,5,0,0.0,0.0,141.4,2.316666666666667,0
+regime_shift,0.2,B1 what-if (drivers),5,4,0,0.16949999999999998,0.6425,96.0,1.6666666666666665,0
+regime_shift,0.2,B2 SHAP (all sensors),5,4,0,0.1995,0.9975,106.0,2.1666666666666665,0
+regime_shift,0.2,B2 SHAP (drivers),5,0,0,0.9975000000000002,0.9975,10.0,,0
+regime_shift,0.2,CausalTwin,5,2,0,0.44849999999999995,0.9825,54.5,1.375,0
+regime_shift,0.2,No action,5,0,0,0.9949999999999999,0.995,0.0,,0
+regime_shift,0.2,Oracle single knob,5,5,0,0.1625,0.1625,60.0,1.0,0
+strong_nonlinearity,0.1,B1 what-if (all sensors),5,5,0,0.0,0.0,139.3,6.95,0
+strong_nonlinearity,0.1,B1 what-if (drivers),5,5,0,0.0,0.0,127.5,6.375,0
+strong_nonlinearity,0.1,B2 SHAP (all sensors),5,5,0,0.0,0.0,130.0,6.5,0
+strong_nonlinearity,0.1,B2 SHAP (drivers),5,0,5,0.7525,0.7525,10.0,,0
+strong_nonlinearity,0.1,CausalTwin,5,3,0,0.14350000000000002,0.56,17.3,1.25,0
+strong_nonlinearity,0.1,No action,5,0,0,0.5275,0.5275,0.0,,0
+strong_nonlinearity,0.1,Oracle single knob,5,5,0,0.027500000000000004,0.0275,20.0,1.0,0
+strong_nonlinearity,0.2,B1 what-if (all sensors),5,5,0,0.0,0.0,139.3,9.266666666666667,0
+strong_nonlinearity,0.2,B1 what-if (drivers),5,5,0,0.0015,0.0075,106.0,8.0,0
+strong_nonlinearity,0.2,B2 SHAP (all sensors),5,5,0,0.0,0.0,130.0,8.666666666666666,0
+strong_nonlinearity,0.2,B2 SHAP (drivers),5,0,5,0.7525,0.7525,10.0,,0
+strong_nonlinearity,0.2,CausalTwin,5,4,0,0.16699999999999998,0.56,14.3,1.1666666666666665,0
+strong_nonlinearity,0.2,No action,5,0,0,0.5275,0.5275,0.0,,0
+strong_nonlinearity,0.2,Oracle single knob,5,5,0,0.11000000000000001,0.11,15.0,1.0,0
+unseen_params,0.1,B1 what-if (all sensors),5,4,0,0.027000000000000003,0.135,112.1,1.9928571428571429,0
+unseen_params,0.1,B1 what-if (drivers),5,4,0,0.027000000000000003,0.135,110.3,2.0,0
+unseen_params,0.1,B2 SHAP (all sensors),5,4,0,0.0225,0.1125,104.0,1.8571428571428572,0
+unseen_params,0.1,B2 SHAP (drivers),5,1,2,0.5820000000000001,0.995,32.0,1.8571428571428572,0
+unseen_params,0.1,CausalTwin,5,3,0,0.2385,0.8525,49.0,1.1428571428571428,0
+unseen_params,0.1,No action,5,0,0,0.7485,0.995,0.0,,0
+unseen_params,0.1,Oracle single knob,5,5,0,0.06250000000000001,0.09,54.3,1.0,0
+unseen_params,0.2,B1 what-if (all sensors),5,5,0,0.027000000000000003,0.135,112.1,2.316666666666667,0
+unseen_params,0.2,B1 what-if (drivers),5,5,0,0.027000000000000003,0.135,110.3,2.3333333333333335,0
+unseen_params,0.2,B2 SHAP (all sensors),5,5,0,0.0225,0.1125,104.0,2.1666666666666665,0
+unseen_params,0.2,B2 SHAP (drivers),5,2,2,0.5820000000000001,0.995,32.0,1.0833333333333333,0
+unseen_params,0.2,CausalTwin,5,2,0,0.3635,0.8975,35.0,3.9583333333333335,0
+unseen_params,0.2,No action,5,1,0,0.7485,0.995,0.0,0.0,0
+unseen_params,0.2,Oracle single knob,5,5,0,0.134,0.17,46.3,1.0,0

@@ -9,15 +9,16 @@ from causaltwin.evaluation.intervention_eval import _within_limits, evaluate_cas
 from causaltwin.simulator.system import build_spec
 
 
-def test_summary_counts_and_cost_ratio_only_over_successes():
+def test_summary_recomputes_flags_from_probabilities():
+    base = {"scenario": "s", "target": 0.2, "oracle_single_cost": 10.0, "constraint_violation": "False"}
     iv = pd.DataFrame([
-        {"scenario": "s", "target": 0.2, "method": "m", "met_target": True, "worse_than_no_action": False,
-         "true_p": 0.1, "cost": 20, "cost_ratio_vs_oracle": 2.0, "constraint_violation": False},
-        {"scenario": "s", "target": 0.2, "method": "m", "met_target": False, "worse_than_no_action": True,
-         "true_p": 0.7, "cost": 10, "cost_ratio_vs_oracle": 1.0, "constraint_violation": False},
+        {**base, "seed": 1, "method": "No action", "true_p": 0.5, "true_hi": 0.55, "cost": 0},
+        {**base, "seed": 2, "method": "No action", "true_p": 0.5, "true_hi": 0.55, "cost": 0},
+        {**base, "seed": 1, "method": "m", "true_p": 0.1, "true_hi": 0.15, "cost": 20, "met_target": "1.0"},
+        {**base, "seed": 2, "method": "m", "true_p": 0.7, "true_hi": 0.75, "cost": 10, "met_target": "True"},
     ])
-    r = intervention_summary(iv).iloc[0]
-    assert (r.n, r.met_target, r.worse_than_no_action) == (2, 1, 1)
+    r = intervention_summary(iv).set_index("method").loc["m"]
+    assert (r.n, r.met_target, r.worse_than_no_action, r.constraint_violations) == (2, 1, 1, 0)
     assert r.cost_ratio_when_met == 2.0 and r.true_p_mean == pytest.approx(0.4) and r.true_p_max == 0.7
 
 

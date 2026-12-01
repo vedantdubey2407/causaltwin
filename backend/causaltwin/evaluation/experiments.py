@@ -14,7 +14,8 @@ from .graph_metrics import evaluate_graph
 log = logging.getLogger(__name__)
 
 
-def run_discovery_experiment(cfg: dict, use_cache: bool = True) -> pd.DataFrame:
+def run_discovery_experiment(cfg: dict, use_cache: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Returns (one row per scenario/seed/method with metrics, one row per wrong edge)."""
     d = cfg["discovery"]
     rows, errors = [], []
     for scenario in d["scenarios"]:
@@ -33,9 +34,7 @@ def run_discovery_experiment(cfg: dict, use_cache: bool = True) -> pd.DataFrame:
                     errors += [{"scenario": scenario, "method": method, "seed": seed, "error": kind,
                                 "edge": f"{s} -> {t}"} for s, t in edges]
                 log.info("%s seed=%s %s dir_f1=%.2f shd=%d", scenario, seed, method, m["dir_f1"], m["shd"])
-    out = pd.DataFrame(rows)
-    out.attrs["edge_errors"] = pd.DataFrame(errors)
-    return out
+    return pd.DataFrame(rows), pd.DataFrame(errors)
 
 
 def edge_error_table(errors: pd.DataFrame) -> pd.DataFrame:

@@ -93,12 +93,12 @@ def evaluate_case(scenario: str, seed: int, cfg: dict) -> tuple[list[dict], list
             rows.append({**common, "target": target, "method": method, "action": label(acts), "cost": cost,
                          "feasible_own_rule": feasible, "pred_p": p_pred, "pred_upper": p_up,
                          "true_p": tr.p, "true_lo": tr.ci_low, "true_hi": tr.ci_high,
-                         "met_target": tr.p <= target, "worse_than_no_action": tr.p > base.ci_high,
-                         "constraint_violation": not _within_limits(ds.spec, levels, acts),
+                         "met_target": bool(tr.p <= target), "worse_than_no_action": bool(tr.p > base.ci_high),
+                         "constraint_violation": bool(not _within_limits(ds.spec, levels, acts)),
                          "oracle_single_cost": oracle_cost, "cost_ratio_vs_oracle": cost / oracle_cost
                          if ok and oracle_cost > 0 else float("nan")})
         rows.append({**common, "target": target, "method": "No action", "action": "no action", "cost": 0.0,
-                     "true_p": base.p, "true_lo": base.ci_low, "true_hi": base.ci_high, "met_target": base.p <= target,
+                     "true_p": base.p, "true_lo": base.ci_low, "true_hi": base.ci_high, "met_target": bool(base.p <= target),
                      "worse_than_no_action": False, "constraint_violation": False, "oracle_single_cost": oracle_cost})
         if ok:
             oc, os_, ot = min(ok, key=lambda x: (x[0], x[2].p))
@@ -126,14 +126,21 @@ def evaluate_case(scenario: str, seed: int, cfg: dict) -> tuple[list[dict], list
 
 
 def intervention_summary(iv: pd.DataFrame) -> pd.DataFrame:
-    """Per scenario x target x method: how often the action truly met the target, harm, cost, cost ratio."""
+    """Per scenario x target x method: how often the action truly met the target, harm, cost, cost ratio.
+    Pass/fail flags are recomputed from the numeric probabilities (robust to how booleans were serialised)."""
+    iv = iv.copy()
+    iv["met"] = iv.true_p <= iv.target + 1e-12
+    base = (iv[iv.method == "No action"].set_index(["scenario", "seed", "target"]).true_hi.rename("base_hi"))
+    iv = iv.join(base, on=["scenario", "seed", "target"])
+    iv["worse"] = (iv.true_p > iv.base_hi) & ~iv.method.isin(["No action", "Oracle single knob"])
+    viol = iv.get("constraint_violation", pd.Series(False, index=iv.index))
+    iv["viol"] = viol.map(lambda v: str(v).strip().lower() in ("1", "1.0", "true"))
     out = []
     for (scen, target, method), g in iv.groupby(["scenario", "target", "method"]):
-        met = g[g.met_target == True]  # noqa: E712
+        met = g[g.met]
         out.append({"scenario": scen, "target": target, "method": method, "n": len(g),
-                    "met_target": int(g.met_target.sum()),
-                    "worse_than_no_action": int(g.worse_than_no_action.fillna(False).astype(bool).sum()),
+                    "met_target": int(g.met.sum()), "worse_than_no_action": int(g.worse.sum()),
                     "true_p_mean": g.true_p.mean(), "true_p_max": g.true_p.max(), "cost_mean": g.cost.mean(),
-                    "cost_ratio_when_met": met.cost_ratio_vs_oracle.median() if len(met) else np.nan,
-                    "constraint_violations": int(g.constraint_violation.fillna(False).astype(bool).sum())})
+                    "cost_ratio_when_met": (met.cost / met.oracle_single_cost).median() if len(met) else np.nan,
+                    "constraint_violations": int(g.viol.sum())})
     return pd.DataFrame(out)

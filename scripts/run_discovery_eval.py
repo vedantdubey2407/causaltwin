@@ -14,11 +14,11 @@ from causaltwin.evaluation.experiments import edge_error_table, run_discovery_ex
 
 logging.basicConfig(level=logging.INFO, format="%(message)s")
 cfg = load_config(sys.argv[1] if len(sys.argv) > 1 else "configs/eval.toml")
-raw = run_discovery_experiment(cfg)
+raw, errors = run_discovery_experiment(cfg)
 out = ROOT / "experiments" / "results"
 out.mkdir(parents=True, exist_ok=True)
 raw.to_csv(out / f"discovery_{cfg['name']}_raw.csv", index=False)
-edge_errors = edge_error_table(raw.attrs["edge_errors"])
+edge_errors = edge_error_table(errors)
 edge_errors.to_csv(out / f"discovery_{cfg['name']}_edge_errors.csv", index=False)
 summary = summarise(raw)
 summary.to_csv(out / f"discovery_{cfg['name']}_summary.csv", index=False)

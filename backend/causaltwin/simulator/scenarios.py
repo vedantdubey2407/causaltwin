@@ -23,6 +23,7 @@ class ScenarioConfig:
     hide: tuple[str, ...] = ()
     regime_shift: bool = False
     perturb_params: float = 0.0  # ±fraction applied to physics coefficients ("unseen parameters")
+    overrides: tuple[tuple[str, float], ...] = ()  # explicit SimParams overrides
 
 
 SCENARIOS: dict[str, ScenarioConfig] = {
@@ -32,6 +33,10 @@ SCENARIOS: dict[str, ScenarioConfig] = {
     "regime_shift": ScenarioConfig("regime_shift", regime_shift=True),
     "unseen_params": ScenarioConfig("unseen_params", perturb_params=0.25),
     "missing_data": ScenarioConfig("missing_data", missing_rate=0.10),
+    # Damage only above 60 °C / 6 mm/s: a strong threshold nonlinearity inside the operating range.
+    "strong_nonlinearity": ScenarioConfig("strong_nonlinearity", overrides=(
+        ("degr_base", 0.05), ("degr_temp_knee", 60.0), ("degr_per_temp", 0.02),
+        ("degr_vib_knee", 6.0), ("degr_per_vib", 0.03))),
 }
 
 _PHYSICS = ("pump_to_flow", "heat_per_load", "cool_per_flow", "cool_per_fan", "heat_per_vib",
@@ -39,7 +44,7 @@ _PHYSICS = ("pump_to_flow", "heat_per_load", "cool_per_flow", "cool_per_fan", "h
 
 
 def scenario_params(cfg: ScenarioConfig, seed: int) -> SimParams:
-    p = replace(SimParams(), noise_scale=cfg.noise_scale)
+    p = replace(SimParams(), noise_scale=cfg.noise_scale, **dict(cfg.overrides))
     if cfg.perturb_params:
         rng = np.random.default_rng(seed + 777)
         p = replace(p, **{k: getattr(p, k) * (1 + rng.uniform(-cfg.perturb_params, cfg.perturb_params))

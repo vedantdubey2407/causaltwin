@@ -1,0 +1,11 @@
+# Evaluation config: frozen. Every number in the README comes from runs with this file.
+# Seeds 100-104 are never used during development (dev uses seed 0).
+name = "eval"
+
+[discovery]
+n_steps = 3000
+seeds = [100, 101, 102, 103, 104]
+scenarios = ["clean", "high_noise", "hidden_confounder", "regime_shift", "unseen_params", "missing_data", "strong_nonlinearity"]
+methods = ["pcmci+", "granger"]
+tau_max = 2
+alpha = 0.01

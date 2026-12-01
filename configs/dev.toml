@@ -1,0 +1,10 @@
+# Development config: quick to run, NOT used for reported numbers.
+name = "dev"
+
+[discovery]
+n_steps = 2000
+seeds = [0]
+scenarios = ["clean", "high_noise"]
+methods = ["pcmci+", "granger"]
+tau_max = 2
+alpha = 0.01

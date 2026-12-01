@@ -63,11 +63,14 @@ class SimParams:
     vib_sd: float = 0.25
     # degradation
     degr_relax: float = 0.05
-    degr_base: float = 0.05
-    degr_temp_knee: float = 60.0
-    degr_per_temp: float = 0.02
-    degr_vib_knee: float = 6.0
-    degr_per_vib: float = 0.03
+    degr_base: float = 0.04
+    # Knees sit below the normal operating range, so damage accrues at any operating temperature
+    # and vibration and grows with them (mild nonlinearity). The `strong_nonlinearity` scenario
+    # moves the knees into the operating range to test the linear CI test's limits.
+    degr_temp_knee: float = 30.0
+    degr_per_temp: float = 0.006
+    degr_vib_knee: float = 3.0
+    degr_per_vib: float = 0.017
     degr_sd: float = 0.01
     # sensor noise
     noise_scale: float = 1.0    # multiplies every process-noise sd (high-noise scenario)
@@ -233,8 +236,8 @@ NODES: tuple[Node, ...] = (
          "Rotor vibration grows with load, poor lubrication and bearing degradation."),
     Node("degradation", "index", "sensor",
          (("degradation", 1), ("temperature", 1), ("vibration", 1)), _degradation, 0.05, (0, 1),
-         "Bearing condition index: accumulates damage above thermal/mechanical knees (hinge "
-         "nonlinearity), partially recovers via lubricant film renewal."),
+         "Bearing condition index: damage rate grows with temperature and vibration above low "
+         "knees (hinge); partially recovers via lubricant film renewal (keeps the series stationary)."),
     Node("acoustic_emission", "dB", "sensor", (("degradation", 0),), _acoustic, 41.5, (0, 120),
          "Acoustic emission is a symptom of bearing damage; it cannot cause anything."),
     Node("oil_temp", "°C", "sensor", (("oil_temp", 1), ("temperature", 1)), _oil, 51, (-10, 200),

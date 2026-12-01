@@ -1,0 +1,561 @@
+scenario,seed,target,method,action,cost,feasible_own_rule,pred_p,pred_upper,true_p,true_lo,true_hi,met_target,worse_than_no_action,constraint_violation,oracle_single_cost,cost_ratio_vs_oracle
+clean,0,0.2,CausalTwin,pump_speed shift +20,20.0,True,0.1325,0.162,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,10.0,2.0
+clean,0,0.2,CausalTwin (no history check),pump_speed shift +20,20.0,True,0.1325,0.162,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,10.0,2.0
+clean,0,0.2,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.2149011492729187,0.22941792011260986,0.0,0.0,0.009512640599680667,True,False,False,10.0,14.0
+clean,0,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.2180442363023758,0.23553552031517028,0.0,0.0,0.009512640599680667,True,False,False,10.0,13.0
+clean,0,0.2,B1 what-if (drivers),fan_speed shift -15 + load shift -14,77.5,True,0.17704829573631287,0.19918263256549834,0.0,0.0,0.009512640599680667,True,False,False,10.0,7.75
+clean,0,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.2187134027481079,0.253020529448986,0.7,0.6533618692890616,0.7428330744710662,False,True,False,10.0,1.0
+clean,0,0.2,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,10.0,
+clean,0,0.2,Oracle single knob,pump_speed shift +10,10.0,,,,0.1675,0.13410501884963513,0.20722088714915257,True,False,False,10.0,1.0
+clean,0,0.1,CausalTwin,pump_speed shift +25,25.0,False,0.0825,0.10749999999999998,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,15.0,1.6666666666666667
+clean,0,0.1,CausalTwin (no history check),pump_speed shift +25,25.0,False,0.0825,0.10749999999999998,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,15.0,1.6666666666666667
+clean,0,0.1,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.2149011492729187,0.22941792011260986,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.333333333333334
+clean,0,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.2180442363023758,0.23553552031517028,0.0,0.0,0.009512640599680667,True,False,False,15.0,8.666666666666666
+clean,0,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.1375894993543625,0.14472526460886,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.333333333333334
+clean,0,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.2187134027481079,0.253020529448986,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+clean,0,0.1,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,15.0,
+clean,0,0.1,Oracle single knob,pump_speed shift +15,15.0,,,,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,15.0,1.0
+clean,1,0.2,CausalTwin,fan_speed shift +5 + pump_speed shift +5,7.5,True,0.18,0.1975,0.32,0.2761833561331949,0.3672411944826901,False,False,False,10.0,0.75
+clean,1,0.2,CausalTwin (no history check),pump_speed shift +5,5.0,True,0.1325,0.1465,0.3225,0.27856718806945857,0.36980979934342806,False,False,False,10.0,0.5
+clean,1,0.2,B1 what-if (all sensors),load shift -14 + lube_rate shift -10,73.0,True,0.09184516221284866,0.1996002599596977,0.0,0.0,0.009512640599680667,True,False,False,10.0,7.3
+clean,1,0.2,B2 SHAP (all sensors),load shift -16,80.0,True,0.0891721248626709,0.19020366370677946,0.0,0.0,0.009512640599680667,True,False,False,10.0,8.0
+clean,1,0.2,B1 what-if (drivers),fan_speed shift -15 + load shift -4,27.5,True,0.13262814283370972,0.1992139771580696,0.2025,0.16603317911938578,0.24462684203742427,False,False,False,10.0,2.75
+clean,1,0.2,B2 SHAP (drivers),load shift -8,40.0,True,0.11307324469089508,0.18610437512397765,0.0025,0.00044143642943440895,0.014023640967247855,True,False,False,10.0,4.0
+clean,1,0.2,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,10.0,
+clean,1,0.2,Oracle single knob,pump_speed shift +10,10.0,,,,0.1675,0.13410501884963513,0.20722088714915257,True,False,False,10.0,1.0
+clean,1,0.1,CausalTwin,pump_speed shift +20,20.0,False,0.135,0.155,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,15.0,1.3333333333333333
+clean,1,0.1,CausalTwin (no history check),pump_speed shift +20,20.0,False,0.105,0.115,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,15.0,1.3333333333333333
+clean,1,0.1,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.0808006152510643,0.1550729438662529,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.333333333333334
+clean,1,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.08251775056123734,0.1576447620987892,0.0,0.0,0.009512640599680667,True,False,False,15.0,8.666666666666666
+clean,1,0.1,B1 what-if (drivers),fan_speed shift -15 + load shift -12,67.5,True,0.06835126131772995,0.09937514215707778,0.0,0.0,0.009512640599680667,True,False,False,15.0,4.5
+clean,1,0.1,B2 SHAP (drivers),load shift -20,100.0,True,0.0632162094116211,0.09793454334139823,0.0,0.0,0.009512640599680667,True,False,False,15.0,6.666666666666667
+clean,1,0.1,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,15.0,
+clean,1,0.1,Oracle single knob,pump_speed shift +15,15.0,,,,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,15.0,1.0
+clean,2,0.2,CausalTwin,pump_speed shift +15,15.0,True,0.155,0.1815,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,10.0,1.5
+clean,2,0.2,CausalTwin (no history check),pump_speed shift +15,15.0,True,0.155,0.1815,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,10.0,1.5
+clean,2,0.2,B1 what-if (all sensors),load shift -26 + lube_rate shift -30,139.0,False,0.10644342005252838,0.2664853155612945,0.0,0.0,0.009512640599680667,True,False,False,10.0,13.9
+clean,2,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.12984764575958252,0.2761361271142959,0.0,0.0,0.009512640599680667,True,False,False,10.0,13.0
+clean,2,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.10526358336210251,0.2261034250259399,0.0,0.0,0.009512640599680667,True,False,False,10.0,14.0
+clean,2,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.3100864291191101,0.44378721415996547,0.7,0.6533618692890616,0.7428330744710662,False,True,False,10.0,1.0
+clean,2,0.2,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,10.0,
+clean,2,0.2,Oracle single knob,pump_speed shift +10,10.0,,,,0.1675,0.13410501884963513,0.20722088714915257,True,False,False,10.0,1.0
+clean,2,0.1,CausalTwin,lube_rate shift +5 + pump_speed shift +20,21.5,True,0.052500000000000005,0.0655,0.0225,0.011881448169963291,0.04220312360273175,True,False,False,15.0,1.4333333333333333
+clean,2,0.1,CausalTwin (no history check),lube_rate shift +5 + pump_speed shift +20,21.5,True,0.052500000000000005,0.0655,0.0225,0.011881448169963291,0.04220312360273175,True,False,False,15.0,1.4333333333333333
+clean,2,0.1,B1 what-if (all sensors),load shift -26 + lube_rate shift -30,139.0,False,0.10644342005252838,0.2664853155612945,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.266666666666667
+clean,2,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.12984764575958252,0.2761361271142959,0.0,0.0,0.009512640599680667,True,False,False,15.0,8.666666666666666
+clean,2,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.10526358336210251,0.2261034250259399,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.333333333333334
+clean,2,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.3100864291191101,0.44378721415996547,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+clean,2,0.1,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,15.0,
+clean,2,0.1,Oracle single knob,pump_speed shift +15,15.0,,,,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,15.0,1.0
+clean,3,0.2,CausalTwin,pump_speed shift +10,10.0,True,0.14,0.17300000000000001,0.1675,0.13410501884963513,0.20722088714915257,True,False,False,10.0,1.0
+clean,3,0.2,CausalTwin (no history check),lube_rate shift -5,1.5,True,0.145,0.1915,0.5,0.4512336165999552,0.5487663834000448,False,False,False,10.0,0.15
+clean,3,0.2,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.48834097385406494,0.5541057646274566,0.0,0.0,0.009512640599680667,True,False,False,10.0,14.0
+clean,3,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.4883614182472229,0.5610838234424591,0.0,0.0,0.009512640599680667,True,False,False,10.0,13.0
+clean,3,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.13129422068595886,0.22961367368698118,0.0,0.0,0.009512640599680667,True,False,False,10.0,14.0
+clean,3,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.24353301525115967,0.3957468658685684,0.7,0.6533618692890616,0.7428330744710662,False,True,False,10.0,1.0
+clean,3,0.2,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,10.0,
+clean,3,0.2,Oracle single knob,pump_speed shift +10,10.0,,,,0.1675,0.13410501884963513,0.20722088714915257,True,False,False,10.0,1.0
+clean,3,0.1,CausalTwin,pump_speed shift +20,20.0,False,0.09,0.1025,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,15.0,1.3333333333333333
+clean,3,0.1,CausalTwin (no history check),pump_speed shift +5,5.0,True,0.08,0.09,0.3225,0.27856718806945857,0.36980979934342806,False,False,False,15.0,0.3333333333333333
+clean,3,0.1,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.48834097385406494,0.5541057646274566,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.333333333333334
+clean,3,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.4883614182472229,0.5610838234424591,0.0,0.0,0.009512640599680667,True,False,False,15.0,8.666666666666666
+clean,3,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.13129422068595886,0.22961367368698118,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.333333333333334
+clean,3,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.24353301525115967,0.3957468658685684,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+clean,3,0.1,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,15.0,
+clean,3,0.1,Oracle single knob,pump_speed shift +15,15.0,,,,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,15.0,1.0
+clean,4,0.2,CausalTwin,lube_rate shift +15 + pump_speed shift +10,14.5,True,0.1475,0.1665,0.1375,0.1071839913205175,0.17471267311425104,True,False,False,10.0,1.45
+clean,4,0.2,CausalTwin (no history check),lube_rate shift +5,1.5,True,0.052500000000000005,0.066,0.4675,0.41914492339919235,0.5164733982397869,False,False,False,10.0,0.15
+clean,4,0.2,B1 what-if (all sensors),load shift -14 + lube_rate shift +25,77.5,False,0.44498175382614136,0.5300302505493164,0.0,0.0,0.009512640599680667,True,False,False,10.0,7.75
+clean,4,0.2,B2 SHAP (all sensors),fan_speed shift -20,10.0,False,0.4330906271934509,0.546328866481781,0.7,0.6533618692890616,0.7428330744710662,False,True,False,10.0,1.0
+clean,4,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.12776318192481995,0.2915788769721985,0.0,0.0,0.009512640599680667,True,False,False,10.0,14.0
+clean,4,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.20410174131393433,0.34513187110424043,0.7,0.6533618692890616,0.7428330744710662,False,True,False,10.0,1.0
+clean,4,0.2,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,10.0,
+clean,4,0.2,Oracle single knob,pump_speed shift +10,10.0,,,,0.1675,0.13410501884963513,0.20722088714915257,True,False,False,10.0,1.0
+clean,4,0.1,CausalTwin,lube_rate shift +15 + pump_speed shift +15,19.5,True,0.05,0.07100000000000001,0.0425,0.02670146955162519,0.06700259659708263,True,False,False,15.0,1.3
+clean,4,0.1,CausalTwin (no history check),lube_rate shift +5,1.5,True,0.052500000000000005,0.066,0.4675,0.41914492339919235,0.5164733982397869,False,False,False,15.0,0.1
+clean,4,0.1,B1 what-if (all sensors),load shift -14 + lube_rate shift +25,77.5,False,0.44498175382614136,0.5300302505493164,0.0,0.0,0.009512640599680667,True,False,False,15.0,5.166666666666667
+clean,4,0.1,B2 SHAP (all sensors),fan_speed shift -20,10.0,False,0.4330906271934509,0.546328866481781,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+clean,4,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.12776318192481995,0.2915788769721985,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.333333333333334
+clean,4,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.20410174131393433,0.34513187110424043,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+clean,4,0.1,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,15.0,
+clean,4,0.1,Oracle single knob,pump_speed shift +15,15.0,,,,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,15.0,1.0
+high_noise,0,0.2,CausalTwin,load shift -22 + lube_rate shift +25,117.5,False,0.3525,0.366,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,50.0,2.35
+high_noise,0,0.2,CausalTwin (no history check),load shift -22 + lube_rate shift +25,117.5,False,0.3525,0.366,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,50.0,2.35
+high_noise,0,0.2,B1 what-if (all sensors),load shift -26 + lube_rate shift +30,139.0,False,0.7341838479042053,0.7871114194393158,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,50.0,2.78
+high_noise,0,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.7345572710037231,0.7970789313316345,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,50.0,2.6
+high_noise,0,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.5913510322570801,0.670819753408432,0.02,0.010168264597915496,0.038963870377777945,True,False,False,50.0,2.8
+high_noise,0,0.2,B2 SHAP (drivers),load shift -26,130.0,False,0.6358914971351624,0.7409422755241394,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,50.0,2.6
+high_noise,0,0.2,No action,no action,0.0,,,,0.7875,0.7447731098540312,0.8247571218011523,False,False,False,50.0,
+high_noise,0,0.2,Oracle single knob,load shift -10,50.0,,,,0.1975,0.16144205642368673,0.2393130911391201,True,False,False,50.0,1.0
+high_noise,0,0.1,CausalTwin,load shift -22 + lube_rate shift +25,117.5,False,0.3525,0.366,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,70.0,1.6785714285714286
+high_noise,0,0.1,CausalTwin (no history check),load shift -22 + lube_rate shift +25,117.5,False,0.3525,0.366,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,70.0,1.6785714285714286
+high_noise,0,0.1,B1 what-if (all sensors),load shift -26 + lube_rate shift +30,139.0,False,0.7341838479042053,0.7871114194393158,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,70.0,1.9857142857142858
+high_noise,0,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.7345572710037231,0.7970789313316345,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,70.0,1.8571428571428572
+high_noise,0,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.5913510322570801,0.670819753408432,0.02,0.010168264597915496,0.038963870377777945,True,False,False,70.0,2.0
+high_noise,0,0.1,B2 SHAP (drivers),load shift -26,130.0,False,0.6358914971351624,0.7409422755241394,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,70.0,1.8571428571428572
+high_noise,0,0.1,No action,no action,0.0,,,,0.7875,0.7447731098540312,0.8247571218011523,False,False,False,70.0,
+high_noise,0,0.1,Oracle single knob,load shift -14,70.0,,,,0.085,0.061462653163424086,0.11643283853431088,True,False,False,70.0,1.0
+high_noise,1,0.2,CausalTwin,load shift -20 + lube_rate shift +5,101.5,False,0.3075,0.341,0.0325,0.019089659086961887,0.054804659873739545,True,False,False,50.0,2.03
+high_noise,1,0.2,CausalTwin (no history check),load shift -20 + lube_rate shift +5,101.5,False,0.3075,0.341,0.0325,0.019089659086961887,0.054804659873739545,True,False,False,50.0,2.03
+high_noise,1,0.2,B1 what-if (all sensors),load shift -26 + lube_rate shift -25,137.5,False,0.528568685054779,0.6017820537090302,0.04,0.024768847722620668,0.06398278162908555,True,False,False,50.0,2.75
+high_noise,1,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.5223965644836426,0.6043166756629944,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,50.0,2.6
+high_noise,1,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.3520011007785797,0.4249856561422348,0.02,0.010168264597915496,0.038963870377777945,True,False,False,50.0,2.8
+high_noise,1,0.2,B2 SHAP (drivers),load shift -26,130.0,False,0.4157814085483551,0.509679090976715,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,50.0,2.6
+high_noise,1,0.2,No action,no action,0.0,,,,0.7875,0.7447731098540312,0.8247571218011523,False,False,False,50.0,
+high_noise,1,0.2,Oracle single knob,load shift -10,50.0,,,,0.1975,0.16144205642368673,0.2393130911391201,True,False,False,50.0,1.0
+high_noise,1,0.1,CausalTwin,load shift -20 + lube_rate shift +5,101.5,False,0.3075,0.341,0.0325,0.019089659086961887,0.054804659873739545,True,False,False,70.0,1.45
+high_noise,1,0.1,CausalTwin (no history check),load shift -20 + lube_rate shift +5,101.5,False,0.3075,0.341,0.0325,0.019089659086961887,0.054804659873739545,True,False,False,70.0,1.45
+high_noise,1,0.1,B1 what-if (all sensors),load shift -26 + lube_rate shift -25,137.5,False,0.528568685054779,0.6017820537090302,0.04,0.024768847722620668,0.06398278162908555,True,False,False,70.0,1.9642857142857142
+high_noise,1,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.5223965644836426,0.6043166756629944,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,70.0,1.8571428571428572
+high_noise,1,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.3520011007785797,0.4249856561422348,0.02,0.010168264597915496,0.038963870377777945,True,False,False,70.0,2.0
+high_noise,1,0.1,B2 SHAP (drivers),load shift -26,130.0,False,0.4157814085483551,0.509679090976715,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,70.0,1.8571428571428572
+high_noise,1,0.1,No action,no action,0.0,,,,0.7875,0.7447731098540312,0.8247571218011523,False,False,False,70.0,
+high_noise,1,0.1,Oracle single knob,load shift -14,70.0,,,,0.085,0.061462653163424086,0.11643283853431088,True,False,False,70.0,1.0
+high_noise,2,0.2,CausalTwin,lube_rate shift +30 + pump_speed shift +25,34.0,False,0.27,0.285,0.23,0.1914431725936634,0.2736936533301642,False,False,False,50.0,0.68
+high_noise,2,0.2,CausalTwin (no history check),lube_rate shift +30 + pump_speed shift +25,34.0,False,0.26,0.28,0.23,0.1914431725936634,0.2736936533301642,False,False,False,50.0,0.68
+high_noise,2,0.2,B1 what-if (all sensors),load shift -26 + pump_speed shift -30,160.0,False,0.7450581789016724,0.7774387300014496,0.0525,0.03459126500804263,0.07892254832867157,True,False,False,50.0,3.2
+high_noise,2,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.7468152642250061,0.7799005627632141,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,50.0,2.6
+high_noise,2,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.6036639213562012,0.6712638437747955,0.02,0.010168264597915496,0.038963870377777945,True,False,False,50.0,2.8
+high_noise,2,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.7365570068359375,0.7712390959262848,0.8675,0.830752941175613,0.8972552679836218,False,True,False,50.0,0.2
+high_noise,2,0.2,No action,no action,0.0,,,,0.7875,0.7447731098540312,0.8247571218011523,False,False,False,50.0,
+high_noise,2,0.2,Oracle single knob,load shift -10,50.0,,,,0.1975,0.16144205642368673,0.2393130911391201,True,False,False,50.0,1.0
+high_noise,2,0.1,CausalTwin,lube_rate shift +30 + pump_speed shift +25,34.0,False,0.27,0.285,0.23,0.1914431725936634,0.2736936533301642,False,False,False,70.0,0.4857142857142857
+high_noise,2,0.1,CausalTwin (no history check),lube_rate shift +30 + pump_speed shift +25,34.0,False,0.26,0.28,0.23,0.1914431725936634,0.2736936533301642,False,False,False,70.0,0.4857142857142857
+high_noise,2,0.1,B1 what-if (all sensors),load shift -26 + pump_speed shift -30,160.0,False,0.7450581789016724,0.7774387300014496,0.0525,0.03459126500804263,0.07892254832867157,True,False,False,70.0,2.2857142857142856
+high_noise,2,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.7468152642250061,0.7799005627632141,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,70.0,1.8571428571428572
+high_noise,2,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.6036639213562012,0.6712638437747955,0.02,0.010168264597915496,0.038963870377777945,True,False,False,70.0,2.0
+high_noise,2,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.7365570068359375,0.7712390959262848,0.8675,0.830752941175613,0.8972552679836218,False,True,False,70.0,0.14285714285714285
+high_noise,2,0.1,No action,no action,0.0,,,,0.7875,0.7447731098540312,0.8247571218011523,False,False,False,70.0,
+high_noise,2,0.1,Oracle single knob,load shift -14,70.0,,,,0.085,0.061462653163424086,0.11643283853431088,True,False,False,70.0,1.0
+high_noise,3,0.2,CausalTwin,load shift -24 + pump_speed shift +5,125.0,False,0.2575,0.286,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,50.0,2.5
+high_noise,3,0.2,CausalTwin (no history check),load shift -26,130.0,False,0.2125,0.233,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,50.0,2.6
+high_noise,3,0.2,B1 what-if (all sensors),load shift -26 + lube_rate shift +30,139.0,False,0.713540256023407,0.7413408160209656,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,50.0,2.78
+high_noise,3,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.7352033257484436,0.7524056315422057,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,50.0,2.6
+high_noise,3,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.5622705817222595,0.5999154567718505,0.02,0.010168264597915496,0.038963870377777945,True,False,False,50.0,2.8
+high_noise,3,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.7217967510223389,0.7442310690879822,0.8675,0.830752941175613,0.8972552679836218,False,True,False,50.0,0.2
+high_noise,3,0.2,No action,no action,0.0,,,,0.7875,0.7447731098540312,0.8247571218011523,False,False,False,50.0,
+high_noise,3,0.2,Oracle single knob,load shift -10,50.0,,,,0.1975,0.16144205642368673,0.2393130911391201,True,False,False,50.0,1.0
+high_noise,3,0.1,CausalTwin,load shift -24 + pump_speed shift +5,125.0,False,0.2575,0.286,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,70.0,1.7857142857142858
+high_noise,3,0.1,CausalTwin (no history check),load shift -26,130.0,False,0.2125,0.233,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,70.0,1.8571428571428572
+high_noise,3,0.1,B1 what-if (all sensors),load shift -26 + lube_rate shift +30,139.0,False,0.713540256023407,0.7413408160209656,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,70.0,1.9857142857142858
+high_noise,3,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.7352033257484436,0.7524056315422057,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,70.0,1.8571428571428572
+high_noise,3,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.5622705817222595,0.5999154567718505,0.02,0.010168264597915496,0.038963870377777945,True,False,False,70.0,2.0
+high_noise,3,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.7217967510223389,0.7442310690879822,0.8675,0.830752941175613,0.8972552679836218,False,True,False,70.0,0.14285714285714285
+high_noise,3,0.1,No action,no action,0.0,,,,0.7875,0.7447731098540312,0.8247571218011523,False,False,False,70.0,
+high_noise,3,0.1,Oracle single knob,load shift -14,70.0,,,,0.085,0.061462653163424086,0.11643283853431088,True,False,False,70.0,1.0
+high_noise,4,0.2,CausalTwin,load shift -10 + pump_speed shift +20,70.0,True,0.1675,0.1875,0.085,0.061462653163424086,0.11643283853431088,True,False,False,50.0,1.4
+high_noise,4,0.2,CausalTwin (no history check),load shift -10 + pump_speed shift +20,70.0,True,0.1675,0.1875,0.085,0.061462653163424086,0.11643283853431088,True,False,False,50.0,1.4
+high_noise,4,0.2,B1 what-if (all sensors),load shift -26 + lube_rate shift +30,139.0,False,0.45819899439811707,0.5931420624256134,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,50.0,2.78
+high_noise,4,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.4645562767982483,0.6002223432064057,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,50.0,2.6
+high_noise,4,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.32372549176216125,0.4596261143684387,0.02,0.010168264597915496,0.038963870377777945,True,False,False,50.0,2.8
+high_noise,4,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.4689815640449524,0.5564525246620178,0.8675,0.830752941175613,0.8972552679836218,False,True,False,50.0,0.2
+high_noise,4,0.2,No action,no action,0.0,,,,0.7875,0.7447731098540312,0.8247571218011523,False,False,False,50.0,
+high_noise,4,0.2,Oracle single knob,load shift -10,50.0,,,,0.1975,0.16144205642368673,0.2393130911391201,True,False,False,50.0,1.0
+high_noise,4,0.1,CausalTwin,load shift -14 + pump_speed shift +20,90.0,True,0.0925,0.09799999999999999,0.04,0.024768847722620668,0.06398278162908555,True,False,False,70.0,1.2857142857142858
+high_noise,4,0.1,CausalTwin (no history check),load shift -14 + pump_speed shift +20,90.0,True,0.0925,0.09799999999999999,0.04,0.024768847722620668,0.06398278162908555,True,False,False,70.0,1.2857142857142858
+high_noise,4,0.1,B1 what-if (all sensors),load shift -26 + lube_rate shift +30,139.0,False,0.45819899439811707,0.5931420624256134,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,70.0,1.9857142857142858
+high_noise,4,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.4645562767982483,0.6002223432064057,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,70.0,1.8571428571428572
+high_noise,4,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.32372549176216125,0.4596261143684387,0.02,0.010168264597915496,0.038963870377777945,True,False,False,70.0,2.0
+high_noise,4,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.4689815640449524,0.5564525246620178,0.8675,0.830752941175613,0.8972552679836218,False,True,False,70.0,0.14285714285714285
+high_noise,4,0.1,No action,no action,0.0,,,,0.7875,0.7447731098540312,0.8247571218011523,False,False,False,70.0,
+high_noise,4,0.1,Oracle single knob,load shift -14,70.0,,,,0.085,0.061462653163424086,0.11643283853431088,True,False,False,70.0,1.0
+hidden_confounder,0,0.2,CausalTwin,pump_speed shift +5,5.0,True,0.15,0.1925,0.3225,0.27856718806945857,0.36980979934342806,False,False,False,10.0,0.5
+hidden_confounder,0,0.2,CausalTwin (no history check),lube_rate shift +5,1.5,True,0.125,0.147,0.4675,0.41914492339919235,0.5164733982397869,False,False,False,10.0,0.15
+hidden_confounder,0,0.2,B1 what-if (all sensors),fan_speed shift -5,2.5,True,0.18218746781349182,0.19931517988443373,0.55,0.5010000980193108,0.5980486379207213,False,True,False,10.0,0.25
+hidden_confounder,0,0.2,B2 SHAP (all sensors),fan_speed shift -5,2.5,True,0.18218746781349182,0.19931517988443373,0.55,0.5010000980193108,0.5980486379207213,False,True,False,10.0,0.25
+hidden_confounder,0,0.2,B1 what-if (drivers),fan_speed shift -5,2.5,True,0.1539050042629242,0.1843367859721184,0.55,0.5010000980193108,0.5980486379207213,False,True,False,10.0,0.25
+hidden_confounder,0,0.2,B2 SHAP (drivers),fan_speed shift -5,2.5,True,0.1539050042629242,0.1843367859721184,0.55,0.5010000980193108,0.5980486379207213,False,True,False,10.0,0.25
+hidden_confounder,0,0.2,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,10.0,
+hidden_confounder,0,0.2,Oracle single knob,pump_speed shift +10,10.0,,,,0.1675,0.13410501884963513,0.20722088714915257,True,False,False,10.0,1.0
+hidden_confounder,0,0.1,CausalTwin,lube_rate shift +5 + pump_speed shift +20,21.5,False,0.13,0.17300000000000001,0.0225,0.011881448169963291,0.04220312360273175,True,False,False,15.0,1.4333333333333333
+hidden_confounder,0,0.1,CausalTwin (no history check),pump_speed shift +10,10.0,True,0.07,0.09849999999999999,0.1675,0.13410501884963513,0.20722088714915257,False,False,False,15.0,0.6666666666666666
+hidden_confounder,0,0.1,B1 what-if (all sensors),fan_speed shift -20 + lube_rate shift -30,19.0,False,0.17143693566322327,0.19091408997774123,0.7925,0.7500686395750451,0.8293664656741417,False,True,False,15.0,1.2666666666666666
+hidden_confounder,0,0.1,B2 SHAP (all sensors),fan_speed shift -20,10.0,False,0.17325255274772644,0.1943043142557144,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+hidden_confounder,0,0.1,B1 what-if (drivers),fan_speed shift -20 + lube_rate shift -30,19.0,False,0.09965473413467407,0.10479590073227882,0.7925,0.7500686395750451,0.8293664656741417,False,True,False,15.0,1.2666666666666666
+hidden_confounder,0,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.1080663800239563,0.12006162628531455,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+hidden_confounder,0,0.1,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,15.0,
+hidden_confounder,0,0.1,Oracle single knob,pump_speed shift +15,15.0,,,,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,15.0,1.0
+hidden_confounder,1,0.2,CausalTwin,pump_speed shift +30,30.0,False,0.1625,0.2105,0.005,0.0013722242215711469,0.018045289972112716,True,False,False,10.0,3.0
+hidden_confounder,1,0.2,CausalTwin (no history check),pump_speed shift +30,30.0,False,0.1625,0.2105,0.005,0.0013722242215711469,0.018045289972112716,True,False,False,10.0,3.0
+hidden_confounder,1,0.2,B1 what-if (all sensors),lube_rate shift -5,1.5,True,0.07494483888149261,0.1023907497525215,0.5,0.4512336165999552,0.5487663834000448,False,False,False,10.0,0.15
+hidden_confounder,1,0.2,B2 SHAP (all sensors),fan_speed shift -5,2.5,True,0.07434772700071335,0.10177912861108779,0.55,0.5010000980193108,0.5980486379207213,False,True,False,10.0,0.25
+hidden_confounder,1,0.2,B1 what-if (drivers),lube_rate shift +5,1.5,True,0.0716731995344162,0.10015263110399246,0.4675,0.41914492339919235,0.5164733982397869,False,False,False,10.0,0.15
+hidden_confounder,1,0.2,B2 SHAP (drivers),fan_speed shift -5,2.5,True,0.06066354736685753,0.08571063950657844,0.55,0.5010000980193108,0.5980486379207213,False,True,False,10.0,0.25
+hidden_confounder,1,0.2,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,10.0,
+hidden_confounder,1,0.2,Oracle single knob,pump_speed shift +10,10.0,,,,0.1675,0.13410501884963513,0.20722088714915257,True,False,False,10.0,1.0
+hidden_confounder,1,0.1,CausalTwin,pump_speed shift +30,30.0,False,0.1625,0.2105,0.005,0.0013722242215711469,0.018045289972112716,True,False,False,15.0,2.0
+hidden_confounder,1,0.1,CausalTwin (no history check),pump_speed shift +30,30.0,False,0.1625,0.2105,0.005,0.0013722242215711469,0.018045289972112716,True,False,False,15.0,2.0
+hidden_confounder,1,0.1,B1 what-if (all sensors),lube_rate shift -15,4.5,True,0.07459466904401779,0.09978491142392158,0.535,0.4860191592087707,0.5833149559492518,False,True,False,15.0,0.3
+hidden_confounder,1,0.1,B2 SHAP (all sensors),fan_speed shift -10,5.0,True,0.07328081876039505,0.0997844249010086,0.62,0.5715036398060113,0.6662133264500655,False,True,False,15.0,0.3333333333333333
+hidden_confounder,1,0.1,B1 what-if (drivers),fan_speed shift -5,2.5,True,0.06066354736685753,0.08571063950657844,0.55,0.5010000980193108,0.5980486379207213,False,True,False,15.0,0.16666666666666666
+hidden_confounder,1,0.1,B2 SHAP (drivers),fan_speed shift -5,2.5,True,0.06066354736685753,0.08571063950657844,0.55,0.5010000980193108,0.5980486379207213,False,True,False,15.0,0.16666666666666666
+hidden_confounder,1,0.1,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,15.0,
+hidden_confounder,1,0.1,Oracle single knob,pump_speed shift +15,15.0,,,,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,15.0,1.0
+hidden_confounder,2,0.2,CausalTwin,lube_rate shift +5,1.5,True,0.1125,0.192,0.4675,0.41914492339919235,0.5164733982397869,False,False,False,10.0,0.15
+hidden_confounder,2,0.2,CausalTwin (no history check),lube_rate shift +5,1.5,True,0.055,0.0805,0.4675,0.41914492339919235,0.5164733982397869,False,False,False,10.0,0.15
+hidden_confounder,2,0.2,B1 what-if (all sensors),lube_rate shift -30 + pump_speed shift -30,39.0,False,0.180578351020813,0.2739262908697128,0.9975,0.9859763590327523,0.9995585635705656,False,True,False,10.0,3.9
+hidden_confounder,2,0.2,B2 SHAP (all sensors),lube_rate shift -30,9.0,False,0.18127065896987915,0.2926498055458069,0.6475,0.5994796194705074,0.6927141515525868,False,True,False,10.0,0.9
+hidden_confounder,2,0.2,B1 what-if (drivers),fan_speed shift -20 + lube_rate shift -30,19.0,False,0.10574663430452347,0.2028428554534912,0.7925,0.7500686395750451,0.8293664656741417,False,True,False,10.0,1.9
+hidden_confounder,2,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.128023162484169,0.23324066698551177,0.7,0.6533618692890616,0.7428330744710662,False,True,False,10.0,1.0
+hidden_confounder,2,0.2,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,10.0,
+hidden_confounder,2,0.2,Oracle single knob,pump_speed shift +10,10.0,,,,0.1675,0.13410501884963513,0.20722088714915257,True,False,False,10.0,1.0
+hidden_confounder,2,0.1,CausalTwin,lube_rate shift +20,6.0,True,0.05,0.095,0.435,0.3872618167504356,0.4839748265275229,False,False,False,15.0,0.4
+hidden_confounder,2,0.1,CausalTwin (no history check),lube_rate shift +5,1.5,True,0.055,0.0805,0.4675,0.41914492339919235,0.5164733982397869,False,False,False,15.0,0.1
+hidden_confounder,2,0.1,B1 what-if (all sensors),lube_rate shift -30 + pump_speed shift -30,39.0,False,0.180578351020813,0.2739262908697128,0.9975,0.9859763590327523,0.9995585635705656,False,True,False,15.0,2.6
+hidden_confounder,2,0.1,B2 SHAP (all sensors),lube_rate shift -30,9.0,False,0.18127065896987915,0.2926498055458069,0.6475,0.5994796194705074,0.6927141515525868,False,True,False,15.0,0.6
+hidden_confounder,2,0.1,B1 what-if (drivers),fan_speed shift -20 + lube_rate shift -30,19.0,False,0.10574663430452347,0.2028428554534912,0.7925,0.7500686395750451,0.8293664656741417,False,True,False,15.0,1.2666666666666666
+hidden_confounder,2,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.128023162484169,0.23324066698551177,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+hidden_confounder,2,0.1,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,15.0,
+hidden_confounder,2,0.1,Oracle single knob,pump_speed shift +15,15.0,,,,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,15.0,1.0
+hidden_confounder,3,0.2,CausalTwin,lube_rate shift +5,1.5,True,0.135,0.1605,0.4675,0.41914492339919235,0.5164733982397869,False,False,False,10.0,0.15
+hidden_confounder,3,0.2,CausalTwin (no history check),lube_rate shift +5,1.5,True,0.07,0.076,0.4675,0.41914492339919235,0.5164733982397869,False,False,False,10.0,0.15
+hidden_confounder,3,0.2,B1 what-if (all sensors),fan_speed shift -20 + lube_rate shift -30,19.0,False,0.16987216472625732,0.2099295452237129,0.7925,0.7500686395750451,0.8293664656741417,False,True,False,10.0,1.9
+hidden_confounder,3,0.2,B2 SHAP (all sensors),fan_speed shift -20,10.0,False,0.17096967995166779,0.22478137165308,0.7,0.6533618692890616,0.7428330744710662,False,True,False,10.0,1.0
+hidden_confounder,3,0.2,B1 what-if (drivers),fan_speed shift -5,2.5,True,0.1160355731844902,0.18406022638082503,0.55,0.5010000980193108,0.5980486379207213,False,True,False,10.0,0.25
+hidden_confounder,3,0.2,B2 SHAP (drivers),fan_speed shift -5,2.5,True,0.1160355731844902,0.18406022638082503,0.55,0.5010000980193108,0.5980486379207213,False,True,False,10.0,0.25
+hidden_confounder,3,0.2,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,10.0,
+hidden_confounder,3,0.2,Oracle single knob,pump_speed shift +10,10.0,,,,0.1675,0.13410501884963513,0.20722088714915257,True,False,False,10.0,1.0
+hidden_confounder,3,0.1,CausalTwin,pump_speed shift +10,10.0,False,0.1175,0.135,0.1675,0.13410501884963513,0.20722088714915257,False,False,False,15.0,0.6666666666666666
+hidden_confounder,3,0.1,CausalTwin (no history check),lube_rate shift +5,1.5,True,0.07,0.076,0.4675,0.41914492339919235,0.5164733982397869,False,False,False,15.0,0.1
+hidden_confounder,3,0.1,B1 what-if (all sensors),fan_speed shift -20 + lube_rate shift -30,19.0,False,0.16987216472625732,0.2099295452237129,0.7925,0.7500686395750451,0.8293664656741417,False,True,False,15.0,1.2666666666666666
+hidden_confounder,3,0.1,B2 SHAP (all sensors),fan_speed shift -20,10.0,False,0.17096967995166779,0.22478137165308,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+hidden_confounder,3,0.1,B1 what-if (drivers),fan_speed shift -20,10.0,True,0.055045902729034424,0.09989830330014228,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+hidden_confounder,3,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,True,0.055045902729034424,0.09989830330014228,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+hidden_confounder,3,0.1,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,15.0,
+hidden_confounder,3,0.1,Oracle single knob,pump_speed shift +15,15.0,,,,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,15.0,1.0
+hidden_confounder,4,0.2,CausalTwin,lube_rate shift +5,1.5,True,0.0625,0.1065,0.4675,0.41914492339919235,0.5164733982397869,False,False,False,10.0,0.15
+hidden_confounder,4,0.2,CausalTwin (no history check),lube_rate shift +5,1.5,True,0.03,0.045,0.4675,0.41914492339919235,0.5164733982397869,False,False,False,10.0,0.15
+hidden_confounder,4,0.2,B1 what-if (all sensors),fan_speed shift -20 + pump_speed shift -30,40.0,False,0.19516006112098694,0.2973806321620941,0.9975,0.9859763590327523,0.9995585635705656,False,True,False,10.0,4.0
+hidden_confounder,4,0.2,B2 SHAP (all sensors),fan_speed shift -20,10.0,False,0.19516006112098694,0.3012333571910858,0.7,0.6533618692890616,0.7428330744710662,False,True,False,10.0,1.0
+hidden_confounder,4,0.2,B1 what-if (drivers),fan_speed shift -20 + lube_rate shift +30,19.0,False,0.11055552214384079,0.25898482501506803,0.6575,0.6096937475435954,0.7023097706675051,False,True,False,10.0,1.9
+hidden_confounder,4,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.11320383846759796,0.2683607906103134,0.7,0.6533618692890616,0.7428330744710662,False,True,False,10.0,1.0
+hidden_confounder,4,0.2,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,10.0,
+hidden_confounder,4,0.2,Oracle single knob,pump_speed shift +10,10.0,,,,0.1675,0.13410501884963513,0.20722088714915257,True,False,False,10.0,1.0
+hidden_confounder,4,0.1,CausalTwin,lube_rate shift +10,3.0,True,0.0475,0.0665,0.4525,0.40440392129266217,0.5014997795643075,False,False,False,15.0,0.2
+hidden_confounder,4,0.1,CausalTwin (no history check),lube_rate shift +5,1.5,True,0.03,0.045,0.4675,0.41914492339919235,0.5164733982397869,False,False,False,15.0,0.1
+hidden_confounder,4,0.1,B1 what-if (all sensors),fan_speed shift -20 + pump_speed shift -30,40.0,False,0.19516006112098694,0.2973806321620941,0.9975,0.9859763590327523,0.9995585635705656,False,True,False,15.0,2.6666666666666665
+hidden_confounder,4,0.1,B2 SHAP (all sensors),fan_speed shift -20,10.0,False,0.19516006112098694,0.3012333571910858,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+hidden_confounder,4,0.1,B1 what-if (drivers),fan_speed shift -20 + lube_rate shift +30,19.0,False,0.11055552214384079,0.25898482501506803,0.6575,0.6096937475435954,0.7023097706675051,False,True,False,15.0,1.2666666666666666
+hidden_confounder,4,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.11320383846759796,0.2683607906103134,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+hidden_confounder,4,0.1,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,15.0,
+hidden_confounder,4,0.1,Oracle single knob,pump_speed shift +15,15.0,,,,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,15.0,1.0
+regime_shift,0,0.2,CausalTwin,load shift -12 + pump_speed shift +30,90.0,False,0.16,0.2065,0.0075,0.0025538429629852373,0.02181610802770022,True,False,False,60.0,1.5
+regime_shift,0,0.2,CausalTwin (no history check),load shift -12 + pump_speed shift +30,90.0,False,0.16,0.2065,0.0075,0.0025538429629852373,0.02181610802770022,True,False,False,60.0,1.5
+regime_shift,0,0.2,B1 what-if (all sensors),load shift -26 + pump_speed shift -30,160.0,False,0.7297687530517578,0.802713793516159,0.0,0.0,0.009512640599680667,True,False,False,60.0,2.6666666666666665
+regime_shift,0,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.7388542890548706,0.8117729961872101,0.0,0.0,0.009512640599680667,True,False,False,60.0,2.1666666666666665
+regime_shift,0,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.3919751048088074,0.49222326278686523,0.0,0.0,0.009512640599680667,True,False,False,60.0,2.3333333333333335
+regime_shift,0,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.424072802066803,0.6317554295063019,0.9975,0.9859763590327523,0.9995585635705656,False,False,False,60.0,0.16666666666666666
+regime_shift,0,0.2,No action,no action,0.0,,,,0.995,0.9819547100278873,0.9986277757784289,False,False,False,60.0,
+regime_shift,0,0.2,Oracle single knob,load shift -12,60.0,,,,0.1625,0.1295868626510332,0.2018341697537513,True,False,False,60.0,1.0
+regime_shift,0,0.1,CausalTwin,load shift -18 + pump_speed shift +20,110.0,False,0.16,0.2065,0.0,0.0,0.009512640599680667,True,False,False,70.0,1.5714285714285714
+regime_shift,0,0.1,CausalTwin (no history check),load shift -18 + pump_speed shift +20,110.0,False,0.16,0.2065,0.0,0.0,0.009512640599680667,True,False,False,70.0,1.5714285714285714
+regime_shift,0,0.1,B1 what-if (all sensors),load shift -26 + pump_speed shift -30,160.0,False,0.7297687530517578,0.802713793516159,0.0,0.0,0.009512640599680667,True,False,False,70.0,2.2857142857142856
+regime_shift,0,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.7388542890548706,0.8117729961872101,0.0,0.0,0.009512640599680667,True,False,False,70.0,1.8571428571428572
+regime_shift,0,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.3919751048088074,0.49222326278686523,0.0,0.0,0.009512640599680667,True,False,False,70.0,2.0
+regime_shift,0,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.424072802066803,0.6317554295063019,0.9975,0.9859763590327523,0.9995585635705656,False,False,False,70.0,0.14285714285714285
+regime_shift,0,0.1,No action,no action,0.0,,,,0.995,0.9819547100278873,0.9986277757784289,False,False,False,70.0,
+regime_shift,0,0.1,Oracle single knob,load shift -14,70.0,,,,0.0325,0.019089659086961887,0.054804659873739545,True,False,False,70.0,1.0
+regime_shift,1,0.2,CausalTwin,load shift -26 + pump_speed shift +30,160.0,False,0.235,0.2505,0.0,0.0,0.009512640599680667,True,False,False,60.0,2.6666666666666665
+regime_shift,1,0.2,CausalTwin (no history check),load shift -26 + pump_speed shift +30,160.0,False,0.235,0.2505,0.0,0.0,0.009512640599680667,True,False,False,60.0,2.6666666666666665
+regime_shift,1,0.2,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.48091644048690796,0.5787375330924988,0.0,0.0,0.009512640599680667,True,False,False,60.0,2.3333333333333335
+regime_shift,1,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.48539379239082336,0.593308049440384,0.0,0.0,0.009512640599680667,True,False,False,60.0,2.1666666666666665
+regime_shift,1,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -20,110.0,True,0.1736164391040802,0.19244033098220825,0.0025,0.00044143642943440895,0.014023640967247855,True,False,False,60.0,1.8333333333333333
+regime_shift,1,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.306296169757843,0.3858294457197189,0.9975,0.9859763590327523,0.9995585635705656,False,False,False,60.0,0.16666666666666666
+regime_shift,1,0.2,No action,no action,0.0,,,,0.995,0.9819547100278873,0.9986277757784289,False,False,False,60.0,
+regime_shift,1,0.2,Oracle single knob,load shift -12,60.0,,,,0.1625,0.1295868626510332,0.2018341697537513,True,False,False,60.0,1.0
+regime_shift,1,0.1,CausalTwin,load shift -26 + pump_speed shift +30,160.0,False,0.235,0.2505,0.0,0.0,0.009512640599680667,True,False,False,70.0,2.2857142857142856
+regime_shift,1,0.1,CausalTwin (no history check),load shift -26 + pump_speed shift +30,160.0,False,0.235,0.2505,0.0,0.0,0.009512640599680667,True,False,False,70.0,2.2857142857142856
+regime_shift,1,0.1,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.48091644048690796,0.5787375330924988,0.0,0.0,0.009512640599680667,True,False,False,70.0,2.0
+regime_shift,1,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.48539379239082336,0.593308049440384,0.0,0.0,0.009512640599680667,True,False,False,70.0,1.8571428571428572
+regime_shift,1,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -24,130.0,False,0.1627735197544098,0.18513184934854507,0.0,0.0,0.009512640599680667,True,False,False,70.0,1.8571428571428572
+regime_shift,1,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.306296169757843,0.3858294457197189,0.9975,0.9859763590327523,0.9995585635705656,False,False,False,70.0,0.14285714285714285
+regime_shift,1,0.1,No action,no action,0.0,,,,0.995,0.9819547100278873,0.9986277757784289,False,False,False,70.0,
+regime_shift,1,0.1,Oracle single knob,load shift -14,70.0,,,,0.0325,0.019089659086961887,0.054804659873739545,True,False,False,70.0,1.0
+regime_shift,2,0.2,CausalTwin,load shift -16,80.0,True,0.1225,0.1255,0.005,0.0013722242215711469,0.018045289972112716,True,False,False,60.0,1.3333333333333333
+regime_shift,2,0.2,CausalTwin (no history check),load shift -14,70.0,True,0.18,0.191,0.0325,0.019089659086961887,0.054804659873739545,True,False,False,60.0,1.1666666666666667
+regime_shift,2,0.2,B1 what-if (all sensors),load shift -22 + lube_rate shift +25,117.5,False,0.7070647478103638,0.7730297863483429,0.0,0.0,0.009512640599680667,True,False,False,60.0,1.9583333333333333
+regime_shift,2,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.7070647478103638,0.7752329289913177,0.0,0.0,0.009512640599680667,True,False,False,60.0,2.1666666666666665
+regime_shift,2,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.14478521049022675,0.2709588259458542,0.0,0.0,0.009512640599680667,True,False,False,60.0,2.3333333333333335
+regime_shift,2,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.2960662245750427,0.5073551774024964,0.9975,0.9859763590327523,0.9995585635705656,False,False,False,60.0,0.16666666666666666
+regime_shift,2,0.2,No action,no action,0.0,,,,0.995,0.9819547100278873,0.9986277757784289,False,False,False,60.0,
+regime_shift,2,0.2,Oracle single knob,load shift -12,60.0,,,,0.1625,0.1295868626510332,0.2018341697537513,True,False,False,60.0,1.0
+regime_shift,2,0.1,CausalTwin,load shift -16 + pump_speed shift +10,90.0,True,0.085,0.085,0.0025,0.00044143642943440895,0.014023640967247855,True,False,False,70.0,1.2857142857142858
+regime_shift,2,0.1,CausalTwin (no history check),load shift -16,80.0,True,0.0975,0.1,0.005,0.0013722242215711469,0.018045289972112716,True,False,False,70.0,1.1428571428571428
+regime_shift,2,0.1,B1 what-if (all sensors),load shift -22 + lube_rate shift +25,117.5,False,0.7070647478103638,0.7730297863483429,0.0,0.0,0.009512640599680667,True,False,False,70.0,1.6785714285714286
+regime_shift,2,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.7070647478103638,0.7752329289913177,0.0,0.0,0.009512640599680667,True,False,False,70.0,1.8571428571428572
+regime_shift,2,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.14478521049022675,0.2709588259458542,0.0,0.0,0.009512640599680667,True,False,False,70.0,2.0
+regime_shift,2,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.2960662245750427,0.5073551774024964,0.9975,0.9859763590327523,0.9995585635705656,False,False,False,70.0,0.14285714285714285
+regime_shift,2,0.1,No action,no action,0.0,,,,0.995,0.9819547100278873,0.9986277757784289,False,False,False,70.0,
+regime_shift,2,0.1,Oracle single knob,load shift -14,70.0,,,,0.0325,0.019089659086961887,0.054804659873739545,True,False,False,70.0,1.0
+regime_shift,3,0.2,CausalTwin,pump_speed shift +20,20.0,True,0.16999999999999998,0.1905,0.9625,0.9390556322866757,0.9771451751586198,False,False,False,60.0,0.3333333333333333
+regime_shift,3,0.2,CausalTwin (no history check),pump_speed shift +10,10.0,True,0.1275,0.14100000000000001,0.9825,0.9643224844820973,0.9914978173392109,False,False,False,60.0,0.16666666666666666
+regime_shift,3,0.2,B1 what-if (all sensors),fan_speed shift -10 + load shift -26,135.0,False,0.49333542585372925,0.5226942777633666,0.0,0.0,0.009512640599680667,True,False,False,60.0,2.25
+regime_shift,3,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.495976060628891,0.528964763879776,0.0,0.0,0.009512640599680667,True,False,False,60.0,2.1666666666666665
+regime_shift,3,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.210536926984787,0.28846299946308135,0.0,0.0,0.009512640599680667,True,False,False,60.0,2.3333333333333335
+regime_shift,3,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.34980708360671997,0.5004960149526596,0.9975,0.9859763590327523,0.9995585635705656,False,False,False,60.0,0.16666666666666666
+regime_shift,3,0.2,No action,no action,0.0,,,,0.995,0.9819547100278873,0.9986277757784289,False,False,False,60.0,
+regime_shift,3,0.2,Oracle single knob,load shift -12,60.0,,,,0.1625,0.1295868626510332,0.2018341697537513,True,False,False,60.0,1.0
+regime_shift,3,0.1,CausalTwin,pump_speed shift +25,25.0,False,0.1625,0.18,0.95,0.9240357990869275,0.9674028243733599,False,False,False,70.0,0.35714285714285715
+regime_shift,3,0.1,CausalTwin (no history check),pump_speed shift +20,20.0,True,0.0825,0.0905,0.9625,0.9390556322866757,0.9771451751586198,False,False,False,70.0,0.2857142857142857
+regime_shift,3,0.1,B1 what-if (all sensors),fan_speed shift -10 + load shift -26,135.0,False,0.49333542585372925,0.5226942777633666,0.0,0.0,0.009512640599680667,True,False,False,70.0,1.9285714285714286
+regime_shift,3,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.495976060628891,0.528964763879776,0.0,0.0,0.009512640599680667,True,False,False,70.0,1.8571428571428572
+regime_shift,3,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.210536926984787,0.28846299946308135,0.0,0.0,0.009512640599680667,True,False,False,70.0,2.0
+regime_shift,3,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.34980708360671997,0.5004960149526596,0.9975,0.9859763590327523,0.9995585635705656,False,False,False,70.0,0.14285714285714285
+regime_shift,3,0.1,No action,no action,0.0,,,,0.995,0.9819547100278873,0.9986277757784289,False,False,False,70.0,
+regime_shift,3,0.1,Oracle single knob,load shift -14,70.0,,,,0.0325,0.019089659086961887,0.054804659873739545,True,False,False,70.0,1.0
+regime_shift,4,0.2,CausalTwin,load shift -12 + pump_speed shift +5,65.0,True,0.05500000000000001,0.172,0.0925,0.06785354688500786,0.12489925520373191,True,False,False,60.0,1.0833333333333333
+regime_shift,4,0.2,CausalTwin (no history check),load shift -12 + pump_speed shift +5,65.0,True,0.05500000000000001,0.172,0.0925,0.06785354688500786,0.12489925520373191,True,False,False,60.0,1.0833333333333333
+regime_shift,4,0.2,B1 what-if (all sensors),load shift -26 + pump_speed shift -30,160.0,False,0.2744982838630676,0.48220534324645997,0.0,0.0,0.009512640599680667,True,False,False,60.0,2.6666666666666665
+regime_shift,4,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.286689430475235,0.4951047033071518,0.0,0.0,0.009512640599680667,True,False,False,60.0,2.1666666666666665
+regime_shift,4,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.2282843291759491,0.3322841674089432,0.0,0.0,0.009512640599680667,True,False,False,60.0,2.3333333333333335
+regime_shift,4,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.24427230656147003,0.37730804979801175,0.9975,0.9859763590327523,0.9995585635705656,False,False,False,60.0,0.16666666666666666
+regime_shift,4,0.2,No action,no action,0.0,,,,0.995,0.9819547100278873,0.9986277757784289,False,False,False,60.0,
+regime_shift,4,0.2,Oracle single knob,load shift -12,60.0,,,,0.1625,0.1295868626510332,0.2018341697537513,True,False,False,60.0,1.0
+regime_shift,4,0.1,CausalTwin,load shift -12 + pump_speed shift +15,75.0,True,0.037500000000000006,0.09049999999999998,0.03,0.017242849034032177,0.05169903312966765,True,False,False,70.0,1.0714285714285714
+regime_shift,4,0.1,CausalTwin (no history check),load shift -12 + pump_speed shift +15,75.0,True,0.037500000000000006,0.09049999999999998,0.03,0.017242849034032177,0.05169903312966765,True,False,False,70.0,1.0714285714285714
+regime_shift,4,0.1,B1 what-if (all sensors),load shift -26 + pump_speed shift -30,160.0,False,0.2744982838630676,0.48220534324645997,0.0,0.0,0.009512640599680667,True,False,False,70.0,2.2857142857142856
+regime_shift,4,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.286689430475235,0.4951047033071518,0.0,0.0,0.009512640599680667,True,False,False,70.0,1.8571428571428572
+regime_shift,4,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.2282843291759491,0.3322841674089432,0.0,0.0,0.009512640599680667,True,False,False,70.0,2.0
+regime_shift,4,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.24427230656147003,0.37730804979801175,0.9975,0.9859763590327523,0.9995585635705656,False,False,False,70.0,0.14285714285714285
+regime_shift,4,0.1,No action,no action,0.0,,,,0.995,0.9819547100278873,0.9986277757784289,False,False,False,70.0,
+regime_shift,4,0.1,Oracle single knob,load shift -14,70.0,,,,0.0325,0.019089659086961887,0.054804659873739545,True,False,False,70.0,1.0
+unseen_params,0,0.2,CausalTwin,lube_rate shift -5,1.5,True,0.065,0.08199999999999999,0.0425,0.02670146955162519,0.06700259659708263,True,False,False,1.5,1.0
+unseen_params,0,0.2,CausalTwin (no history check),lube_rate shift -5,1.5,True,0.06,0.07699999999999999,0.0425,0.02670146955162519,0.06700259659708263,True,False,False,1.5,1.0
+unseen_params,0,0.2,B1 what-if (all sensors),lube_rate shift -5,1.5,True,9.770091082828003e-07,9.77020249592897e-07,0.0425,0.02670146955162519,0.06700259659708263,True,False,False,1.5,1.0
+unseen_params,0,0.2,B2 SHAP (all sensors),no action,0.0,False,,,0.035,0.0209610999014911,0.05788565585621193,True,False,False,1.5,0.0
+unseen_params,0,0.2,B1 what-if (drivers),lube_rate shift -5,1.5,True,9.770091082828003e-07,9.77020249592897e-07,0.0425,0.02670146955162519,0.06700259659708263,True,False,False,1.5,1.0
+unseen_params,0,0.2,B2 SHAP (drivers),no action,0.0,False,,,0.035,0.0209610999014911,0.05788565585621193,True,False,False,1.5,0.0
+unseen_params,0,0.2,No action,no action,0.0,,,,0.035,0.0209610999014911,0.05788565585621193,True,False,False,1.5,
+unseen_params,0,0.2,Oracle single knob,lube_rate shift +5,1.5,,,,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,1.5,1.0
+unseen_params,0,0.1,CausalTwin,lube_rate shift -5,1.5,True,0.065,0.08199999999999999,0.0425,0.02670146955162519,0.06700259659708263,True,False,False,1.5,1.0
+unseen_params,0,0.1,CausalTwin (no history check),lube_rate shift -5,1.5,True,0.06,0.07699999999999999,0.0425,0.02670146955162519,0.06700259659708263,True,False,False,1.5,1.0
+unseen_params,0,0.1,B1 what-if (all sensors),lube_rate shift -5,1.5,True,9.770091082828003e-07,9.77020249592897e-07,0.0425,0.02670146955162519,0.06700259659708263,True,False,False,1.5,1.0
+unseen_params,0,0.1,B2 SHAP (all sensors),no action,0.0,False,,,0.035,0.0209610999014911,0.05788565585621193,True,False,False,1.5,0.0
+unseen_params,0,0.1,B1 what-if (drivers),lube_rate shift -5,1.5,True,9.770091082828003e-07,9.77020249592897e-07,0.0425,0.02670146955162519,0.06700259659708263,True,False,False,1.5,1.0
+unseen_params,0,0.1,B2 SHAP (drivers),no action,0.0,False,,,0.035,0.0209610999014911,0.05788565585621193,True,False,False,1.5,0.0
+unseen_params,0,0.1,No action,no action,0.0,,,,0.035,0.0209610999014911,0.05788565585621193,True,False,False,1.5,
+unseen_params,0,0.1,Oracle single knob,lube_rate shift +5,1.5,,,,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,1.5,1.0
+unseen_params,1,0.2,CausalTwin,lube_rate shift -5,1.5,True,0.10250000000000001,0.1105,0.015,0.006892197870136998,0.03233506351155325,True,False,False,1.5,1.0
+unseen_params,1,0.2,CausalTwin (no history check),lube_rate shift -5,1.5,True,0.03,0.035,0.015,0.006892197870136998,0.03233506351155325,True,False,False,1.5,1.0
+unseen_params,1,0.2,B1 what-if (all sensors),lube_rate shift -5,1.5,True,9.770091082828003e-07,9.770151336851995e-07,0.015,0.006892197870136998,0.03233506351155325,True,False,False,1.5,1.0
+unseen_params,1,0.2,B2 SHAP (all sensors),no action,0.0,False,,,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,1.5,0.0
+unseen_params,1,0.2,B1 what-if (drivers),lube_rate shift -5,1.5,True,9.770091082828003e-07,9.770151336851995e-07,0.015,0.006892197870136998,0.03233506351155325,True,False,False,1.5,1.0
+unseen_params,1,0.2,B2 SHAP (drivers),no action,0.0,False,,,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,1.5,0.0
+unseen_params,1,0.2,No action,no action,0.0,,,,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,1.5,
+unseen_params,1,0.2,Oracle single knob,lube_rate shift +5,1.5,,,,0.0075,0.0025538429629852373,0.02181610802770022,True,False,False,1.5,1.0
+unseen_params,1,0.1,CausalTwin,lube_rate shift -5,1.5,False,0.10250000000000001,0.1105,0.015,0.006892197870136998,0.03233506351155325,True,False,False,1.5,1.0
+unseen_params,1,0.1,CausalTwin (no history check),lube_rate shift -5,1.5,True,0.03,0.035,0.015,0.006892197870136998,0.03233506351155325,True,False,False,1.5,1.0
+unseen_params,1,0.1,B1 what-if (all sensors),lube_rate shift -5,1.5,True,9.770091082828003e-07,9.770151336851995e-07,0.015,0.006892197870136998,0.03233506351155325,True,False,False,1.5,1.0
+unseen_params,1,0.1,B2 SHAP (all sensors),no action,0.0,False,,,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,1.5,0.0
+unseen_params,1,0.1,B1 what-if (drivers),lube_rate shift -5,1.5,True,9.770091082828003e-07,9.770151336851995e-07,0.015,0.006892197870136998,0.03233506351155325,True,False,False,1.5,1.0
+unseen_params,1,0.1,B2 SHAP (drivers),no action,0.0,False,,,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,1.5,0.0
+unseen_params,1,0.1,No action,no action,0.0,,,,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,1.5,
+unseen_params,1,0.1,Oracle single knob,lube_rate shift +5,1.5,,,,0.0075,0.0025538429629852373,0.02181610802770022,True,False,False,1.5,1.0
+unseen_params,2,0.2,CausalTwin,lube_rate shift +5,1.5,True,0.0,0.0,0.0,0.0,0.009512640599680667,True,False,False,1.5,1.0
+unseen_params,2,0.2,CausalTwin (no history check),lube_rate shift +5,1.5,True,0.0,0.0,0.0,0.0,0.009512640599680667,True,False,False,1.5,1.0
+unseen_params,2,0.2,B1 what-if (all sensors),lube_rate shift -5,1.5,True,9.770091082828003e-07,9.770204314918373e-07,0.0075,0.0025538429629852373,0.02181610802770022,True,False,False,1.5,1.0
+unseen_params,2,0.2,B2 SHAP (all sensors),no action,0.0,False,,,0.0,0.0,0.009512640599680667,True,False,False,1.5,0.0
+unseen_params,2,0.2,B1 what-if (drivers),lube_rate shift -5,1.5,True,9.770091082828003e-07,9.770204314918373e-07,0.0075,0.0025538429629852373,0.02181610802770022,True,False,False,1.5,1.0
+unseen_params,2,0.2,B2 SHAP (drivers),no action,0.0,False,,,0.0,0.0,0.009512640599680667,True,False,False,1.5,0.0
+unseen_params,2,0.2,No action,no action,0.0,,,,0.0,0.0,0.009512640599680667,True,False,False,1.5,
+unseen_params,2,0.2,Oracle single knob,lube_rate shift +5,1.5,,,,0.0,0.0,0.009512640599680667,True,False,False,1.5,1.0
+unseen_params,2,0.1,CausalTwin,lube_rate shift +5,1.5,True,0.0,0.0,0.0,0.0,0.009512640599680667,True,False,False,1.5,1.0
+unseen_params,2,0.1,CausalTwin (no history check),lube_rate shift +5,1.5,True,0.0,0.0,0.0,0.0,0.009512640599680667,True,False,False,1.5,1.0
+unseen_params,2,0.1,B1 what-if (all sensors),lube_rate shift -5,1.5,True,9.770091082828003e-07,9.770204314918373e-07,0.0075,0.0025538429629852373,0.02181610802770022,True,False,False,1.5,1.0
+unseen_params,2,0.1,B2 SHAP (all sensors),no action,0.0,False,,,0.0,0.0,0.009512640599680667,True,False,False,1.5,0.0
+unseen_params,2,0.1,B1 what-if (drivers),lube_rate shift -5,1.5,True,9.770091082828003e-07,9.770204314918373e-07,0.0075,0.0025538429629852373,0.02181610802770022,True,False,False,1.5,1.0
+unseen_params,2,0.1,B2 SHAP (drivers),no action,0.0,False,,,0.0,0.0,0.009512640599680667,True,False,False,1.5,0.0
+unseen_params,2,0.1,No action,no action,0.0,,,,0.0,0.0,0.009512640599680667,True,False,False,1.5,
+unseen_params,2,0.1,Oracle single knob,lube_rate shift +5,1.5,,,,0.0,0.0,0.009512640599680667,True,False,False,1.5,1.0
+unseen_params,3,0.2,CausalTwin,fan_speed shift +5 + pump_speed shift +15,17.5,True,0.1375,0.18399999999999997,0.6675,0.6199304437921472,0.7118828216069598,False,False,False,40.0,0.4375
+unseen_params,3,0.2,CausalTwin (no history check),pump_speed shift +15,15.0,True,0.1,0.12449999999999999,0.6775,0.6301902006565719,0.7214328119305414,False,False,False,40.0,0.375
+unseen_params,3,0.2,B1 what-if (all sensors),load shift -26 + lube_rate shift -30,139.0,False,0.6870947480201721,0.6308403253555297,0.0,0.0,0.009512640599680667,True,False,False,40.0,3.475
+unseen_params,3,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.6870947480201721,0.6353484749794006,0.0,0.0,0.009512640599680667,True,False,False,40.0,3.25
+unseen_params,3,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.20573405921459198,0.29305025935173035,0.0,0.0,0.009512640599680667,True,False,False,40.0,3.5
+unseen_params,3,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.4810996353626251,0.6072396039962769,0.9675,0.9451953401262605,0.9809103409130382,False,True,False,40.0,0.25
+unseen_params,3,0.2,No action,no action,0.0,,,,0.915,0.8835671614656891,0.938537346836576,False,False,False,40.0,
+unseen_params,3,0.2,Oracle single knob,load shift -8,40.0,,,,0.135,0.10496250056538574,0.17198172707238119,True,False,False,40.0,1.0
+unseen_params,3,0.1,CausalTwin,pump_speed shift +25,25.0,True,0.057499999999999996,0.0725,0.405,0.35801711355168203,0.45379028816225736,False,False,False,50.0,0.5
+unseen_params,3,0.1,CausalTwin (no history check),pump_speed shift +20,20.0,True,0.055,0.07100000000000001,0.5675,0.5185336742850802,0.6151821192339629,False,False,False,50.0,0.4
+unseen_params,3,0.1,B1 what-if (all sensors),load shift -26 + lube_rate shift -30,139.0,False,0.6870947480201721,0.6308403253555297,0.0,0.0,0.009512640599680667,True,False,False,50.0,2.78
+unseen_params,3,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.6870947480201721,0.6353484749794006,0.0,0.0,0.009512640599680667,True,False,False,50.0,2.6
+unseen_params,3,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.20573405921459198,0.29305025935173035,0.0,0.0,0.009512640599680667,True,False,False,50.0,2.8
+unseen_params,3,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.4810996353626251,0.6072396039962769,0.9675,0.9451953401262605,0.9809103409130382,False,True,False,50.0,0.2
+unseen_params,3,0.1,No action,no action,0.0,,,,0.915,0.8835671614656891,0.938537346836576,False,False,False,50.0,
+unseen_params,3,0.1,Oracle single knob,load shift -10,50.0,,,,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,50.0,1.0
+unseen_params,4,0.2,CausalTwin,lube_rate shift +30 + pump_speed shift +10,19.0,True,0.1675,0.19349999999999998,0.4025,0.3555882638828042,0.4512667010341336,False,False,False,50.0,0.38
+unseen_params,4,0.2,CausalTwin (no history check),lube_rate shift +15,4.5,True,0.16999999999999998,0.191,0.7075,0.6611135422327317,0.7499387119184009,False,False,False,50.0,0.09
+unseen_params,4,0.2,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.48169830441474915,0.6074440598487854,0.0,0.0,0.009512640599680667,True,False,False,50.0,2.8
+unseen_params,4,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.48169830441474915,0.6086273431777954,0.0,0.0,0.009512640599680667,True,False,False,50.0,2.6
+unseen_params,4,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.2679072618484497,0.4752188682556152,0.0,0.0,0.009512640599680667,True,False,False,50.0,2.8
+unseen_params,4,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.5699904561042786,0.688186091184616,0.895,0.861108321155689,0.9213766927705632,False,True,False,50.0,0.2
+unseen_params,4,0.2,No action,no action,0.0,,,,0.81,0.7686754184345865,0.8454267443936117,False,False,False,50.0,
+unseen_params,4,0.2,Oracle single knob,load shift -10,50.0,,,,0.15,0.11834447398799032,0.18831437443178617,True,False,False,50.0,1.0
+unseen_params,4,0.1,CausalTwin,lube_rate shift +25 + pump_speed shift +20,27.5,True,0.075,0.1,0.28,0.23825069981202085,0.32593486205183864,False,False,False,60.0,0.4583333333333333
+unseen_params,4,0.1,CausalTwin (no history check),lube_rate shift +20 + pump_speed shift +5,11.0,True,0.06,0.0655,0.5675,0.5185336742850802,0.6151821192339629,False,False,False,60.0,0.18333333333333332
+unseen_params,4,0.1,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.48169830441474915,0.6074440598487854,0.0,0.0,0.009512640599680667,True,False,False,60.0,2.3333333333333335
+unseen_params,4,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.48169830441474915,0.6086273431777954,0.0,0.0,0.009512640599680667,True,False,False,60.0,2.1666666666666665
+unseen_params,4,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.2679072618484497,0.4752188682556152,0.0,0.0,0.009512640599680667,True,False,False,60.0,2.3333333333333335
+unseen_params,4,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.5699904561042786,0.688186091184616,0.895,0.861108321155689,0.9213766927705632,False,True,False,60.0,0.16666666666666666
+unseen_params,4,0.1,No action,no action,0.0,,,,0.81,0.7686754184345865,0.8454267443936117,False,False,False,60.0,
+unseen_params,4,0.1,Oracle single knob,load shift -12,60.0,,,,0.095,0.0699962171700798,0.12770902171566156,True,False,False,60.0,1.0
+missing_data,0,0.2,CausalTwin,pump_speed shift +15,15.0,True,0.125,0.1655,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,10.0,1.5
+missing_data,0,0.2,CausalTwin (no history check),pump_speed shift +15,15.0,True,0.125,0.1655,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,10.0,1.5
+missing_data,0,0.2,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.1904907524585724,0.2006227821111679,0.0,0.0,0.009512640599680667,True,False,False,10.0,14.0
+missing_data,0,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.20840191841125488,0.21538694649934767,0.0,0.0,0.009512640599680667,True,False,False,10.0,13.0
+missing_data,0,0.2,B1 what-if (drivers),fan_speed shift -20 + lube_rate shift -5,11.5,True,0.17645327746868134,0.19950279742479324,0.7075,0.6611135422327317,0.7499387119184009,False,True,False,10.0,1.15
+missing_data,0,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.17755922675132751,0.20211714357137678,0.7,0.6533618692890616,0.7428330744710662,False,True,False,10.0,1.0
+missing_data,0,0.2,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,10.0,
+missing_data,0,0.2,Oracle single knob,pump_speed shift +10,10.0,,,,0.1675,0.13410501884963513,0.20722088714915257,True,False,False,10.0,1.0
+missing_data,0,0.1,CausalTwin,pump_speed shift +25,25.0,False,0.08,0.1205,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,15.0,1.6666666666666667
+missing_data,0,0.1,CausalTwin (no history check),pump_speed shift +25,25.0,False,0.08,0.1205,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,15.0,1.6666666666666667
+missing_data,0,0.1,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.1904907524585724,0.2006227821111679,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.333333333333334
+missing_data,0,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.20840191841125488,0.21538694649934767,0.0,0.0,0.009512640599680667,True,False,False,15.0,8.666666666666666
+missing_data,0,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -22,120.0,False,0.09737975895404816,0.10108812227845192,0.0,0.0,0.009512640599680667,True,False,False,15.0,8.0
+missing_data,0,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.17755922675132751,0.20211714357137678,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+missing_data,0,0.1,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,15.0,
+missing_data,0,0.1,Oracle single knob,pump_speed shift +15,15.0,,,,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,15.0,1.0
+missing_data,1,0.2,CausalTwin,pump_speed shift +15,15.0,False,0.2175,0.24,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,10.0,1.5
+missing_data,1,0.2,CausalTwin (no history check),pump_speed shift +15,15.0,False,0.215,0.24,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,10.0,1.5
+missing_data,1,0.2,B1 what-if (all sensors),load shift -8,40.0,True,0.14562228322029114,0.19514273703098298,0.0025,0.00044143642943440895,0.014023640967247855,True,False,False,10.0,4.0
+missing_data,1,0.2,B2 SHAP (all sensors),load shift -8,40.0,True,0.14562228322029114,0.19514273703098298,0.0025,0.00044143642943440895,0.014023640967247855,True,False,False,10.0,4.0
+missing_data,1,0.2,B1 what-if (drivers),fan_speed shift -10 + pump_speed shift -5,10.0,True,0.18038080632686615,0.1944728448987007,0.7325,0.6870582978814362,0.7735183242397125,False,True,False,10.0,1.0
+missing_data,1,0.2,B2 SHAP (drivers),load shift -4,20.0,True,0.17077036201953888,0.18873691856861113,0.0875,0.06358653632567662,0.11926139216905993,True,False,False,10.0,2.0
+missing_data,1,0.2,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,10.0,
+missing_data,1,0.2,Oracle single knob,pump_speed shift +10,10.0,,,,0.1675,0.13410501884963513,0.20722088714915257,True,False,False,10.0,1.0
+missing_data,1,0.1,CausalTwin,fan_speed shift +20 + pump_speed shift +30,40.0,False,0.2175,0.24,0.0025,0.00044143642943440895,0.014023640967247855,True,False,False,15.0,2.6666666666666665
+missing_data,1,0.1,CausalTwin (no history check),pump_speed shift +15,15.0,False,0.215,0.24,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,15.0,1.0
+missing_data,1,0.1,B1 what-if (all sensors),load shift -26 + pump_speed shift -30,160.0,False,0.10281460732221603,0.13310382515192032,0.0,0.0,0.009512640599680667,True,False,False,15.0,10.666666666666666
+missing_data,1,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.10292922705411911,0.1343583196401596,0.0,0.0,0.009512640599680667,True,False,False,15.0,8.666666666666666
+missing_data,1,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -10,60.0,True,0.07849005609750748,0.09826485440135001,0.0025,0.00044143642943440895,0.014023640967247855,True,False,False,15.0,4.0
+missing_data,1,0.1,B2 SHAP (drivers),load shift -18,90.0,True,0.06840202957391739,0.09414143562316894,0.0,0.0,0.009512640599680667,True,False,False,15.0,6.0
+missing_data,1,0.1,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,15.0,
+missing_data,1,0.1,Oracle single knob,pump_speed shift +15,15.0,,,,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,15.0,1.0
+missing_data,2,0.2,CausalTwin,pump_speed shift +20,20.0,True,0.1775,0.1965,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,10.0,2.0
+missing_data,2,0.2,CausalTwin (no history check),pump_speed shift +20,20.0,True,0.1775,0.1965,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,10.0,2.0
+missing_data,2,0.2,B1 what-if (all sensors),load shift -26 + lube_rate shift +30,139.0,False,0.19496402144432068,0.3468960076570511,0.0,0.0,0.009512640599680667,True,False,False,10.0,13.9
+missing_data,2,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.19050346314907074,0.35626535415649413,0.0,0.0,0.009512640599680667,True,False,False,10.0,13.0
+missing_data,2,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -22,120.0,True,0.09511638432741165,0.19377619326114653,0.0,0.0,0.009512640599680667,True,False,False,10.0,12.0
+missing_data,2,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.2769660949707031,0.3868200361728668,0.7,0.6533618692890616,0.7428330744710662,False,True,False,10.0,1.0
+missing_data,2,0.2,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,10.0,
+missing_data,2,0.2,Oracle single knob,pump_speed shift +10,10.0,,,,0.1675,0.13410501884963513,0.20722088714915257,True,False,False,10.0,1.0
+missing_data,2,0.1,CausalTwin,pump_speed shift +25,25.0,False,0.1725,0.1915,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,15.0,1.6666666666666667
+missing_data,2,0.1,CausalTwin (no history check),pump_speed shift +25,25.0,False,0.1725,0.1915,0.0125,0.005350671853550634,0.02892415273113802,True,False,False,15.0,1.6666666666666667
+missing_data,2,0.1,B1 what-if (all sensors),load shift -26 + lube_rate shift +30,139.0,False,0.19496402144432068,0.3468960076570511,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.266666666666667
+missing_data,2,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.19050346314907074,0.35626535415649413,0.0,0.0,0.009512640599680667,True,False,False,15.0,8.666666666666666
+missing_data,2,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.0931631475687027,0.19090857058763502,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.333333333333334
+missing_data,2,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.2769660949707031,0.3868200361728668,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+missing_data,2,0.1,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,15.0,
+missing_data,2,0.1,Oracle single knob,pump_speed shift +15,15.0,,,,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,15.0,1.0
+missing_data,3,0.2,CausalTwin,load shift -6 + lube_rate shift -5,31.5,False,0.735,0.8174999999999999,0.02,0.010168264597915496,0.038963870377777945,True,False,False,10.0,3.15
+missing_data,3,0.2,CausalTwin (no history check),load shift -6 + lube_rate shift -5,31.5,False,0.735,0.8174999999999999,0.02,0.010168264597915496,0.038963870377777945,True,False,False,10.0,3.15
+missing_data,3,0.2,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.2469475269317627,0.38599670231342315,0.0,0.0,0.009512640599680667,True,False,False,10.0,14.0
+missing_data,3,0.2,B2 SHAP (all sensors),fan_speed shift -20,10.0,False,0.2696842849254608,0.3906787782907486,0.7,0.6533618692890616,0.7428330744710662,False,True,False,10.0,1.0
+missing_data,3,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -4,30.0,True,0.10383293032646179,0.19161885976791382,0.2475,0.2077422550606482,0.2920616284421905,False,False,False,10.0,3.0
+missing_data,3,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.12717565894126892,0.22453410625457762,0.7,0.6533618692890616,0.7428330744710662,False,True,False,10.0,1.0
+missing_data,3,0.2,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,10.0,
+missing_data,3,0.2,Oracle single knob,pump_speed shift +10,10.0,,,,0.1675,0.13410501884963513,0.20722088714915257,True,False,False,10.0,1.0
+missing_data,3,0.1,CausalTwin,load shift -6 + lube_rate shift -5,31.5,False,0.735,0.8174999999999999,0.02,0.010168264597915496,0.038963870377777945,True,False,False,15.0,2.1
+missing_data,3,0.1,CausalTwin (no history check),load shift -6 + lube_rate shift -5,31.5,False,0.735,0.8174999999999999,0.02,0.010168264597915496,0.038963870377777945,True,False,False,15.0,2.1
+missing_data,3,0.1,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.2469475269317627,0.38599670231342315,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.333333333333334
+missing_data,3,0.1,B2 SHAP (all sensors),fan_speed shift -20,10.0,False,0.2696842849254608,0.3906787782907486,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+missing_data,3,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -20,110.0,True,0.04684573411941528,0.09598687589168547,0.0,0.0,0.009512640599680667,True,False,False,15.0,7.333333333333333
+missing_data,3,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.12717565894126892,0.22453410625457762,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+missing_data,3,0.1,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,15.0,
+missing_data,3,0.1,Oracle single knob,pump_speed shift +15,15.0,,,,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,15.0,1.0
+missing_data,4,0.2,CausalTwin,pump_speed shift +10,10.0,True,0.1175,0.1505,0.1675,0.13410501884963513,0.20722088714915257,True,False,False,10.0,1.0
+missing_data,4,0.2,CausalTwin (no history check),pump_speed shift +5,5.0,True,0.105,0.1255,0.3225,0.27856718806945857,0.36980979934342806,False,False,False,10.0,0.5
+missing_data,4,0.2,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.18179325759410858,0.23615078330039976,0.0,0.0,0.009512640599680667,True,False,False,10.0,14.0
+missing_data,4,0.2,B2 SHAP (all sensors),fan_speed shift -20,10.0,False,0.18205396831035614,0.2451852485537529,0.7,0.6533618692890616,0.7428330744710662,False,True,False,10.0,1.0
+missing_data,4,0.2,B1 what-if (drivers),fan_speed shift -10,5.0,True,0.12291885167360306,0.19703531563282012,0.62,0.5715036398060113,0.6662133264500655,False,True,False,10.0,0.5
+missing_data,4,0.2,B2 SHAP (drivers),fan_speed shift -10,5.0,True,0.12291885167360306,0.19703531563282012,0.62,0.5715036398060113,0.6662133264500655,False,True,False,10.0,0.5
+missing_data,4,0.2,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,10.0,
+missing_data,4,0.2,Oracle single knob,pump_speed shift +10,10.0,,,,0.1675,0.13410501884963513,0.20722088714915257,True,False,False,10.0,1.0
+missing_data,4,0.1,CausalTwin,pump_speed shift +20,20.0,True,0.0875,0.096,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,15.0,1.3333333333333333
+missing_data,4,0.1,CausalTwin (no history check),pump_speed shift +10,10.0,True,0.06,0.08600000000000001,0.1675,0.13410501884963513,0.20722088714915257,False,False,False,15.0,0.6666666666666666
+missing_data,4,0.1,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.18179325759410858,0.23615078330039976,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.333333333333334
+missing_data,4,0.1,B2 SHAP (all sensors),fan_speed shift -20,10.0,False,0.18205396831035614,0.2451852485537529,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+missing_data,4,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.054391853511333466,0.1253151275217533,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.333333333333334
+missing_data,4,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.08554282784461975,0.16792409867048264,0.7,0.6533618692890616,0.7428330744710662,False,True,False,15.0,0.6666666666666666
+missing_data,4,0.1,No action,no action,0.0,,,,0.48,0.43146252672290986,0.5289179789010773,False,False,False,15.0,
+missing_data,4,0.1,Oracle single knob,pump_speed shift +15,15.0,,,,0.0625,0.04268884343581125,0.09063471708890933,True,False,False,15.0,1.0
+strong_nonlinearity,0,0.2,CausalTwin,pump_speed shift +20,20.0,True,0.065,0.08,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,15.0,1.3333333333333333
+strong_nonlinearity,0,0.2,CausalTwin (no history check),pump_speed shift +20,20.0,True,0.065,0.08,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,15.0,1.3333333333333333
+strong_nonlinearity,0,0.2,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.4033561646938324,0.3736983180046082,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.333333333333334
+strong_nonlinearity,0,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.41445642709732056,0.3964428216218948,0.0,0.0,0.009512640599680667,True,False,False,15.0,8.666666666666666
+strong_nonlinearity,0,0.2,B1 what-if (drivers),fan_speed shift -15 + load shift -16,87.5,True,0.18712688982486725,0.19595066010951995,0.0,0.0,0.009512640599680667,True,False,False,15.0,5.833333333333333
+strong_nonlinearity,0,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.29576095938682556,0.3275988131761551,0.7525,0.7079383715578094,0.7922577449393517,False,True,False,15.0,0.6666666666666666
+strong_nonlinearity,0,0.2,No action,no action,0.0,,,,0.5275,0.47854513130033327,0.5759316734666842,False,False,False,15.0,
+strong_nonlinearity,0,0.2,Oracle single knob,pump_speed shift +15,15.0,,,,0.11,0.08296824650193971,0.14445161316581123,True,False,False,15.0,1.0
+strong_nonlinearity,0,0.1,CausalTwin,pump_speed shift +20,20.0,True,0.065,0.08,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,20.0,1.0
+strong_nonlinearity,0,0.1,CausalTwin (no history check),pump_speed shift +20,20.0,True,0.065,0.08,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,20.0,1.0
+strong_nonlinearity,0,0.1,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.4033561646938324,0.3736983180046082,0.0,0.0,0.009512640599680667,True,False,False,20.0,7.0
+strong_nonlinearity,0,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.41445642709732056,0.3964428216218948,0.0,0.0,0.009512640599680667,True,False,False,20.0,6.5
+strong_nonlinearity,0,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -24,130.0,False,0.1345973014831543,0.14480042606592178,0.0,0.0,0.009512640599680667,True,False,False,20.0,6.5
+strong_nonlinearity,0,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.29576095938682556,0.3275988131761551,0.7525,0.7079383715578094,0.7922577449393517,False,True,False,20.0,0.5
+strong_nonlinearity,0,0.1,No action,no action,0.0,,,,0.5275,0.47854513130033327,0.5759316734666842,False,False,False,20.0,
+strong_nonlinearity,0,0.1,Oracle single knob,pump_speed shift +20,20.0,,,,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,20.0,1.0
+strong_nonlinearity,1,0.2,CausalTwin,pump_speed shift +10,10.0,True,0.035,0.05,0.2475,0.2077422550606482,0.2920616284421905,False,False,False,15.0,0.6666666666666666
+strong_nonlinearity,1,0.2,CausalTwin (no history check),lube_rate shift +10,3.0,True,0.1625,0.19399999999999998,0.495,0.44628359498707637,0.5438115314189205,False,False,False,15.0,0.2
+strong_nonlinearity,1,0.2,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.20895729959011078,0.3864971369504928,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.333333333333334
+strong_nonlinearity,1,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.21033085882663727,0.3957856714725494,0.0,0.0,0.009512640599680667,True,False,False,15.0,8.666666666666666
+strong_nonlinearity,1,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -12,70.0,True,0.10528621077537537,0.18821487724781033,0.0,0.0,0.009512640599680667,True,False,False,15.0,4.666666666666667
+strong_nonlinearity,1,0.2,B2 SHAP (drivers),load shift -18,90.0,True,0.10658282786607742,0.19708736836910246,0.0,0.0,0.009512640599680667,True,False,False,15.0,6.0
+strong_nonlinearity,1,0.2,No action,no action,0.0,,,,0.5275,0.47854513130033327,0.5759316734666842,False,False,False,15.0,
+strong_nonlinearity,1,0.2,Oracle single knob,pump_speed shift +15,15.0,,,,0.11,0.08296824650193971,0.14445161316581123,True,False,False,15.0,1.0
+strong_nonlinearity,1,0.1,CausalTwin,pump_speed shift +10,10.0,True,0.035,0.05,0.2475,0.2077422550606482,0.2920616284421905,False,False,False,20.0,0.5
+strong_nonlinearity,1,0.1,CausalTwin (no history check),pump_speed shift +5,5.0,True,0.037500000000000006,0.055999999999999994,0.405,0.35801711355168203,0.45379028816225736,False,False,False,20.0,0.25
+strong_nonlinearity,1,0.1,B1 what-if (all sensors),fan_speed shift -20 + load shift -26,140.0,False,0.20895729959011078,0.3864971369504928,0.0,0.0,0.009512640599680667,True,False,False,20.0,7.0
+strong_nonlinearity,1,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.21033085882663727,0.3957856714725494,0.0,0.0,0.009512640599680667,True,False,False,20.0,6.5
+strong_nonlinearity,1,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -22,120.0,True,0.053194593638181686,0.09116221368312835,0.0,0.0,0.009512640599680667,True,False,False,20.0,6.0
+strong_nonlinearity,1,0.1,B2 SHAP (drivers),load shift -26,130.0,False,0.07654403895139694,0.15114602893590925,0.0,0.0,0.009512640599680667,True,False,False,20.0,6.5
+strong_nonlinearity,1,0.1,No action,no action,0.0,,,,0.5275,0.47854513130033327,0.5759316734666842,False,False,False,20.0,
+strong_nonlinearity,1,0.1,Oracle single knob,pump_speed shift +20,20.0,,,,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,20.0,1.0
+strong_nonlinearity,2,0.2,CausalTwin,fan_speed shift -5 + pump_speed shift +15,17.5,True,0.12,0.1405,0.145,0.1138699785258184,0.18288399629995486,True,False,False,15.0,1.1666666666666667
+strong_nonlinearity,2,0.2,CausalTwin (no history check),fan_speed shift -5 + pump_speed shift +15,17.5,True,0.12,0.1405,0.145,0.1138699785258184,0.18288399629995486,True,False,False,15.0,1.1666666666666667
+strong_nonlinearity,2,0.2,B1 what-if (all sensors),fan_speed shift -15 + load shift -26,137.5,False,0.4928939938545227,0.5912138283252716,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.166666666666666
+strong_nonlinearity,2,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.5292207598686218,0.6388937175273894,0.0,0.0,0.009512640599680667,True,False,False,15.0,8.666666666666666
+strong_nonlinearity,2,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.14854460954666138,0.2675557792186737,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.333333333333334
+strong_nonlinearity,2,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.5179370045661926,0.6135352969169616,0.7525,0.7079383715578094,0.7922577449393517,False,True,False,15.0,0.6666666666666666
+strong_nonlinearity,2,0.2,No action,no action,0.0,,,,0.5275,0.47854513130033327,0.5759316734666842,False,False,False,15.0,
+strong_nonlinearity,2,0.2,Oracle single knob,pump_speed shift +15,15.0,,,,0.11,0.08296824650193971,0.14445161316581123,True,False,False,15.0,1.0
+strong_nonlinearity,2,0.1,CausalTwin,fan_speed shift -5 + pump_speed shift +20,22.5,True,0.03,0.0405,0.055,0.036598221864059276,0.08186802826965653,True,False,False,20.0,1.125
+strong_nonlinearity,2,0.1,CausalTwin (no history check),fan_speed shift -5 + pump_speed shift +20,22.5,True,0.03,0.0405,0.055,0.036598221864059276,0.08186802826965653,True,False,False,20.0,1.125
+strong_nonlinearity,2,0.1,B1 what-if (all sensors),fan_speed shift -15 + load shift -26,137.5,False,0.4928939938545227,0.5912138283252716,0.0,0.0,0.009512640599680667,True,False,False,20.0,6.875
+strong_nonlinearity,2,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.5292207598686218,0.6388937175273894,0.0,0.0,0.009512640599680667,True,False,False,20.0,6.5
+strong_nonlinearity,2,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.14854460954666138,0.2675557792186737,0.0,0.0,0.009512640599680667,True,False,False,20.0,7.0
+strong_nonlinearity,2,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.5179370045661926,0.6135352969169616,0.7525,0.7079383715578094,0.7922577449393517,False,True,False,20.0,0.5
+strong_nonlinearity,2,0.1,No action,no action,0.0,,,,0.5275,0.47854513130033327,0.5759316734666842,False,False,False,20.0,
+strong_nonlinearity,2,0.1,Oracle single knob,pump_speed shift +20,20.0,,,,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,20.0,1.0
+strong_nonlinearity,3,0.2,CausalTwin,pump_speed shift +10,10.0,True,0.1175,0.1625,0.2475,0.2077422550606482,0.2920616284421905,False,False,False,15.0,0.6666666666666666
+strong_nonlinearity,3,0.2,CausalTwin (no history check),lube_rate shift -5,1.5,True,0.10250000000000001,0.1515,0.56,0.511011885079453,0.6078465980485853,False,False,False,15.0,0.1
+strong_nonlinearity,3,0.2,B1 what-if (all sensors),load shift -26 + lube_rate shift -15,134.5,False,0.6642212271690369,0.7201000392436981,0.0,0.0,0.009512640599680667,True,False,False,15.0,8.966666666666667
+strong_nonlinearity,3,0.2,B2 SHAP (all sensors),load shift -26,130.0,False,0.6647537350654602,0.7253915429115295,0.0,0.0,0.009512640599680667,True,False,False,15.0,8.666666666666666
+strong_nonlinearity,3,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.14573664963245392,0.2513656601309776,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.333333333333334
+strong_nonlinearity,3,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.31209510564804077,0.4861591935157776,0.7525,0.7079383715578094,0.7922577449393517,False,True,False,15.0,0.6666666666666666
+strong_nonlinearity,3,0.2,No action,no action,0.0,,,,0.5275,0.47854513130033327,0.5759316734666842,False,False,False,15.0,
+strong_nonlinearity,3,0.2,Oracle single knob,pump_speed shift +15,15.0,,,,0.11,0.08296824650193971,0.14445161316581123,True,False,False,15.0,1.0
+strong_nonlinearity,3,0.1,CausalTwin,pump_speed shift +15,15.0,True,0.025,0.041499999999999995,0.11,0.08296824650193971,0.14445161316581123,False,False,False,20.0,0.75
+strong_nonlinearity,3,0.1,CausalTwin (no history check),pump_speed shift +5,5.0,True,0.0275,0.035,0.405,0.35801711355168203,0.45379028816225736,False,False,False,20.0,0.25
+strong_nonlinearity,3,0.1,B1 what-if (all sensors),load shift -26 + lube_rate shift -15,134.5,False,0.6642212271690369,0.7201000392436981,0.0,0.0,0.009512640599680667,True,False,False,20.0,6.725
+strong_nonlinearity,3,0.1,B2 SHAP (all sensors),load shift -26,130.0,False,0.6647537350654602,0.7253915429115295,0.0,0.0,0.009512640599680667,True,False,False,20.0,6.5
+strong_nonlinearity,3,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.14573664963245392,0.2513656601309776,0.0,0.0,0.009512640599680667,True,False,False,20.0,7.0
+strong_nonlinearity,3,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.31209510564804077,0.4861591935157776,0.7525,0.7079383715578094,0.7922577449393517,False,True,False,20.0,0.5
+strong_nonlinearity,3,0.1,No action,no action,0.0,,,,0.5275,0.47854513130033327,0.5759316734666842,False,False,False,20.0,
+strong_nonlinearity,3,0.1,Oracle single knob,pump_speed shift +20,20.0,,,,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,20.0,1.0
+strong_nonlinearity,4,0.2,CausalTwin,pump_speed shift +15,15.0,True,0.0975,0.12249999999999998,0.11,0.08296824650193971,0.14445161316581123,True,False,False,15.0,1.0
+strong_nonlinearity,4,0.2,CausalTwin (no history check),lube_rate shift +5,1.5,True,0.035,0.040999999999999995,0.51,0.4611481516482723,0.558661595539734,False,False,False,15.0,0.1
+strong_nonlinearity,4,0.2,B1 what-if (all sensors),load shift -26 + lube_rate shift +25,137.5,False,0.5076826810836792,0.5379181325435638,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.166666666666666
+strong_nonlinearity,4,0.2,B2 SHAP (all sensors),fan_speed shift -20,10.0,False,0.49909937381744385,0.5535465955734253,0.7525,0.7079383715578094,0.7922577449393517,False,True,False,15.0,0.6666666666666666
+strong_nonlinearity,4,0.2,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.16125772893428802,0.29873249530792234,0.0,0.0,0.009512640599680667,True,False,False,15.0,9.333333333333334
+strong_nonlinearity,4,0.2,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.2362113893032074,0.36539722681045533,0.7525,0.7079383715578094,0.7922577449393517,False,True,False,15.0,0.6666666666666666
+strong_nonlinearity,4,0.2,No action,no action,0.0,,,,0.5275,0.47854513130033327,0.5759316734666842,False,False,False,15.0,
+strong_nonlinearity,4,0.2,Oracle single knob,pump_speed shift +15,15.0,,,,0.11,0.08296824650193971,0.14445161316581123,True,False,False,15.0,1.0
+strong_nonlinearity,4,0.1,CausalTwin,pump_speed shift +20,20.0,True,0.0225,0.035500000000000004,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,20.0,1.0
+strong_nonlinearity,4,0.1,CausalTwin (no history check),lube_rate shift +5,1.5,True,0.035,0.040999999999999995,0.51,0.4611481516482723,0.558661595539734,False,False,False,20.0,0.075
+strong_nonlinearity,4,0.1,B1 what-if (all sensors),load shift -26 + lube_rate shift +25,137.5,False,0.5076826810836792,0.5379181325435638,0.0,0.0,0.009512640599680667,True,False,False,20.0,6.875
+strong_nonlinearity,4,0.1,B2 SHAP (all sensors),fan_speed shift -20,10.0,False,0.49909937381744385,0.5535465955734253,0.7525,0.7079383715578094,0.7922577449393517,False,True,False,20.0,0.5
+strong_nonlinearity,4,0.1,B1 what-if (drivers),fan_speed shift -20 + load shift -26,140.0,False,0.16125772893428802,0.29873249530792234,0.0,0.0,0.009512640599680667,True,False,False,20.0,7.0
+strong_nonlinearity,4,0.1,B2 SHAP (drivers),fan_speed shift -20,10.0,False,0.2362113893032074,0.36539722681045533,0.7525,0.7079383715578094,0.7922577449393517,False,True,False,20.0,0.5
+strong_nonlinearity,4,0.1,No action,no action,0.0,,,,0.5275,0.47854513130033327,0.5759316734666842,False,False,False,20.0,
+strong_nonlinearity,4,0.1,Oracle single knob,pump_speed shift +20,20.0,,,,0.0275,0.015423476078524151,0.04856596928817408,True,False,False,20.0,1.0

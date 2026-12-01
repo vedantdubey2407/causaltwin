@@ -1,0 +1,341 @@
+scenario,seed,action,true_p,est_p,boot_lo,boot_hi,true_effect,est_effect,covered
+clean,0,no action,0.48,0.75,0.7344999999999999,0.77875,0.0,0.0,False
+clean,0,pump_speed shift +10,0.1675,0.305,0.27125,0.36324999999999996,-0.3125,-0.445,False
+clean,0,pump_speed shift +20,0.0275,0.08,0.07675000000000001,0.15649999999999997,-0.45249999999999996,-0.67,False
+clean,0,load shift -5,0.0425,0.115,0.1095,0.19149999999999995,-0.4375,-0.635,False
+clean,0,load shift -10,0.0,0.055,0.05175,0.13149999999999995,-0.48,-0.695,False
+clean,0,lube_rate shift +30,0.4175,0.75,0.7344999999999999,0.77875,-0.0625,0.0,False
+clean,0,fan_speed shift -30,0.7825,0.935,0.91225,0.95775,0.3025,0.18500000000000005,False
+clean,0,fan_speed shift +20,0.4475,0.74,0.73225,0.76275,-0.03249999999999997,-0.010000000000000009,False
+clean,0,acoustic_emission set +40,0.48,0.75,0.7344999999999999,0.77875,0.0,0.0,False
+clean,0,pump_speed shift +10 + lube_rate shift +20,0.1275,0.305,0.27125,0.36324999999999996,-0.3525,-0.445,False
+clean,1,no action,0.48,0.235,0.20800000000000002,0.2855,0.0,0.0,False
+clean,1,pump_speed shift +10,0.1675,0.08,0.0545,0.13275,-0.3125,-0.15499999999999997,False
+clean,1,pump_speed shift +20,0.0275,0.075,0.0495,0.12,-0.45249999999999996,-0.15999999999999998,False
+clean,1,load shift -5,0.0425,0.085,0.061750000000000006,0.1355,-0.4375,-0.14999999999999997,False
+clean,1,load shift -10,0.0,0.075,0.0495,0.12,-0.48,-0.15999999999999998,False
+clean,1,lube_rate shift +30,0.4175,0.235,0.20800000000000002,0.2855,-0.0625,0.0,False
+clean,1,fan_speed shift -30,0.7825,0.815,0.66375,0.87825,0.3025,0.58,True
+clean,1,fan_speed shift +20,0.4475,0.125,0.11675,0.18824999999999997,-0.03249999999999997,-0.10999999999999999,False
+clean,1,acoustic_emission set +40,0.48,0.235,0.20800000000000002,0.2855,0.0,0.0,False
+clean,1,pump_speed shift +10 + lube_rate shift +20,0.1275,0.08,0.0545,0.13275,-0.3525,-0.15499999999999997,True
+clean,2,no action,0.48,0.725,0.6972499999999999,0.7505,0.0,0.0,False
+clean,2,pump_speed shift +10,0.1675,0.235,0.20725,0.26825,-0.3125,-0.49,False
+clean,2,pump_speed shift +20,0.0275,0.085,0.0645,0.105,-0.45249999999999996,-0.64,False
+clean,2,load shift -5,0.0425,0.09,0.07725,0.095,-0.4375,-0.635,False
+clean,2,load shift -10,0.0,0.005,0.005,0.005,-0.48,-0.72,False
+clean,2,lube_rate shift +30,0.4175,0.715,0.68725,0.74,-0.0625,-0.010000000000000009,False
+clean,2,fan_speed shift -30,0.7825,0.725,0.6972499999999999,0.7505,0.3025,0.0,False
+clean,2,fan_speed shift +20,0.4475,0.725,0.6972499999999999,0.7505,-0.03249999999999997,0.0,False
+clean,2,acoustic_emission set +40,0.48,0.725,0.6972499999999999,0.7505,0.0,0.0,False
+clean,2,pump_speed shift +10 + lube_rate shift +20,0.1275,0.175,0.15725,0.195,-0.3525,-0.55,False
+clean,3,no action,0.48,0.12,0.07450000000000001,0.16599999999999998,0.0,0.0,False
+clean,3,pump_speed shift +10,0.1675,0.035,0.01725,0.04824999999999999,-0.3125,-0.08499999999999999,False
+clean,3,pump_speed shift +20,0.0275,0.035,0.01725,0.04824999999999999,-0.45249999999999996,-0.08499999999999999,True
+clean,3,load shift -5,0.0425,0.035,0.01725,0.053249999999999985,-0.4375,-0.08499999999999999,True
+clean,3,load shift -10,0.0,0.035,0.01725,0.04824999999999999,-0.48,-0.08499999999999999,False
+clean,3,lube_rate shift +30,0.4175,0.12,0.07450000000000001,0.16599999999999998,-0.0625,0.0,False
+clean,3,fan_speed shift -30,0.7825,0.3,0.22725,0.39275,0.3025,0.18,False
+clean,3,fan_speed shift +20,0.4475,0.09,0.0345,0.13474999999999995,-0.03249999999999997,-0.03,False
+clean,3,acoustic_emission set +40,0.48,0.12,0.07450000000000001,0.16599999999999998,0.0,0.0,False
+clean,3,pump_speed shift +10 + lube_rate shift +20,0.1275,0.035,0.01725,0.04824999999999999,-0.3525,-0.08499999999999999,False
+clean,4,no action,0.48,0.105,0.06225,0.14,0.0,0.0,False
+clean,4,pump_speed shift +10,0.1675,0.07,0.044500000000000005,0.09549999999999999,-0.3125,-0.03499999999999999,False
+clean,4,pump_speed shift +20,0.0275,0.07,0.044500000000000005,0.09549999999999999,-0.45249999999999996,-0.03499999999999999,False
+clean,4,load shift -5,0.0425,0.02,0.01,0.03,-0.4375,-0.08499999999999999,False
+clean,4,load shift -10,0.0,0.005,0.005,0.01,-0.48,-0.09999999999999999,False
+clean,4,lube_rate shift +30,0.4175,0.04,0.02,0.0705,-0.0625,-0.065,False
+clean,4,fan_speed shift -30,0.7825,0.275,0.21675,0.3879999999999999,0.3025,0.17000000000000004,False
+clean,4,fan_speed shift +20,0.4475,0.08,0.0545,0.10824999999999999,-0.03249999999999997,-0.024999999999999994,False
+clean,4,acoustic_emission set +40,0.48,0.105,0.06225,0.14,0.0,0.0,False
+clean,4,pump_speed shift +10 + lube_rate shift +20,0.1275,0.0,0.0,0.0,-0.3525,-0.105,False
+high_noise,0,no action,0.7875,0.955,0.94,0.95775,0.0,0.0,False
+high_noise,0,pump_speed shift +10,0.625,0.465,0.439,0.50825,-0.16249999999999998,-0.48999999999999994,False
+high_noise,0,pump_speed shift +20,0.4375,0.345,0.315,0.37274999999999997,-0.35,-0.61,False
+high_noise,0,load shift -5,0.4475,0.775,0.75725,0.7977500000000001,-0.33999999999999997,-0.17999999999999994,False
+high_noise,0,load shift -10,0.1975,0.48,0.475,0.49824999999999997,-0.59,-0.475,False
+high_noise,0,lube_rate shift +30,0.685,0.955,0.94,0.95775,-0.10249999999999992,0.0,False
+high_noise,0,fan_speed shift -30,0.9025,0.93,0.92225,0.93775,0.11499999999999999,-0.02499999999999991,False
+high_noise,0,fan_speed shift +20,0.74,0.965,0.955,0.96775,-0.04749999999999999,0.010000000000000009,False
+high_noise,0,acoustic_emission set +40,0.7875,0.945,0.93,0.9504999999999999,0.0,-0.010000000000000009,False
+high_noise,0,pump_speed shift +10 + lube_rate shift +20,0.53,0.445,0.41674999999999995,0.49324999999999997,-0.25749999999999995,-0.51,False
+high_noise,1,no action,0.7875,0.98,0.98,0.985,0.0,0.0,False
+high_noise,1,pump_speed shift +10,0.625,0.52,0.4835,0.55,-0.16249999999999998,-0.45999999999999996,False
+high_noise,1,pump_speed shift +20,0.4375,0.37,0.35224999999999995,0.39825,-0.35,-0.61,False
+high_noise,1,load shift -5,0.4475,0.89,0.869,0.90275,-0.33999999999999997,-0.08999999999999997,False
+high_noise,1,load shift -10,0.1975,0.57,0.55675,0.59,-0.59,-0.41000000000000003,False
+high_noise,1,lube_rate shift +30,0.685,0.98,0.98,0.985,-0.10249999999999992,0.0,False
+high_noise,1,fan_speed shift -30,0.9025,0.98,0.98,0.985,0.11499999999999999,0.0,False
+high_noise,1,fan_speed shift +20,0.74,0.98,0.98,0.985,-0.04749999999999999,0.0,False
+high_noise,1,acoustic_emission set +40,0.7875,0.97,0.97,0.975,0.0,-0.010000000000000009,False
+high_noise,1,pump_speed shift +10 + lube_rate shift +20,0.53,0.485,0.4485,0.51775,-0.25749999999999995,-0.495,False
+high_noise,2,no action,0.7875,0.99,0.99,0.99275,0.0,0.0,False
+high_noise,2,pump_speed shift +10,0.625,0.395,0.35,0.40275,-0.16249999999999998,-0.595,False
+high_noise,2,pump_speed shift +20,0.4375,0.245,0.2245,0.25775,-0.35,-0.745,False
+high_noise,2,load shift -5,0.4475,0.88,0.8594999999999999,0.89775,-0.33999999999999997,-0.10999999999999999,False
+high_noise,2,load shift -10,0.1975,0.53,0.51125,0.555,-0.59,-0.45999999999999996,False
+high_noise,2,lube_rate shift +30,0.685,0.99,0.99,0.99275,-0.10249999999999992,0.0,False
+high_noise,2,fan_speed shift -30,0.9025,0.99,0.98725,0.99275,0.11499999999999999,0.0,False
+high_noise,2,fan_speed shift +20,0.74,0.99,0.99,0.99275,-0.04749999999999999,0.0,False
+high_noise,2,acoustic_emission set +40,0.7875,0.99,0.98725,0.99,0.0,0.0,False
+high_noise,2,pump_speed shift +10 + lube_rate shift +20,0.53,0.365,0.3145,0.375,-0.25749999999999995,-0.625,False
+high_noise,3,no action,0.7875,0.97,0.9572499999999999,0.98,0.0,0.0,False
+high_noise,3,pump_speed shift +10,0.625,0.49,0.4685,0.52375,-0.16249999999999998,-0.48,False
+high_noise,3,pump_speed shift +20,0.4375,0.33,0.31725000000000003,0.37825,-0.35,-0.6399999999999999,False
+high_noise,3,load shift -5,0.4475,0.765,0.76225,0.7905,-0.33999999999999997,-0.20499999999999996,False
+high_noise,3,load shift -10,0.1975,0.53,0.51225,0.54,-0.59,-0.43999999999999995,False
+high_noise,3,lube_rate shift +30,0.685,0.97,0.9572499999999999,0.98,-0.10249999999999992,0.0,False
+high_noise,3,fan_speed shift -30,0.9025,0.905,0.8895,0.9305,0.11499999999999999,-0.06499999999999995,True
+high_noise,3,fan_speed shift +20,0.74,0.98,0.975,0.98275,-0.04749999999999999,0.010000000000000009,False
+high_noise,3,acoustic_emission set +40,0.7875,0.96,0.93725,0.97,0.0,-0.010000000000000009,False
+high_noise,3,pump_speed shift +10 + lube_rate shift +20,0.53,0.47,0.45675,0.50875,-0.25749999999999995,-0.5,False
+high_noise,4,no action,0.7875,0.995,0.995,0.995,0.0,0.0,False
+high_noise,4,pump_speed shift +10,0.625,0.615,0.555,0.6852499999999999,-0.16249999999999998,-0.38,True
+high_noise,4,pump_speed shift +20,0.4375,0.42,0.37675000000000003,0.4684999999999999,-0.35,-0.575,True
+high_noise,4,load shift -5,0.4475,0.875,0.87,0.88,-0.33999999999999997,-0.12,False
+high_noise,4,load shift -10,0.1975,0.585,0.53125,0.58775,-0.59,-0.41000000000000003,False
+high_noise,4,lube_rate shift +30,0.685,0.985,0.97,0.98775,-0.10249999999999992,-0.010000000000000009,False
+high_noise,4,fan_speed shift -30,0.9025,0.995,0.995,0.995,0.11499999999999999,0.0,False
+high_noise,4,fan_speed shift +20,0.74,0.995,0.995,0.995,-0.04749999999999999,0.0,False
+high_noise,4,acoustic_emission set +40,0.7875,0.96,0.9472499999999999,0.97,0.0,-0.03500000000000003,False
+high_noise,4,pump_speed shift +10 + lube_rate shift +20,0.53,0.45,0.4045,0.56475,-0.25749999999999995,-0.5449999999999999,True
+hidden_confounder,0,no action,0.48,0.125,0.09725,0.195,0.0,0.0,False
+hidden_confounder,0,pump_speed shift +10,0.1675,0.06,0.04725,0.12699999999999995,-0.3125,-0.065,False
+hidden_confounder,0,pump_speed shift +20,0.0275,0.06,0.04725,0.12024999999999994,-0.45249999999999996,-0.065,False
+hidden_confounder,0,lube_rate shift +30,0.4175,0.125,0.09725,0.195,-0.0625,0.0,False
+hidden_confounder,0,fan_speed shift -30,0.7825,0.09,0.064,0.1455,0.3025,-0.035,False
+hidden_confounder,0,fan_speed shift +20,0.4475,0.15,0.11950000000000001,0.25699999999999995,-0.03249999999999997,0.024999999999999994,False
+hidden_confounder,0,acoustic_emission set +40,0.48,0.125,0.09725,0.195,0.0,0.0,False
+hidden_confounder,0,pump_speed shift +10 + lube_rate shift +20,0.1275,0.06,0.04725,0.12699999999999995,-0.3525,-0.065,False
+hidden_confounder,1,no action,0.48,0.2,0.1395,0.297,0.0,0.0,False
+hidden_confounder,1,pump_speed shift +10,0.1675,0.15,0.10225000000000001,0.2505,-0.3125,-0.05000000000000002,True
+hidden_confounder,1,pump_speed shift +20,0.0275,0.145,0.1,0.2455,-0.45249999999999996,-0.05500000000000002,False
+hidden_confounder,1,lube_rate shift +30,0.4175,0.2,0.13725,0.297,-0.0625,0.0,False
+hidden_confounder,1,fan_speed shift -30,0.7825,0.755,0.644,0.791,0.3025,0.5549999999999999,True
+hidden_confounder,1,fan_speed shift +20,0.4475,0.15,0.10225000000000001,0.25275,-0.03249999999999997,-0.05000000000000002,False
+hidden_confounder,1,acoustic_emission set +40,0.48,0.2,0.1395,0.297,0.0,0.0,False
+hidden_confounder,1,pump_speed shift +10 + lube_rate shift +20,0.1275,0.15,0.0995,0.2505,-0.3525,-0.05000000000000002,True
+hidden_confounder,2,no action,0.48,0.075,0.065,0.09,0.0,0.0,False
+hidden_confounder,2,pump_speed shift +10,0.1675,0.04,0.037250000000000005,0.06775,-0.3125,-0.034999999999999996,False
+hidden_confounder,2,pump_speed shift +20,0.0275,0.04,0.037250000000000005,0.06049999999999999,-0.45249999999999996,-0.034999999999999996,False
+hidden_confounder,2,lube_rate shift +30,0.4175,0.0,0.0,0.02,-0.0625,-0.075,False
+hidden_confounder,2,fan_speed shift -30,0.7825,0.075,0.065,0.09,0.3025,0.0,False
+hidden_confounder,2,fan_speed shift +20,0.4475,0.075,0.065,0.09,-0.03249999999999997,0.0,False
+hidden_confounder,2,acoustic_emission set +40,0.48,0.075,0.065,0.09,0.0,0.0,False
+hidden_confounder,2,pump_speed shift +10 + lube_rate shift +20,0.1275,0.0,0.0,0.025,-0.3525,-0.075,False
+hidden_confounder,3,no action,0.48,0.05,0.029,0.06775,0.0,0.0,False
+hidden_confounder,3,pump_speed shift +10,0.1675,0.04,0.024,0.05,-0.3125,-0.010000000000000002,False
+hidden_confounder,3,pump_speed shift +20,0.0275,0.04,0.024,0.05,-0.45249999999999996,-0.010000000000000002,True
+hidden_confounder,3,lube_rate shift +30,0.4175,0.04,0.024,0.05,-0.0625,-0.010000000000000002,False
+hidden_confounder,3,fan_speed shift -30,0.7825,0.31,0.214,0.5367499999999998,0.3025,0.26,False
+hidden_confounder,3,fan_speed shift +20,0.4475,0.04,0.024,0.05,-0.03249999999999997,-0.010000000000000002,False
+hidden_confounder,3,acoustic_emission set +40,0.48,0.05,0.029,0.06775,0.0,0.0,False
+hidden_confounder,3,pump_speed shift +10 + lube_rate shift +20,0.1275,0.04,0.024,0.05,-0.3525,-0.010000000000000002,False
+hidden_confounder,4,no action,0.48,0.1,0.059000000000000004,0.12324999999999998,0.0,0.0,False
+hidden_confounder,4,pump_speed shift +10,0.1675,0.08,0.054,0.115,-0.3125,-0.020000000000000004,False
+hidden_confounder,4,pump_speed shift +20,0.0275,0.08,0.049,0.115,-0.45249999999999996,-0.020000000000000004,False
+hidden_confounder,4,lube_rate shift +30,0.4175,0.035,0.01,0.047749999999999994,-0.0625,-0.065,False
+hidden_confounder,4,fan_speed shift -30,0.7825,0.1,0.059000000000000004,0.12324999999999998,0.3025,0.0,False
+hidden_confounder,4,fan_speed shift +20,0.4475,0.1,0.059000000000000004,0.12324999999999998,-0.03249999999999997,0.0,False
+hidden_confounder,4,acoustic_emission set +40,0.48,0.1,0.059000000000000004,0.12324999999999998,0.0,0.0,False
+hidden_confounder,4,pump_speed shift +10 + lube_rate shift +20,0.1275,0.035,0.01,0.05275,-0.3525,-0.065,False
+regime_shift,0,no action,0.995,0.96,0.9544999999999999,0.97275,0.0,0.0,False
+regime_shift,0,pump_speed shift +10,0.9825,0.85,0.83675,0.885,-0.012499999999999956,-0.10999999999999999,False
+regime_shift,0,pump_speed shift +20,0.9625,0.755,0.735,0.7855,-0.03249999999999997,-0.20499999999999996,False
+regime_shift,0,load shift -5,0.88,0.72,0.7030000000000001,0.745,-0.11499999999999999,-0.24,False
+regime_shift,0,load shift -10,0.3975,0.385,0.35650000000000004,0.41874999999999996,-0.5974999999999999,-0.575,True
+regime_shift,0,lube_rate shift +30,0.99,0.96,0.9544999999999999,0.97275,-0.0050000000000000044,0.0,False
+regime_shift,0,fan_speed shift -30,1.0,0.96,0.9544999999999999,0.97275,0.0050000000000000044,0.0,False
+regime_shift,0,fan_speed shift +20,0.9925,0.96,0.9544999999999999,0.97275,-0.0024999999999999467,0.0,False
+regime_shift,0,acoustic_emission set +40,0.995,0.96,0.9544999999999999,0.97275,0.0,0.0,False
+regime_shift,0,pump_speed shift +10 + lube_rate shift +20,0.9775,0.85,0.83675,0.885,-0.01749999999999996,-0.10999999999999999,False
+regime_shift,1,no action,0.995,1.0,0.97625,1.0,0.0,0.0,True
+regime_shift,1,pump_speed shift +10,0.9825,0.99,0.9335,1.0,-0.012499999999999956,-0.010000000000000009,True
+regime_shift,1,pump_speed shift +20,0.9625,0.955,0.81225,0.99,-0.03249999999999997,-0.04500000000000004,True
+regime_shift,1,load shift -5,0.88,0.99,0.90975,1.0,-0.11499999999999999,-0.010000000000000009,False
+regime_shift,1,load shift -10,0.3975,0.95,0.70925,0.99,-0.5974999999999999,-0.050000000000000044,False
+regime_shift,1,lube_rate shift +30,0.99,1.0,0.97625,1.0,-0.0050000000000000044,0.0,True
+regime_shift,1,fan_speed shift -30,1.0,1.0,0.99725,1.0,0.0050000000000000044,0.0,True
+regime_shift,1,fan_speed shift +20,0.9925,1.0,0.9572499999999999,1.0,-0.0024999999999999467,0.0,True
+regime_shift,1,acoustic_emission set +40,0.995,1.0,0.97625,1.0,0.0,0.0,True
+regime_shift,1,pump_speed shift +10 + lube_rate shift +20,0.9775,0.99,0.9335,1.0,-0.01749999999999996,-0.010000000000000009,True
+regime_shift,2,no action,0.995,0.95,0.945,0.95275,0.0,0.0,False
+regime_shift,2,pump_speed shift +10,0.9825,0.9,0.89225,0.91,-0.012499999999999956,-0.04999999999999993,False
+regime_shift,2,pump_speed shift +20,0.9625,0.8,0.77,0.85875,-0.03249999999999997,-0.1499999999999999,False
+regime_shift,2,load shift -5,0.88,0.735,0.72225,0.755,-0.11499999999999999,-0.21499999999999997,False
+regime_shift,2,load shift -10,0.3975,0.415,0.39725,0.43,-0.5974999999999999,-0.5349999999999999,True
+regime_shift,2,lube_rate shift +30,0.99,0.94,0.935,0.94275,-0.0050000000000000044,-0.010000000000000009,False
+regime_shift,2,fan_speed shift -30,1.0,1.0,0.995,1.0,0.0050000000000000044,0.050000000000000044,True
+regime_shift,2,fan_speed shift +20,0.9925,0.925,0.915,0.9327500000000001,-0.0024999999999999467,-0.02499999999999991,False
+regime_shift,2,acoustic_emission set +40,0.995,0.95,0.945,0.95275,0.0,0.0,False
+regime_shift,2,pump_speed shift +10 + lube_rate shift +20,0.9775,0.89,0.8795,0.9,-0.01749999999999996,-0.05999999999999994,False
+regime_shift,3,no action,0.995,0.38,0.334,0.45174999999999993,0.0,0.0,False
+regime_shift,3,pump_speed shift +10,0.9825,0.075,0.06675,0.11824999999999998,-0.012499999999999956,-0.305,False
+regime_shift,3,pump_speed shift +20,0.9625,0.05,0.04725,0.09775,-0.03249999999999997,-0.33,False
+regime_shift,3,load shift -5,0.88,0.13,0.11950000000000001,0.19749999999999995,-0.11499999999999999,-0.25,False
+regime_shift,3,load shift -10,0.3975,0.055,0.055,0.10275,-0.5974999999999999,-0.325,False
+regime_shift,3,lube_rate shift +30,0.99,0.38,0.334,0.45174999999999993,-0.0050000000000000044,0.0,False
+regime_shift,3,fan_speed shift -30,1.0,0.97,0.86925,0.98875,0.0050000000000000044,0.59,False
+regime_shift,3,fan_speed shift +20,0.9925,0.15,0.0985,0.255,-0.0024999999999999467,-0.23,False
+regime_shift,3,acoustic_emission set +40,0.995,0.38,0.334,0.45174999999999993,0.0,0.0,False
+regime_shift,3,pump_speed shift +10 + lube_rate shift +20,0.9775,0.075,0.06675,0.11824999999999998,-0.01749999999999996,-0.305,False
+regime_shift,4,no action,0.995,0.875,0.74225,0.9604999999999999,0.0,0.0,False
+regime_shift,4,pump_speed shift +10,0.9825,0.815,0.6585000000000001,0.925,-0.012499999999999956,-0.06000000000000005,False
+regime_shift,4,pump_speed shift +20,0.9625,0.725,0.49600000000000005,0.8504999999999999,-0.03249999999999997,-0.15000000000000002,False
+regime_shift,4,load shift -5,0.88,0.645,0.34400000000000003,0.81875,-0.11499999999999999,-0.22999999999999998,False
+regime_shift,4,load shift -10,0.3975,0.26,0.115,0.5087499999999998,-0.5974999999999999,-0.615,True
+regime_shift,4,lube_rate shift +30,0.99,0.855,0.6944999999999999,0.9504999999999999,-0.0050000000000000044,-0.020000000000000018,False
+regime_shift,4,fan_speed shift -30,1.0,0.92,0.7775000000000001,0.97775,0.0050000000000000044,0.04500000000000004,False
+regime_shift,4,fan_speed shift +20,0.9925,0.87,0.74225,0.95275,-0.0024999999999999467,-0.0050000000000000044,False
+regime_shift,4,acoustic_emission set +40,0.995,0.875,0.74225,0.9604999999999999,0.0,0.0,False
+regime_shift,4,pump_speed shift +10 + lube_rate shift +20,0.9775,0.775,0.59175,0.91,-0.01749999999999996,-0.09999999999999998,False
+unseen_params,0,no action,0.035,0.04,0.0395,0.08974999999999995,0.0,0.0,False
+unseen_params,0,pump_speed shift +10,0.0125,0.04,0.0395,0.08974999999999995,-0.022500000000000003,0.0,False
+unseen_params,0,pump_speed shift +20,0.0,0.04,0.0395,0.08974999999999995,-0.035,0.0,False
+unseen_params,0,load shift -5,0.0025,0.04,0.0395,0.08974999999999995,-0.0325,0.0,False
+unseen_params,0,load shift -10,0.0,0.04,0.0395,0.08974999999999995,-0.035,0.0,False
+unseen_params,0,lube_rate shift +30,0.005,0.04,0.0395,0.08974999999999995,-0.030000000000000002,0.0,False
+unseen_params,0,fan_speed shift -30,0.145,0.055,0.044500000000000005,0.09699999999999996,0.10999999999999999,0.015,False
+unseen_params,0,fan_speed shift +20,0.015,0.04,0.0395,0.08974999999999995,-0.020000000000000004,0.0,False
+unseen_params,0,acoustic_emission set +40,0.035,0.04,0.0395,0.08974999999999995,0.0,0.0,False
+unseen_params,0,pump_speed shift +10 + lube_rate shift +20,0.0,0.04,0.0395,0.08974999999999995,-0.035,0.0,False
+unseen_params,1,no action,0.0125,0.02,0.01,0.035,0.0,0.0,True
+unseen_params,1,pump_speed shift +10,0.0025,0.02,0.01,0.035,-0.01,0.0,False
+unseen_params,1,pump_speed shift +20,0.0,0.02,0.01,0.035,-0.0125,0.0,False
+unseen_params,1,load shift -5,0.0,0.02,0.01,0.035,-0.0125,0.0,False
+unseen_params,1,load shift -10,0.0,0.02,0.01,0.035,-0.0125,0.0,False
+unseen_params,1,lube_rate shift +30,0.0,0.02,0.01,0.035,-0.0125,0.0,False
+unseen_params,1,fan_speed shift -30,0.035,0.02,0.01,0.035,0.022500000000000003,0.0,True
+unseen_params,1,fan_speed shift +20,0.005,0.02,0.01,0.035,-0.007500000000000001,0.0,False
+unseen_params,1,acoustic_emission set +40,0.0125,0.02,0.01,0.035,0.0,0.0,True
+unseen_params,1,pump_speed shift +10 + lube_rate shift +20,0.0,0.02,0.01,0.035,-0.0125,0.0,False
+unseen_params,2,no action,0.0,0.0,0.0,0.0,0.0,0.0,True
+unseen_params,2,pump_speed shift +10,0.0,0.0,0.0,0.0,0.0,0.0,True
+unseen_params,2,pump_speed shift +20,0.0,0.0,0.0,0.0,0.0,0.0,True
+unseen_params,2,load shift -5,0.0,0.0,0.0,0.0,0.0,0.0,True
+unseen_params,2,load shift -10,0.0,0.0,0.0,0.0,0.0,0.0,True
+unseen_params,2,lube_rate shift +30,0.0,0.0,0.0,0.0,0.0,0.0,True
+unseen_params,2,fan_speed shift -30,0.0025,0.0,0.0,0.0,0.0025,0.0,False
+unseen_params,2,fan_speed shift +20,0.0,0.0,0.0,0.0,0.0,0.0,True
+unseen_params,2,acoustic_emission set +40,0.0,0.0,0.0,0.0,0.0,0.0,True
+unseen_params,2,pump_speed shift +10 + lube_rate shift +20,0.0,0.0,0.0,0.0,0.0,0.0,True
+unseen_params,3,no action,0.915,0.675,0.62175,0.70775,0.0,0.0,False
+unseen_params,3,pump_speed shift +10,0.7825,0.2,0.15225,0.2607499999999999,-0.13250000000000006,-0.47500000000000003,False
+unseen_params,3,pump_speed shift +20,0.5675,0.035,0.025,0.055,-0.34750000000000003,-0.64,False
+unseen_params,3,load shift -5,0.4975,0.15,0.13,0.20049999999999998,-0.41750000000000004,-0.525,False
+unseen_params,3,load shift -10,0.0275,0.015,0.01,0.04049999999999999,-0.8875000000000001,-0.66,True
+unseen_params,3,lube_rate shift +30,0.9075,0.675,0.62175,0.70775,-0.007500000000000062,0.0,False
+unseen_params,3,fan_speed shift -30,0.9875,0.995,0.9472499999999999,1.0,0.07250000000000001,0.31999999999999995,True
+unseen_params,3,fan_speed shift +20,0.91,0.38,0.26675000000000004,0.5147499999999999,-0.0050000000000000044,-0.29500000000000004,False
+unseen_params,3,acoustic_emission set +40,0.915,0.675,0.62175,0.70775,0.0,0.0,False
+unseen_params,3,pump_speed shift +10 + lube_rate shift +20,0.7625,0.2,0.15225,0.2607499999999999,-0.15250000000000008,-0.47500000000000003,False
+unseen_params,4,no action,0.81,0.47,0.42125,0.49,0.0,0.0,False
+unseen_params,4,pump_speed shift +10,0.6925,0.42,0.369,0.45775,-0.11750000000000005,-0.04999999999999999,False
+unseen_params,4,pump_speed shift +20,0.5275,0.42,0.369,0.45775,-0.2825000000000001,-0.04999999999999999,False
+unseen_params,4,load shift -5,0.4825,0.235,0.22,0.27699999999999997,-0.32750000000000007,-0.235,False
+unseen_params,4,load shift -10,0.15,0.145,0.115,0.15,-0.66,-0.32499999999999996,True
+unseen_params,4,lube_rate shift +30,0.555,0.11,0.0795,0.14275,-0.255,-0.36,False
+unseen_params,4,fan_speed shift -30,0.91,0.51,0.44675,0.5812499999999999,0.09999999999999998,0.040000000000000036,False
+unseen_params,4,fan_speed shift +20,0.7525,0.47,0.419,0.49,-0.05750000000000011,0.0,False
+unseen_params,4,acoustic_emission set +40,0.81,0.47,0.42125,0.49,0.0,0.0,False
+unseen_params,4,pump_speed shift +10 + lube_rate shift +20,0.485,0.09,0.06725,0.09775,-0.32500000000000007,-0.38,False
+missing_data,0,no action,0.48,0.68,0.6567500000000001,0.72,0.0,0.0,False
+missing_data,0,pump_speed shift +10,0.1675,0.25,0.19175,0.29824999999999996,-0.3125,-0.43000000000000005,False
+missing_data,0,pump_speed shift +20,0.0275,0.125,0.07675000000000001,0.1805,-0.45249999999999996,-0.555,False
+missing_data,0,load shift -5,0.0425,0.16,0.1085,0.2105,-0.4375,-0.52,False
+missing_data,0,load shift -10,0.0,0.115,0.06575,0.16275,-0.48,-0.5650000000000001,False
+missing_data,0,lube_rate shift +30,0.4175,0.68,0.6567500000000001,0.72,-0.0625,0.0,False
+missing_data,0,fan_speed shift -30,0.7825,0.68,0.6567500000000001,0.72,0.3025,0.0,False
+missing_data,0,fan_speed shift +20,0.4475,0.68,0.6567500000000001,0.72,-0.03249999999999997,0.0,False
+missing_data,0,acoustic_emission set +40,0.48,0.68,0.6567500000000001,0.72,0.0,0.0,False
+missing_data,0,pump_speed shift +10 + lube_rate shift +20,0.1275,0.25,0.19175,0.296,-0.3525,-0.43000000000000005,False
+missing_data,1,no action,0.48,0.375,0.29575,0.44425,0.0,0.0,False
+missing_data,1,pump_speed shift +10,0.1675,0.205,0.14850000000000002,0.28275,-0.3125,-0.17,True
+missing_data,1,pump_speed shift +20,0.0275,0.205,0.14350000000000002,0.28,-0.45249999999999996,-0.17,False
+missing_data,1,load shift -5,0.0425,0.215,0.154,0.30324999999999996,-0.4375,-0.16,False
+missing_data,1,load shift -10,0.0,0.205,0.14350000000000002,0.28,-0.48,-0.17,False
+missing_data,1,lube_rate shift +30,0.4175,0.375,0.29575,0.44425,-0.0625,0.0,True
+missing_data,1,fan_speed shift -30,0.7825,0.53,0.30625,0.6557499999999999,0.3025,0.15500000000000003,False
+missing_data,1,fan_speed shift +20,0.4475,0.345,0.28450000000000003,0.4005,-0.03249999999999997,-0.030000000000000027,False
+missing_data,1,acoustic_emission set +40,0.48,0.375,0.29575,0.44425,0.0,0.0,False
+missing_data,1,pump_speed shift +10 + lube_rate shift +20,0.1275,0.205,0.14850000000000002,0.28275,-0.3525,-0.17,False
+missing_data,2,no action,0.48,0.73,0.71075,0.75,0.0,0.0,False
+missing_data,2,pump_speed shift +10,0.1675,0.32,0.2795,0.36374999999999996,-0.3125,-0.41,False
+missing_data,2,pump_speed shift +20,0.0275,0.125,0.1245,0.155,-0.45249999999999996,-0.605,False
+missing_data,2,load shift -5,0.0425,0.17,0.15225,0.19275,-0.4375,-0.5599999999999999,False
+missing_data,2,load shift -10,0.0,0.11,0.1095,0.13275,-0.48,-0.62,False
+missing_data,2,lube_rate shift +30,0.4175,0.73,0.71075,0.75,-0.0625,0.0,False
+missing_data,2,fan_speed shift -30,0.7825,0.73,0.71075,0.75,0.3025,0.0,False
+missing_data,2,fan_speed shift +20,0.4475,0.73,0.71075,0.75,-0.03249999999999997,0.0,False
+missing_data,2,acoustic_emission set +40,0.48,0.73,0.71075,0.75,0.0,0.0,False
+missing_data,2,pump_speed shift +10 + lube_rate shift +20,0.1275,0.32,0.2795,0.36374999999999996,-0.3525,-0.41,False
+missing_data,3,no action,0.48,0.7,0.6185,0.7877500000000001,0.0,0.0,False
+missing_data,3,pump_speed shift +10,0.1675,0.685,0.608,0.77825,-0.3125,-0.014999999999999902,False
+missing_data,3,pump_speed shift +20,0.0275,0.685,0.608,0.77825,-0.45249999999999996,-0.014999999999999902,False
+missing_data,3,load shift -5,0.0425,0.685,0.608,0.77825,-0.4375,-0.014999999999999902,False
+missing_data,3,load shift -10,0.0,0.685,0.608,0.77825,-0.48,-0.014999999999999902,False
+missing_data,3,lube_rate shift +30,0.4175,0.7,0.6185,0.7877500000000001,-0.0625,0.0,False
+missing_data,3,fan_speed shift -30,0.7825,0.7,0.63525,0.80325,0.3025,0.0,True
+missing_data,3,fan_speed shift +20,0.4475,0.7,0.61075,0.78325,-0.03249999999999997,0.0,False
+missing_data,3,acoustic_emission set +40,0.48,0.7,0.6185,0.7877500000000001,0.0,0.0,False
+missing_data,3,pump_speed shift +10 + lube_rate shift +20,0.1275,0.685,0.608,0.77825,-0.3525,-0.014999999999999902,False
+missing_data,4,no action,0.48,0.14,0.0945,0.21324999999999997,0.0,0.0,False
+missing_data,4,pump_speed shift +10,0.1675,0.05,0.04725,0.075,-0.3125,-0.09000000000000001,False
+missing_data,4,pump_speed shift +20,0.0275,0.05,0.04725,0.075,-0.45249999999999996,-0.09000000000000001,False
+missing_data,4,load shift -5,0.0425,0.055,0.05,0.08,-0.4375,-0.08500000000000002,False
+missing_data,4,load shift -10,0.0,0.05,0.04725,0.075,-0.48,-0.09000000000000001,False
+missing_data,4,lube_rate shift +30,0.4175,0.14,0.0945,0.21324999999999997,-0.0625,0.0,False
+missing_data,4,fan_speed shift -30,0.7825,0.14,0.0945,0.21324999999999997,0.3025,0.0,False
+missing_data,4,fan_speed shift +20,0.4475,0.14,0.0945,0.21324999999999997,-0.03249999999999997,0.0,False
+missing_data,4,acoustic_emission set +40,0.48,0.14,0.0945,0.21324999999999997,0.0,0.0,False
+missing_data,4,pump_speed shift +10 + lube_rate shift +20,0.1275,0.05,0.04725,0.075,-0.3525,-0.09000000000000001,False
+strong_nonlinearity,0,no action,0.5275,0.74,0.73225,0.75825,0.0,0.0,False
+strong_nonlinearity,0,pump_speed shift +10,0.2475,0.255,0.23675000000000002,0.286,-0.27999999999999997,-0.485,True
+strong_nonlinearity,0,pump_speed shift +20,0.0275,0.03,0.03,0.045,-0.49999999999999994,-0.71,False
+strong_nonlinearity,0,load shift -5,0.055,0.065,0.06225,0.085,-0.4725,-0.675,False
+strong_nonlinearity,0,load shift -10,0.0,0.0,0.0,0.0,-0.5275,-0.74,True
+strong_nonlinearity,0,lube_rate shift +30,0.4175,0.71,0.69125,0.7354999999999999,-0.10999999999999999,-0.030000000000000027,False
+strong_nonlinearity,0,fan_speed shift -30,0.8275,0.915,0.88225,0.9355,0.30000000000000004,0.17500000000000004,False
+strong_nonlinearity,0,fan_speed shift +20,0.495,0.79,0.774,0.8254999999999999,-0.03249999999999997,0.050000000000000044,False
+strong_nonlinearity,0,acoustic_emission set +40,0.5275,0.74,0.73225,0.75825,0.0,0.0,False
+strong_nonlinearity,0,pump_speed shift +10 + lube_rate shift +20,0.145,0.24,0.21225,0.26275,-0.38249999999999995,-0.5,False
+strong_nonlinearity,1,no action,0.5275,0.23,0.18625,0.287,0.0,0.0,False
+strong_nonlinearity,1,pump_speed shift +10,0.2475,0.01,0.005,0.017749999999999995,-0.27999999999999997,-0.22,False
+strong_nonlinearity,1,pump_speed shift +20,0.0275,0.0,0.0,0.0,-0.49999999999999994,-0.23,False
+strong_nonlinearity,1,load shift -5,0.055,0.015,0.01,0.025,-0.4725,-0.21500000000000002,False
+strong_nonlinearity,1,load shift -10,0.0,0.0,0.0,0.0,-0.5275,-0.23,True
+strong_nonlinearity,1,lube_rate shift +30,0.4175,0.17,0.13575,0.21599999999999997,-0.10999999999999999,-0.06,False
+strong_nonlinearity,1,fan_speed shift -30,0.8275,0.755,0.5912499999999999,0.832,0.30000000000000004,0.525,True
+strong_nonlinearity,1,fan_speed shift +20,0.495,0.83,0.8017500000000001,0.8747499999999999,-0.03249999999999997,0.6,False
+strong_nonlinearity,1,acoustic_emission set +40,0.5275,0.23,0.18625,0.287,0.0,0.0,False
+strong_nonlinearity,1,pump_speed shift +10 + lube_rate shift +20,0.145,0.005,0.005,0.012749999999999994,-0.38249999999999995,-0.225,False
+strong_nonlinearity,2,no action,0.5275,0.83,0.8085,0.851,0.0,0.0,False
+strong_nonlinearity,2,pump_speed shift +10,0.2475,0.36,0.318,0.4275,-0.27999999999999997,-0.47,False
+strong_nonlinearity,2,pump_speed shift +20,0.0275,0.05,0.03225,0.07824999999999999,-0.49999999999999994,-0.7799999999999999,False
+strong_nonlinearity,2,load shift -5,0.055,0.105,0.099,0.145,-0.4725,-0.725,False
+strong_nonlinearity,2,load shift -10,0.0,0.0,0.0,0.0,-0.5275,-0.83,True
+strong_nonlinearity,2,lube_rate shift +30,0.4175,0.735,0.70675,0.766,-0.10999999999999999,-0.09499999999999997,False
+strong_nonlinearity,2,fan_speed shift -30,0.8275,0.715,0.6944999999999999,0.74275,0.30000000000000004,-0.11499999999999999,False
+strong_nonlinearity,2,fan_speed shift +20,0.495,1.0,0.9844999999999999,1.0,-0.03249999999999997,0.17000000000000004,False
+strong_nonlinearity,2,acoustic_emission set +40,0.5275,0.715,0.69675,0.74275,0.0,-0.11499999999999999,False
+strong_nonlinearity,2,pump_speed shift +10 + lube_rate shift +20,0.145,0.23,0.194,0.27825,-0.38249999999999995,-0.6,False
+strong_nonlinearity,3,no action,0.5275,0.08,0.052250000000000005,0.12924999999999995,0.0,0.0,False
+strong_nonlinearity,3,pump_speed shift +10,0.2475,0.0,0.0,0.0,-0.27999999999999997,-0.08,False
+strong_nonlinearity,3,pump_speed shift +20,0.0275,0.0,0.0,0.0,-0.49999999999999994,-0.08,False
+strong_nonlinearity,3,load shift -5,0.055,0.0,0.0,0.0,-0.4725,-0.08,False
+strong_nonlinearity,3,load shift -10,0.0,0.0,0.0,0.0,-0.5275,-0.08,True
+strong_nonlinearity,3,lube_rate shift +30,0.4175,0.08,0.052250000000000005,0.12924999999999995,-0.10999999999999999,0.0,False
+strong_nonlinearity,3,fan_speed shift -30,0.8275,0.245,0.15575,0.34774999999999995,0.30000000000000004,0.16499999999999998,False
+strong_nonlinearity,3,fan_speed shift +20,0.495,0.215,0.1175,0.3517499999999999,-0.03249999999999997,0.135,False
+strong_nonlinearity,3,acoustic_emission set +40,0.5275,0.08,0.052250000000000005,0.12924999999999995,0.0,0.0,False
+strong_nonlinearity,3,pump_speed shift +10 + lube_rate shift +20,0.145,0.0,0.0,0.0,-0.38249999999999995,-0.08,False
+strong_nonlinearity,4,no action,0.5275,0.03,0.0145,0.05549999999999999,0.0,0.0,False
+strong_nonlinearity,4,pump_speed shift +10,0.2475,0.0,0.0,0.0,-0.27999999999999997,-0.03,False
+strong_nonlinearity,4,pump_speed shift +20,0.0275,0.0,0.0,0.0,-0.49999999999999994,-0.03,False
+strong_nonlinearity,4,load shift -5,0.055,0.0,0.0,0.0,-0.4725,-0.03,False
+strong_nonlinearity,4,load shift -10,0.0,0.0,0.0,0.0,-0.5275,-0.03,True
+strong_nonlinearity,4,lube_rate shift +30,0.4175,0.03,0.0145,0.05549999999999999,-0.10999999999999999,0.0,False
+strong_nonlinearity,4,fan_speed shift -30,0.8275,0.17,0.14450000000000002,0.26474999999999993,0.30000000000000004,0.14,False
+strong_nonlinearity,4,fan_speed shift +20,0.495,0.035,0.025,0.09275,-0.03249999999999997,0.0050000000000000044,False
+strong_nonlinearity,4,acoustic_emission set +40,0.5275,0.03,0.0145,0.05549999999999999,0.0,0.0,False
+strong_nonlinearity,4,pump_speed shift +10 + lube_rate shift +20,0.145,0.0,0.0,0.0,-0.38249999999999995,-0.03,False

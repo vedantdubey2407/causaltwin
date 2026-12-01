@@ -18,7 +18,11 @@ import threading
 import time
 from pathlib import Path
 
-import gradio as gr
+# Gradio's server-side rendering starts a separate Node.js server, which on Hugging Face took port 7860.
+# The Gradio page here is a stub, so turn SSR off before Gradio reads the setting.
+os.environ["GRADIO_SSR_MODE"] = "false"
+
+import gradio as gr  # noqa: E402
 
 REPO = "https://github.com/vedantdubey2407/causaltwin.git"
 REF = os.environ.get("CAUSALTWIN_REF", "deploy")
@@ -46,7 +50,7 @@ from causaltwin.api.main import app  # noqa: E402
 with gr.Blocks(title="CausalTwin") as info:
     gr.Markdown("# CausalTwin\nThe dashboard is at [/](/). API documentation: [/docs](/docs). "
                 "Code: https://github.com/vedantdubey2407/causaltwin")
-app = gr.mount_gradio_app(app, info, path="/gradio")
+app = gr.mount_gradio_app(app, info, path="/gradio", ssr_mode=False)
 
 # Keep the dashboard's catch-all "/" mount last, so /gradio and the API routes are matched first.
 dash = [r for r in app.router.routes if getattr(r, "name", "") == "dashboard"]

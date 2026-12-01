@@ -2,6 +2,9 @@
 
 **SpectoV National Hackathon SNH'26 · AI track · Problem SNH-AI-01 · individual submission**
 
+**Live demo:** https://vedant2407-causaltwin.hf.space (Hugging Face Space; after idle time the first load can take
+~30 s while it wakes up) · **API docs:** https://vedant2407-causaltwin.hf.space/docs
+
 Most predictive maintenance models say *what* will happen ("82% chance this unit trips"). They cannot say whether
 changing a sensor reading would actually prevent it, and acting on their correlations can make things worse.
 CausalTwin learns a **causal model** of a (simulated) industrial cooling unit from sensor history alone, separates
@@ -274,7 +277,10 @@ docker run -p 7860:7860 causaltwin    # open http://localhost:7860
 The image needs about 2 GB of RAM (one recommendation computed from scratch peaks at ~1.5 GB). The build
 precomputes each scenario's default view (seed 0) with `scripts/prewarm_demo.py`. Results are deterministic, so
 this only saves time, and a test checks that a cached recommendation equals a recomputed one.
-`deploy/huggingface/` holds the two files for a Hugging Face Space that builds from this repository.
+The live demo runs as a free Hugging Face Space (Gradio SDK, ZeroGPU hardware; the app uses no GPU) from
+`deploy/huggingface-gradio/app.py`. It clones the `deploy` branch (main + the built dashboard), made by
+`scripts/make_deploy_branch.sh`; after a change, run that script and restart the Space. `deploy/huggingface/` is the
+Docker-SDK alternative (needs a paid Space).
 
 ## 8. API
 

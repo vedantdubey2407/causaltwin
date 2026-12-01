@@ -102,4 +102,9 @@ busy = port_owners(port)
 print(f"CausalTwin pid {os.getpid()} will listen on {host}:{port};",
       f"already listening there: {busy}" if busy else "port is free", flush=True)
 threading.Thread(target=start_prewarm_when_serving, args=(port,), daemon=True).start()
-uvicorn.run(app, host=host, port=port)
+try:
+    uvicorn.run(app, host=host, port=port)
+finally:
+    # If the server stops (e.g. port busy), exit for real so the Space shows an error instead of hanging.
+    print("CausalTwin server stopped; exiting.", flush=True)
+    os._exit(3)

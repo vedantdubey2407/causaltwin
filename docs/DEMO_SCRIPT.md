@@ -1,6 +1,6 @@
 # Demo video script (about 4.5 minutes; limit 5)
 
-A scene-by-scene version with screenshots and exact on-screen numbers is the "CausalTwin demo shot list" page.
+The current version is the "CausalTwin demo shot list" page: it adds a 15-second introduction on the deck's cover slide and records "Seeing vs doing" before the seed-777 check, so the seed changes only once.
 
 **Before recording**
 - Open https://vedant2407-causaltwin.hf.space 5 minutes early so it wakes up; click through every page once.

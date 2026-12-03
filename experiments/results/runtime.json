@@ -1,0 +1,82 @@
+{
+  "hardware": {
+    "cpu": "x86_64",
+    "logical_cpus": 2,
+    "python": "3.13.18",
+    "gpu": "none (CPU only)"
+  },
+  "note": "Cold runs (no caches), clean scenario, 10,000-minute history, seeds 11-13 (not used elsewhere).",
+  "pipeline_stage_seconds": {
+    "simulate_10k_minutes_s": {
+      "median": 1.05,
+      "min": 0.9,
+      "max": 1.09
+    },
+    "pcmci_discovery_s": {
+      "median": 4.68,
+      "min": 3.89,
+      "max": 5.75
+    },
+    "scm_fit_s": {
+      "median": 0.18,
+      "min": 0.17,
+      "max": 0.18
+    },
+    "scm_bootstrap_10_refits_s": {
+      "median": 1.76,
+      "min": 1.6,
+      "max": 1.76
+    },
+    "optimizer_recommend_s": {
+      "median": 13.5,
+      "min": 12.78,
+      "max": 13.53
+    },
+    "xgboost_baseline_train_s": {
+      "median": 0.19,
+      "min": 0.11,
+      "max": 0.22
+    }
+  },
+  "runs": [
+    {
+      "seed": 11,
+      "simulate_10k_minutes_s": 1.09,
+      "pcmci_discovery_s": 4.68,
+      "scm_fit_s": 0.18,
+      "scm_bootstrap_10_refits_s": 1.6,
+      "optimizer_recommend_s": 13.53,
+      "xgboost_baseline_train_s": 0.22,
+      "candidates_searched": 929
+    },
+    {
+      "seed": 12,
+      "simulate_10k_minutes_s": 1.05,
+      "pcmci_discovery_s": 5.75,
+      "scm_fit_s": 0.17,
+      "scm_bootstrap_10_refits_s": 1.76,
+      "optimizer_recommend_s": 12.78,
+      "xgboost_baseline_train_s": 0.11,
+      "candidates_searched": 929
+    },
+    {
+      "seed": 13,
+      "simulate_10k_minutes_s": 0.9,
+      "pcmci_discovery_s": 3.89,
+      "scm_fit_s": 0.18,
+      "scm_bootstrap_10_refits_s": 1.76,
+      "optimizer_recommend_s": 13.5,
+      "xgboost_baseline_train_s": 0.19,
+      "candidates_searched": 929
+    }
+  ],
+  "api_end_to_end_cold": {
+    "generate_s": 1.23,
+    "discover_s": 4.71,
+    "recommend_s": 29.26,
+    "total_cold_s": 35.2,
+    "what_if_simulate_s": 2.21
+  },
+  "peak_rss_mb": 1540,
+  "llm_tokens": 0
+}
